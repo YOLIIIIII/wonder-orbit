@@ -1,6 +1,6 @@
 # 实习展示版交付说明
 
-2026-11-30。星屿是个人兴趣档案与探索伙伴：把零散念头存为Star，需要灵感时从档案中找一个可忽略的方向，不把兴趣强制变成待办。用户已完成人工体验，本轮授权正常提交与push origin/main；没有公网部署。
+2026-11-30。星屿是个人兴趣档案与探索伙伴：把零散念头存为Star，需要灵感时从档案中找一个可忽略的方向，不把兴趣强制变成待办。用户已完成人工体验，实现提交014ec9fc8bedb405d64b5cdb273f52163f776bca已正常push origin/main；没有公网部署。[本次CI](https://github.com/YOLIIIIII/wonder-orbit/actions/runs/46401403139)两个Job成功，日志570后端通过/PG独立1通过/前端96通过。
 
 技术栈：Python/FastAPI、Pydantic、LangGraph StateGraph、SQLAlchemy/Alembic、React/TypeScript/Vite。原Collect/Explore是确定性Workflow；独立自主子图由模型选择只读工具和参数，观察回流后再决策，最后一轮仅绑定结构化终态工具。程序控制请求数/权限/来源校验，正式Star/Quest写入仍需用户批准。
 

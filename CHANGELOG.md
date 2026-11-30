@@ -1,5 +1,11 @@
 # 交付记录
 
+### 2026-11-30：实习展示版正式交付
+
+- 用户人工验收后，63文件原子提交014ec9fc8bedb405d64b5cdb273f52163f776bca并正常push origin/main；独立自主Agent/真实海洋A证据/Mock与离线Live足迹/启动和三分钟讲解一并交付。旧失败与限制保持，非公网部署。
+- [Actions46401403139](https://github.com/YOLIIIIII/wonder-orbit/actions/runs/46401403139) backend/frontend成功：570后端通过/1跳过、独立PostgreSQL实际1通过、前端96通过。8个Python文件仅补齐CI格式要求，保护237份历史/本批证据。本轮新增Qwen调用0。
+
+
 ### 2026-11-30：AGENT-007-FINAL-v1正式单场景工具循环与终态
 
 - 已冻结海洋A实际Qwen3请求/3296Token：自主search→details，真实工具结果回流，第三次submit_exploration_result交付完整兴趣方向，来源ID/时间预算/结构通过，无第四请求或正式业务写入。科学关键词未独立核实，人工体验待验收。

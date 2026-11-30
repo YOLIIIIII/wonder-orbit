@@ -1,6 +1,8 @@
 # WonderOrbit · 星屿
 **A Personal Curiosity Agent**
 
+2026-11-30实习展示版已获用户人工验收并正常交付origin/main。[实现提交](https://github.com/YOLIIIIII/wonder-orbit/commit/014ec9fc8bedb405d64b5cdb273f52163f776bca) · [CI通过（含独立PostgreSQL）](https://github.com/YOLIIIIII/wonder-orbit/actions/runs/46401403139)。这是本地可演示MVP交付，不是公网部署；单场景真实证据和所有限制继续保留。
+
 **实习展示版：**[招聘方快速启动、模式区别、截图与可用简历表述](docs/INTERNSHIP_RELEASE.md)。公开合成库默认Mock，无需.env或Key；保存的Live足迹可离线查看，不会重放模型请求。用户已完成人工体验，本轮仅正式交付，不增加模型请求或公网部署。当前提交/CI实证见[交付记录](docs/VERIFICATION.md#internship-release-20261130)。
 
 2026-11-30最新真实证据：已冻结final-v1海洋A实际3请求/3296 Token，Qwen选择search→detail，工具结果回流，第三次命名终态提交有档案依据的探索方向。结构/来源ID/时间预算检查通过，无正式Quest或档案修改；仅单场景，科学关键词未独立核实，人工体验待验收。[完整实际建议与审核](docs/AGENT007_FINAL_LIVE_REVIEW.md) · [公开执行证据](docs/evidence/agent007-final-v1.json)。旧A3请求3328Token无最终、B未执行的历史保持。默认新增请求仍Mock，查看真实足迹不增加模型调用。

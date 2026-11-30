@@ -2219,3 +2219,15 @@ G：HEAD仍5978d72；未commit/push/暂存、未改.env/依赖、未访问个人
 本轮不再重跑浏览器全流程（无产品交互变更），保留11-30真实足迹1440/390读回与11-29旧流程隔离浏览器历史；不是本轮重跑。PG/容器本机未执行，独立PG交由本次新Actions实际核验，不能提前称通过。历史VERIFICATION中的.cache链接是本机保留证据，不发布缓存；招聘方使用可移植docs/evidence公开JSON、真实截图和CI URL。后续提交SHA/CI结果单独追加真实记录，不用配置存在代替通过。
 
 用户需要：招聘方可运行、可解释并核实交付。Agent系统解决：把真实工具闭环、只读与审批边界、预算及失败历史一并交付。学到：本地通过不等于CI/干净克隆通过，格式、可移植证据和真实PG步骤也须验收。无新模型能力改进或准确率/性能统计。
+
+### 正式提交、推送与CI交付证据（2026-11-30）
+
+- 主实现提交：[014ec9fc8bedb405d64b5cdb273f52163f776bca](https://github.com/YOLIIIIII/wonder-orbit/commit/014ec9fc8bedb405d64b5cdb273f52163f776bca)，63文件，63文件显式暂存清单与staged diff逐组审阅，727条本地文档路径存在；新增招聘快读与全部必要未跟踪模块/测试/公开证据/截图一并纳入，无.env/Key/专属Host/数据库/.cache/私人数据。
+- 正常push origin/main成功（5978d72→014ec9f），无force。推送前若干连接重置/超时，GitHub官方meta确认地址范围后，仅对当前命令指定可达GitHub入口20.205.243.166，保留schannel TLS证书/主机校验，不改hosts/代理全局配置，未使用第三方转发；本地openssl后端不可用的一次尝试已放弃。远端与本地主提交一致，工作区当时clean。
+- [本次Actions46401403139](https://github.com/YOLIIIIII/wonder-orbit/actions/runs/46401403139) **completed/success**，backend job141788516534与frontend job141788515920均success。使用公开Actions API及GitHub连接器读取日志核实，不以CI配置存在代替结果。
+- 后端日志：迁移upgrade head/alembic check、Ruff检查与格式通过；普通pytest **570 passed / 1 skipped / 1 warning，9.39s**；随后独立步骤`uv run pytest backend/tests/test_postgres.py --override-ini addopts=`在TEST_POSTGRES_URL明确设置下 **1 passed，0.11s**。这是真实PG16容器中独立临时schema的JSON与外键验证，不覆盖完整应用容器、PG回滚或并发。
+- 前端日志：format/lint/typecheck/test/build通过，**96 passed / 4 files**；build1.92s，未把单次时长作为性能提升。日志另有Node依赖url.parse弃用提醒，未修改依赖或夸大为安全验证完成。
+- 用户本轮明确已完成人工体验，结合上述实现/既有真实海洋A/本地全量/CI/交付，Backlog中AGENT-007当前展示范围done；旧A无最终、B未执行、L失败、科学关键词未核实/单场景限制仍完整。其他任务状态不变，剩余P1 UX-003、INFRA-001/002、EVAL-001；M3不整体完成。
+- 当前仅追加本段和状态/交付链接的文档提交，不重跑应用或模型以“补绿色”；文档链接/范围与保护重新检查后正常push，最终头提交的新Actions结果在本轮最终报告另列，避免自引用提交SHA循环。
+
+本轮价值：招聘方得到可运行、可解释、可核验CI的Agent项目。Agent能力没有在此交付轮扩展；学习是把模型实证、规则、人工体验、干净CI/独立PG与真实发布边界分开验收。至此停止新增开发，等待用户后续明确任务。

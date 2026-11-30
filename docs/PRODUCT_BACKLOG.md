@@ -20,7 +20,8 @@
 
 - 描述与问题背景：开放目标需要实际工具选择/观察闭环，原 Explore 是确定性 Workflow。
 - 优先级：P1。
-- 状态：in_progress。
+- 状态：done。
+- 2026-11-30正式交付：用户明确完成人工体验并授权提交；实现/测试/公开证据63文件以014ec9fc8bedb405d64b5cdb273f52163f776bca正常提交并push origin/main。Actions 46401403139 backend/frontend均success，日志普通pytest570 passed/1 skipped，独立PG实际1 passed，前端96 passed及检查/构建通过。验收范围为可运行Mock/公开真实海洋A工具循环与终态/来源预算/只读审批/足迹/演示材料；无主题B真实、长期稳定性、科学事实核查与M3整体不在done声明内。[正式交付与CI](VERIFICATION.md#internship-release-20261130)。
 - 2026-11-30正式验收记录：final-v1海洋A实际3请求3296Token，search→details→submit_exploration_result；真实工具/观察/终态交付成立，结构/已见Star/预算检查通过，源库未变，窗口closed。完整实际建议和科学关键词限制见[审核](AGENT007_FINAL_LIVE_REVIEW.md)。维持in_progress等待用户体验与提交授权，不能扩写为长期稳定或科学正确，旧A/B历史不改。
 - 2026-11-29最终收束增量：每轮预算/阶段与第三次仅命名终态已实现；本地SDK/图验证、完整回归及新独立A窗口冻结见[交付](AGENT007_CLOSEOUT.md)。本轮请求0，旧A/B历史保持，新窗口budget不存在；离线增量具备授权后提交条件，真实最终闭环仍待新调用授权/验证，整体不done。
 - 预期用户价值：十分钟/零预算从兴趣档案找到方向，招聘方能运行与追溯。
