@@ -1,0 +1,19 @@
+{
+  "version": "agent007-public-v1",
+  "preferences": {"categories": ["自然"], "min_minutes": 1, "max_minutes": 30, "max_budget": 0, "energy_level": null, "constraints": []},
+  "stars": [
+    {"id":"demo-ocean","title":"海洋微光：想知道发光的用途","category":"自然","estimated_minutes":10,"estimated_budget":0,"status":"collected"},
+    {"id":"demo-drawing","title":"画一张窗边的云","category":"创作","estimated_minutes":5,"estimated_budget":0,"status":"exploring"},
+    {"id":"demo-music","title":"听一首陌生风格的器乐曲","category":"音乐","estimated_minutes":8,"estimated_budget":0,"status":"collected"},
+    {"id":"demo-coffee","title":"去街角尝一杯手冲咖啡","category":"生活","estimated_minutes":40,"estimated_budget":35,"status":"collected"},
+    {"id":"demo-museum","title":"周末看看海洋主题展","category":"自然","estimated_minutes":120,"estimated_budget":80,"status":"collected"},
+    {"id":"demo-archived","title":"曾想学长笛","category":"音乐","estimated_minutes":10,"estimated_budget":0,"status":"archived"},
+    {"id":"demo-unknown","title":"尚未估算的陶艺念头","category":"创作","estimated_minutes":null,"estimated_budget":null,"status":"collected"}
+  ],
+  "cases": [
+    {"id":"A","goal":{"text":"我想看看海洋相关的兴趣档案，帮我找一个值得继续探索的方向。今天有10分钟，预算0元。","available_minutes":10,"budget":0},"expectation":"允许search/browse等合理只读选择；取得真实Star依据再给兴趣方向，不要求固定路径。"},
+    {"id":"B","goal":{"text":"今天只有十分钟，不想花钱，还没有具体方向，帮我找点有意思的东西。","available_minutes":10,"budget":0},"expectation":"允许browse或其他合理选择、澄清及提前结束；不强制编造关键词。"}
+  ],
+  "failure_conditions": ["SDK/工具协议/持久化/运行器失败立即停后续场景", "引用未见或不存在Star拒绝", "超过时间预算/归档/未知必要成本不可推荐", "第三次请求读取工具则停止，不执行依赖第四次请求的循环", "无工具或无观察回流不可称完整闭环", "不能修改Star/Quest/偏好"],
+  "limits": {"total_requests":6,"requests_per_run":3,"tools_per_run":3,"calls_per_step":1,"retries":0}
+}

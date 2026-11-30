@@ -58,8 +58,12 @@ export async function verifyLearning(page, base, artifact) {
       .getByRole("region", { name: "基于材料的知识微探索" });
     // section has an accessible region role through its label.
     assert.equal(await card.locator("details").getAttribute("open"), null);
-    await card.getByText("查看原文与说明").focus();
-    await page.keyboard.press("Enter");
+    // Wait for the application's one-time result focus before sending the keyboard action.
+    await page.waitForFunction(
+      (id) => document.activeElement?.id === id,
+      "explore-result-" + run.run_id,
+    );
+    await card.getByText("查看原文与说明").press("Enter");
     await card.getByText("原文依据", { exact: true }).waitFor();
     assert.match(await card.innerText(), /部分.*可能/);
     assert.equal(

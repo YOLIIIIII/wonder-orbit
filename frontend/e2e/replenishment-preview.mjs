@@ -47,6 +47,19 @@ try {
       assert.equal(response.status(), 201);
       const original = await response.json();
       assert.equal(original.state.learning_card, null);
+      assert.deepEqual(original.state.proposals, []);
+      assert.equal(original.status, "succeeded");
+      assert.equal(
+        (
+          await page.request.post(
+            base + "/api/agent/runs/" + original.run_id + "/decision",
+            {
+              data: { approved: true },
+            },
+          )
+        ).status(),
+        409,
+      );
       const openOriginal = async () => {
         await page.goto(base);
         await page
@@ -60,6 +73,10 @@ try {
           .click();
       };
       await openOriginal();
+      assert.equal(
+        await page.getByRole("button", { name: "接受这个体验" }).count(),
+        0,
+      );
       let writes = [];
       const watch = (request) => {
         if (request.url().includes("/api/") && request.method() !== "GET")

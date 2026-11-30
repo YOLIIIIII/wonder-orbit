@@ -1,5 +1,16 @@
 # WonderOrbit 逐文件项目导航手册
 
+2026-11-30正式采证收尾：冻结的autonomous.py/运行器/模型配置均未改；新增docs/evidence/agent007-final-v1.json为已审核公开真实证据、AGENT007_FINAL_LIVE_REVIEW.md保存完整实际方向与分层验收。prepare_live_demo.py新增--final-evidence受限选项，从该JSON离线重建/幂等导入最新AgentRun到原专用viewer.db，使用独立request_key保留旧失败记录；默认导入仍为旧证据，不调用模型、不更改正式业务数据。启动命令仍demo.ps1 -LiveEvidence / -Web，新增请求仍Mock。截图在docs/assets/agent007-final-v1-A-{1440,390}.png。无API/Schema/迁移/依赖/产品功能变化。
+
+
+2026-11-29最终收束导航：autonomous.py新增Terminal严格互斥结果Schema、request_control/phase_contracts及PhaseDecisionClient；每轮在首条SystemMessage注入预算与阶段，原AI/ToolMessage顺序及ID不变。前两轮5工具auto，第三轮仅submit_exploration_result命名终态，复用原finalize/clarify与来源约束校验，无写权限。run_autonomous_live.py原入口新增受限--window final-v1，复用原A/七颗合成Star/预算持久化；独立.cache/agent007-final-v1、总3请求，旧CLI窗口拒绝重开，原快照/账本不改。新test_autonomous_closeout.py覆盖真实图和当前SDK经httpx.MockTransport的实际序列化，test_autonomous_live.py补窗口/冻结篡改验证。learning.mjs增加等待应用一次性结果聚焦后再键盘展开的验证同步，不改产品行为。无API/数据库迁移/依赖/旧Workflow或审批变更。[收束交付](AGENT007_CLOSEOUT.md)。
+
+
+2026-11-29续轮导航：新增 `evals/run_autonomous_live.py` / `autonomous_live_cases.json` / `backend/tests/test_autonomous_live.py`，只用于独立AGENT-007两场景窗口，复用旧durable_create/snapshot/config/诊断辅助；prepare实际保存冻结后verify，source.db只读连接，BudgetClient在唯一SDK invoke前预写attempt，closed后不可重用。`autonomous.py` 将原Prompt提为常量供冻结（内容不改），第三次读取请求在执行前stop，最终/澄清仍允许；不开放日常Live。`scripts/prepare_live_demo.py` 从审核JSON离线迁移/填充专用viewer.db与AgentRun，`demo.ps1 -LiveEvidence`查看已有Live审计、新请求仍Mock。`frontend/e2e/autonomous-live-review.mjs`覆盖真实足迹读回、预算停止、实际Mock空结果和明确Mock失败UI夹具；autonomous.mjs补主按钮状态/重复提交检查。App复用primary/Compass、并排可换行字段与中文停止原因；styles只加分隔/换行。无新表/依赖/旧Workflow与审批变更。正式结果：[AGENT007_LIVE_REVIEW](AGENT007_LIVE_REVIEW.md)，真实路径不与Fake混同。
+
+
+2026-11-29 局部导航：新增 `backend/app/autonomous.py`（独立 StateGraph、只读参数Schema、Mock/预备Live客户端与执行器），`backend/tests/test_autonomous.py`（Fake SDK真实图/数据库路径及安全回归）。`main.py` 新增 POST `/api/agent/autonomous`，调用 begin_run→AutonomousExplorer.execute→finish_run，沿用AgentRun JSON与幂等，不新增表/迁移，不改变旧Workflow/审批。Live自主API本轮拒绝，原Collect/Explore仍独立工作。前端 App 首页建议区新增目标/数值约束表单→新API→原足迹，types扩展autonomous状态和事件字段，styles只调整足迹宽度；空档案保持收藏引导。`scripts/demo.ps1` 迁移固定专用SQLite→`seed_demo.py` 幂等合成数据→8000后端，`-Web`启动5173前端；`frontend/e2e/autonomous.mjs` 校验专用库/Mock与双尺寸截图，learning.mjs键盘Enter改由目标locator发出以避免异步结果焦点抢占。重要新文档入口：[展示/状态图/讲解](INTERNSHIP_DEMO.md)、[M真实完整输出](AGENT004M_LIVE_RESULT.md)；既有M冻结与入口保持，任务B后源码变化不回写冻结。
+
 核对日期：2026-10-11（Asia/Shanghai）。以本轮实际文件与源码为准，适合有 Java 后端基础、初学 Python Agent 的读者。本文解释“在哪里、怎么连起来、改完检查什么”，不另建需求或测试成绩台账。
 
 局部更新：2026-10-17 同步 UX-003 输入规则与浏览器选择器、CI 成功证据边界。未增删重要源码文件，也未改变模块职责、API、启动命令或数据流；ListInput 增加可访问标签及说明关联参数，原 split 解析保持不变。下文“本轮”和第八节首次导航检查数据保留为 2026-10-11 历史记录；最新实际执行结果见 [VERIFICATION](VERIFICATION.md) 的 UX-003 章节。
@@ -701,3 +712,19 @@ foreach ($scriptFile in @('scripts/dev.ps1', 'scripts/web.ps1')) {
 - App.tsx 的 LearningResult 根据知识请求/结束状态/无卡片提供“补充材料再探索”；startReplenishing 仅预填旧 request 中的用户字段，复用 Explore 表单/生成 API，提交不带 parent_run_id。J 的 resolve_continuation 与来源门控不变。
 - [test_replenishment.py](../backend/tests/test_replenishment.py)验证新用户材料、独立根Run、原Run/审批/幂等边界；[replenishment-preview.mjs](../frontend/e2e/replenishment-preview.mjs)在 frontend 目录用 node e2e/replenishment-preview.mjs 执行，必须由隔离启动器核对专用Mock数据库，并设置 E2E_ALLOW_WRITE/E2E_BASE_URL/E2E_ARTIFACT_DIR/PLAYWRIGHT_BROWSERS_PATH；不得指向个人服务。
 - [K交付与模型调用说明](AGENT004K_DELIVERY.md)、[验证](VERIFICATION.md#agent-004-k-20261123)。不增加后端API/工具/表或迁移。
+
+
+### 2026-11-23 · L 独立知识质量评测
+
+- [run_knowledge_quality_l.py](../evals/run_knowledge_quality_l.py)默认输出离线计划；[knowledge_l_cases.json](../evals/knowledge_l_cases.json)固定四例及公开父上下文，[KNOWLEDGE_L_RUBRIC.md](../evals/KNOWLEDGE_L_RUBRIC.md)规定分层评价、未来授权命令与4次不可补用窗口。独立.cache/knowledge-quality-l-budget及raw.json，不读数据库；与G/v1/v3入口、账本、结果分离。
+- 调用链：固定公开快照→当前ModelAdapter.proposals→预写尝试→捕获SDK参数/消息/usage→原DTO→共享offset/source gate及Quest纯规则诊断→人工逐维not_rated。L-04固定原始材料接续，不发送AI结果；仅适配层，不冒称J完整Workflow。
+- model_adapter.py的无材料knowledge Mock fallback仅返回简洁说明和零Quest；Workflow沿用succeeded/不可审批，App沿用K补充入口，无新API/表/迁移。旧Run不重算。
+- [test_knowledge_quality_l.py](../backend/tests/test_knowledge_quality_l.py)使用Fake SDK测试授权/账本/失败/参数/usage/离线访问；方向回归与K隔离浏览器覆盖零Quest及审批。验证见[本轮记录](VERIFICATION.md#agent-004-l-20261123)。
+
+
+### 2026-11-24 · L 首次真实调用的版本证据
+
+- 独立忽略目录 `.cache/knowledge-quality-l-freeze-20261124` 保存manifest.json/manifest.sha256、snapshot、K补丁、依赖版本，以及只读freeze_guard、测试、Settings预检和一次性try/finally调用方脚本；它不改变L生产采样器/Prompt/Schema，也不混入正式额度账本。调用前/后分别校验源码与报告哈希。
+- [先前预检停止报告](AGENT004L_LIVE_REVIEW.md)保持原字节；新建[首次正式审核报告](AGENT004L_FIRST_LIVE_REVIEW.md)，记录L-01工具调用失败及未执行三例，失败响应正文/工具详情未被既有冻结采样器保存的限制明确保留。未经新任务不修改采样器或补跑。
+
+2026-11-24 · M调用链补充：`ModelAdapter.request`在SDK响应后、原协议判断前调用 `backend/app/tool_diagnostics.py:protocol_diagnostics`，仅赋值实例内存 `last_tool_diagnostics`，不写库、不返回前端；诊断失败继续原校验。`evals/run_tool_diagnostic_m.py`复用L contexts/preflight及v3 durable_create/snapshot，公开材料专用单槽入口在SDK调用前核对独立源码快照并预写attempt，响应后先筛选证据再交回原adapter校验。默认离线计划；`--freeze`只建立独立M快照；本轮禁止真实入口，未来需新授权。测试为 `backend/tests/test_tool_diagnostics_m.py`；精确参数/路径/边界见[报告](AGENT004M_DIAGNOSTICS.md)。无业务数据库迁移或前端调用链变化。

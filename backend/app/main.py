@@ -16,6 +16,7 @@ from .models import AgentRun, Quest, QuestStar, Reflection, Star, UserPreference
 from .retrieval import record_dict, relations, search, star_dict
 from .schemas import AgentRequest, Decision, Preferences, Proposal, ReflectionInput, StarInput
 from .workflow import Workflow, finish_run
+from .autonomous import AutonomousExplorer, ExploreGoal, decision_client
 
 app = FastAPI(title="WonderOrbit · 星屿", version="0.1.0")
 app.add_middleware(
@@ -91,6 +92,22 @@ def begin_run(session, kind, payload, key):
 
 def adapter():
     return ModelAdapter(settings())
+
+
+@app.post("/api/agent/autonomous", status_code=201)
+def autonomous_explore(goal: ExploreGoal, session: DB, key: Key = None):
+    try:
+        client = decision_client(settings())
+    except ValueError as exc:
+        raise HTTPException(409, "自主探索 Live 尚未授权，请使用隔离 Mock 演示环境") from exc
+    run, fresh = begin_run(session, "autonomous", goal.model_dump(), key)
+    if fresh:
+        run.model_name = "mock-decision-simulation-v1"
+        start = perf_counter()
+        AutonomousExplorer(session, run, client).execute(goal)
+        finish_run(run, start)
+        session.commit()
+    return run_dict(run)
 
 
 def execute_run(session, run, request):

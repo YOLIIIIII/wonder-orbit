@@ -12,7 +12,7 @@ export async function verifyDirections(page, base, artifact) {
   const questsBefore = (await read("/quests")).length;
   const preferenceBefore = await read("/preferences");
   const options = [
-    ["想了解一点知识", "knowledge", "找到一份入门材料"],
+    ["想了解一点知识", "knowledge", null],
     ["想动手试试看", "hands_on", "做一次文字排序小尝试"],
     ["想发挥一点创意", "creative", "构思一份小创作"],
     ["还没想好", undefined, "写三个好奇问题"],
@@ -38,15 +38,32 @@ export async function verifyDirections(page, base, artifact) {
       const run = await wire.json();
       assert.equal(run.mode, "mock");
       assert.equal(run.state.request.exploration_direction, direction);
-      assert.ok(run.state.proposals.length);
-      assert.ok(
-        run.state.proposals.every((p) => new RegExp(resultTitle).test(p.title)),
-      );
+      if (direction === "knowledge") {
+        assert.deepEqual(run.state.proposals, []);
+        assert.equal(run.status, "succeeded");
+      } else {
+        assert.ok(run.state.proposals.length);
+        assert.ok(
+          run.state.proposals.every((p) =>
+            new RegExp(resultTitle).test(p.title),
+          ),
+        );
+      }
       await page.getByText("正在处理，请稍候…").waitFor({ state: "hidden" });
-      await page
-        .getByRole("heading", { name: new RegExp(resultTitle) })
-        .first()
-        .waitFor();
+      if (direction === "knowledge") {
+        await page
+          .getByRole("button", { name: "补充材料再探索", exact: true })
+          .waitFor();
+        assert.equal(
+          await page.getByRole("button", { name: "接受这个体验" }).count(),
+          0,
+        );
+      } else {
+        await page
+          .getByRole("heading", { name: new RegExp(resultTitle) })
+          .first()
+          .waitFor();
+      }
       await page.screenshot({
         path: `${artifact}/direction-result-${direction || "unset"}-${width}.png`,
         fullPage: true,

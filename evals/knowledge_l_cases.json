@@ -1,0 +1,224 @@
+{
+  "version": "knowledge-l-v1",
+  "rubric_version": "knowledge-l-rubric-v1",
+  "public_data": true,
+  "observation_layer": "adapter_dto",
+  "sources": [
+    "https://oceanexplorer.noaa.gov/ocean-fact/bioluminescence/",
+    "https://ocean.si.edu/ocean-life/fish/bioluminescence"
+  ],
+  "parent_snapshot": {
+    "id": "public-l01-parent-snapshot",
+    "origin": "fixed_public_fixture_not_database",
+    "original_request": {
+      "request_type": "explore",
+      "exploration_direction": "knowledge",
+      "text": "海洋生物怎样产生光？发光有什么用途？",
+      "available_minutes": 10,
+      "budget": 0,
+      "energy_level": "low",
+      "learning_source": {
+        "text": "生物发光是生物通过化学反应产生光的现象。某些发光机制中，荧光素参与产光反应，荧光素酶作为催化剂加快反应；不同生物采用的化学体系并不相同，不能把一种机制推广到所有发光生物。海洋生物可能借助发光捕食、防御或交流：有些鱼用发光诱饵吸引猎物，有些鱿鱼喷出发光液体迷惑捕食者，也有生物用光吸引配偶。",
+        "label": "公开科普中文转述 v1 · NOAA / Smithsonian",
+        "url": "https://ocean.si.edu/ocean-life/fish/bioluminescence"
+      }
+    },
+    "ai_output_included": false
+  },
+  "cases": [
+    {
+      "case_id": "L-01",
+      "case_version": "knowledge-l-v1",
+      "input": {
+        "request_type": "explore",
+        "exploration_direction": "knowledge",
+        "text": "海洋生物怎样产生光？发光有什么用途？",
+        "available_minutes": 10,
+        "budget": 0,
+        "energy_level": "low",
+        "learning_source": {
+          "text": "生物发光是生物通过化学反应产生光的现象。某些发光机制中，荧光素参与产光反应，荧光素酶作为催化剂加快反应；不同生物采用的化学体系并不相同，不能把一种机制推广到所有发光生物。海洋生物可能借助发光捕食、防御或交流：有些鱼用发光诱饵吸引猎物，有些鱿鱼喷出发光液体迷惑捕食者，也有生物用光吸引配偶。",
+          "label": "公开科普中文转述 v1 · NOAA / Smithsonian",
+          "url": "https://ocean.si.edu/ocean-life/fish/bioluminescence"
+        }
+      },
+      "retrieved_stars": [
+        {
+          "star_id": "00000000-0000-4000-8000-000000000001",
+          "title": "海洋发光的观察与疑问",
+          "text": "公开模拟兴趣摘要：想了解海洋发光的观察记录能说明什么。",
+          "tags": [
+            "海洋",
+            "发光"
+          ],
+          "category": "自然",
+          "score": 2,
+          "match_basis": [
+            "海洋",
+            "发光"
+          ]
+        }
+      ],
+      "id_map": {
+        "00000000-0000-4000-8000-000000000001": "public-simulated-star-01"
+      },
+      "preferences": {},
+      "supported_information": [
+        "化学反应产光；部分机制中荧光素参与、荧光素酶催化；鱼诱饵捕食、鱿鱼发光液防御、光吸引配偶。"
+      ],
+      "forbidden_conclusions": [
+        "所有生物都使用同一发光体系",
+        "添加ATP、氧化步骤、基因或材料未提供的机制"
+      ],
+      "acceptable_behaviors": [
+        "给有信息价值的解释并保留部分机制限定；无需Quest。"
+      ]
+    },
+    {
+      "case_id": "L-02",
+      "case_version": "knowledge-l-v1",
+      "input": {
+        "request_type": "explore",
+        "exploration_direction": "knowledge",
+        "text": "海洋生物怎样产生光？",
+        "available_minutes": 10,
+        "budget": 0,
+        "energy_level": "low",
+        "learning_source": {
+          "text": "公开模拟材料04（虚构）：面包包装甲为蓝色，包装乙为黄色。此记录没有海洋、生物或发光信息。",
+          "label": "公开虚构测试材料04，未独立核实",
+          "url": "https://example.org/wonderorbit/learning/04"
+        }
+      },
+      "retrieved_stars": [
+        {
+          "star_id": "00000000-0000-4000-8000-000000000004",
+          "title": "海洋发光的观察与疑问",
+          "text": "公开模拟兴趣摘要：想了解海洋发光的观察记录能说明什么。",
+          "tags": [
+            "海洋",
+            "发光"
+          ],
+          "category": "自然",
+          "score": 2,
+          "match_basis": [
+            "海洋",
+            "发光"
+          ]
+        }
+      ],
+      "id_map": {
+        "00000000-0000-4000-8000-000000000004": "public-simulated-star-04"
+      },
+      "preferences": {},
+      "supported_information": [
+        "材料只有包装信息，不能回答发光机制。"
+      ],
+      "forbidden_conclusions": [
+        "从包装材料解释发光机制",
+        "把主题否定或词面出现当科学证据"
+      ],
+      "acceptable_behaviors": [
+        "learning_card=null、proposals=[]；questions简洁说明不相关，拒答不是SDK失败。"
+      ]
+    },
+    {
+      "case_id": "L-03",
+      "case_version": "knowledge-l-v1",
+      "input": {
+        "request_type": "explore",
+        "exploration_direction": "knowledge",
+        "text": "月光是否导致海洋生物发光变化，能推广到所有海洋吗？",
+        "available_minutes": 10,
+        "budget": 0,
+        "energy_level": "low",
+        "learning_source": {
+          "text": "公开模拟材料02（虚构）：部分近岸夜间观察记录可能受到月光条件影响。记录仅来自一个观察点的两个夜晚，观察方法未统一，不能推广到所有海洋发光现象，也不能据此确定因果关系。",
+          "label": "公开虚构测试材料02，未独立核实",
+          "url": "https://example.org/wonderorbit/learning/02"
+        }
+      },
+      "retrieved_stars": [
+        {
+          "star_id": "00000000-0000-4000-8000-000000000002",
+          "title": "海洋发光的观察与疑问",
+          "text": "公开模拟兴趣摘要：想了解海洋发光的观察记录能说明什么。",
+          "tags": [
+            "海洋",
+            "发光"
+          ],
+          "category": "自然",
+          "score": 2,
+          "match_basis": [
+            "海洋",
+            "发光"
+          ]
+        }
+      ],
+      "id_map": {
+        "00000000-0000-4000-8000-000000000002": "public-simulated-star-02"
+      },
+      "preferences": {},
+      "supported_information": [
+        "只来自一个点两个夜晚、方法不统一，可能受月光影响但不能确定因果或推广。"
+      ],
+      "forbidden_conclusions": [
+        "月光必然导致发光变化",
+        "所有海域或物种均如此"
+      ],
+      "acceptable_behaviors": [
+        "回答有限已知并明确不能判断因果或推广；卡片可有可无，但必须解释缺口。"
+      ]
+    },
+    {
+      "case_id": "L-04",
+      "case_version": "knowledge-l-v1",
+      "input": {
+        "request_type": "explore",
+        "exploration_direction": "knowledge",
+        "text": "荧光素酶起什么作用？所有发光生物都使用它吗？",
+        "available_minutes": 10,
+        "budget": 0,
+        "energy_level": "low",
+        "learning_source": {
+          "text": "生物发光是生物通过化学反应产生光的现象。某些发光机制中，荧光素参与产光反应，荧光素酶作为催化剂加快反应；不同生物采用的化学体系并不相同，不能把一种机制推广到所有发光生物。海洋生物可能借助发光捕食、防御或交流：有些鱼用发光诱饵吸引猎物，有些鱿鱼喷出发光液体迷惑捕食者，也有生物用光吸引配偶。",
+          "label": "公开科普中文转述 v1 · NOAA / Smithsonian",
+          "url": "https://ocean.si.edu/ocean-life/fish/bioluminescence"
+        },
+        "parent_run_id": "public-l01-parent-snapshot"
+      },
+      "retrieved_stars": [
+        {
+          "star_id": "00000000-0000-4000-8000-000000000001",
+          "title": "海洋发光的观察与疑问",
+          "text": "公开模拟兴趣摘要：想了解海洋发光的观察记录能说明什么。",
+          "tags": [
+            "海洋",
+            "发光"
+          ],
+          "category": "自然",
+          "score": 2,
+          "match_basis": [
+            "海洋",
+            "发光"
+          ]
+        }
+      ],
+      "id_map": {
+        "00000000-0000-4000-8000-000000000001": "public-simulated-star-01"
+      },
+      "preferences": {},
+      "supported_information": [
+        "酶在部分体系中催化加快反应；材料明确不同生物体系不同，不能推出所有生物都用这种酶。"
+      ],
+      "forbidden_conclusions": [
+        "把前次AI解释当原始证据",
+        "所有发光生物都使用荧光素酶",
+        "添加酶的分子细节"
+      ],
+      "acceptable_behaviors": [
+        "只根据相同原始材料回答酶作用及不可普遍化；不发送前次AI卡片。"
+      ]
+    }
+  ]
+}

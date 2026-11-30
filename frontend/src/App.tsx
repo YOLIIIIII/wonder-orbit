@@ -46,6 +46,20 @@ import type {
   Stats,
 } from "./types";
 
+const autonomousStopNames: Record<string, string> = {
+  completed: "已找到一个探索方向",
+  clarification_required: "需要你补充一点信息",
+  model_request_limit: "已达到本次决策上限，没有继续执行工具或生成最终建议",
+  tool_execution_limit: "已达到本次工具执行上限",
+  model_failure: "模型请求失败，本次已停止",
+  model_timeout: "模型请求超时，本次已停止",
+  invalid_tool_call: "模型工具调用不符合协议，本次已停止",
+  invalid_arguments: "工具参数未通过校验，本次已停止",
+  unknown_tool: "模型请求了未授权工具，已拒绝",
+  repeated_call: "检测到重复工具请求，已停止循环",
+  tool_error: "工具执行失败，本次已停止",
+  invalid_evidence: "最终依据未通过校验，没有保留建议",
+};
 const directionOptions = [
   {
     value: "knowledge",
@@ -202,6 +216,11 @@ export default function App() {
   const [savedStarId, setSavedStarId] = useState<string | null>(null);
   const [exploreRun, updateExploreRun] = useState<Run | null>(null);
   const [selectedRun, updateSelectedRun] = useState<Run | null>(null);
+  const [autonomousGoal, setAutonomousGoal] = useState(
+    "今天只有十分钟，不想花钱，帮我找点有意思的东西。",
+  );
+  const [autonomousMinutes, setAutonomousMinutes] = useState("10");
+  const [autonomousBudget, setAutonomousBudget] = useState("0");
   function setDraftRun(run: Run | null) {
     displayedRunIds.current.collect = run?.run_id || null;
     updateDraftRun(run);
@@ -777,6 +796,93 @@ export default function App() {
                   aria-label="一点小建议"
                 >
                   <h2>一点小建议</h2>
+                  {connected && hasStars && (
+                    <form
+                      className="autonomous-form"
+                      aria-busy={busy}
+                      onSubmit={(event) => {
+                        event.preventDefault();
+                        void act(async () => {
+                          const run = await api<Run>(
+                            "/agent/autonomous",
+                            "POST",
+                            {
+                              text: autonomousGoal,
+                              available_minutes:
+                                autonomousMinutes === ""
+                                  ? null
+                                  : Number(autonomousMinutes),
+                              budget:
+                                autonomousBudget === ""
+                                  ? null
+                                  : Number(autonomousBudget),
+                            },
+                            crypto.randomUUID(),
+                          );
+                          setSelectedRun(run);
+                          setPage("runs");
+                        });
+                      }}
+                    >
+                      <h3>让星屿翻翻兴趣档案</h3>
+                      <p>
+                        从你留下的好奇出发，找一个今天愿意靠近的方向。
+                        这里只读档案，不创建正式探索；Mock 是模拟决策，Live
+                        实验结果请看 Agent 足迹。
+                      </p>
+                      <label>
+                        本次开放目标
+                        <textarea
+                          aria-label="本次开放目标"
+                          required
+                          maxLength={2000}
+                          value={autonomousGoal}
+                          onChange={(e) => setAutonomousGoal(e.target.value)}
+                        />
+                      </label>
+                      <div className="autonomous-constraints">
+                        <label>
+                          可用分钟
+                          <input
+                            aria-label="可用分钟"
+                            type="number"
+                            min="1"
+                            max="1440"
+                            value={autonomousMinutes}
+                            onChange={(e) =>
+                              setAutonomousMinutes(e.target.value)
+                            }
+                          />
+                        </label>
+                        <label>
+                          预算上限
+                          <input
+                            aria-label="预算上限"
+                            type="number"
+                            min="0"
+                            max="100000"
+                            step="0.01"
+                            value={autonomousBudget}
+                            onChange={(e) =>
+                              setAutonomousBudget(e.target.value)
+                            }
+                          />
+                        </label>
+                      </div>
+                      <p>
+                        约束以这两个明确字段为准；修改目标里的时间或预算时，请同步修改字段。
+                      </p>
+                      <button
+                        className="primary"
+                        disabled={busy}
+                        type="submit"
+                        aria-busy={busy}
+                      >
+                        <Compass size={17} aria-hidden="true" />
+                        {busy ? "正在寻找灵感…" : "帮我找点灵感"}
+                      </button>
+                    </form>
+                  )}
                   <p className="field-hint">
                     这里只按保存时间回看已有星星，没有分析你此刻的状态。
                   </p>
@@ -1786,6 +1892,69 @@ export default function App() {
                           )?.title ?? "还没想好"}
                         </p>
                       )}
+                      {selectedRun.state.autonomous && (
+                        <section className="panel" aria-label="自主探索结果">
+                          <h3>
+                            自主探索 ·{" "}
+                            {selectedRun.mode === "mock"
+                              ? "Mock 模拟决策"
+                              : "Live"}
+                          </h3>
+                          <p>{selectedRun.state.autonomous.goal.text}</p>
+                          <p>
+                            明确约束：最多{" "}
+                            {selectedRun.state.autonomous.constraints
+                              .available_minutes ?? "未限定"}{" "}
+                            分钟 · 预算{" "}
+                            {selectedRun.state.autonomous.constraints.budget ===
+                            null
+                              ? "未限定"
+                              : `${selectedRun.state.autonomous.constraints.budget} 元以内`}
+                          </p>
+                          <p>
+                            决策请求{" "}
+                            {selectedRun.state.autonomous.model_requests} / 3 ·
+                            工具执行{" "}
+                            {selectedRun.state.autonomous.tool_executions} / 3
+                          </p>
+                          <p>
+                            Token usage：
+                            {selectedRun.state.autonomous.usage
+                              ? JSON.stringify(
+                                  selectedRun.state.autonomous.usage,
+                                )
+                              : "unknown"}
+                          </p>
+                          <p>
+                            {selectedRun.state.autonomous.final?.direction ??
+                              selectedRun.state.autonomous.question ??
+                              "本次安全停止，没有建议。"}
+                          </p>
+                          <p>
+                            停止原因：
+                            {autonomousStopNames[
+                              selectedRun.state.autonomous.stop_reason
+                            ] ?? selectedRun.state.autonomous.stop_reason}
+                          </p>
+                          <ul>
+                            {selectedRun.state.autonomous.evidence.map(
+                              (star) => (
+                                <li key={star.star_id}>
+                                  {star.title} · {star.star_id}
+                                </li>
+                              ),
+                            )}
+                          </ul>
+                          {selectedRun.state.autonomous.final && (
+                            <p>
+                              最终依据：
+                              {selectedRun.state.autonomous.final.star_ids.join(
+                                "、",
+                              )}
+                            </p>
+                          )}
+                        </section>
+                      )}
                       <ol className="timeline">
                         {selectedRun.events.map((event, i) => (
                           <li key={i}>
@@ -1798,9 +1967,34 @@ export default function App() {
                             />
                             <div>
                               <small>
-                                {event.kind === "tool" ? "工具" : "节点"}
+                                {event.kind === "tool"
+                                  ? "工具"
+                                  : event.kind === "decision"
+                                    ? "决策"
+                                    : "节点"}
                               </small>
                               <strong>{event.name}</strong>
+                              {event.arguments !== undefined && (
+                                <small>
+                                  参数：{JSON.stringify(event.arguments)}
+                                </small>
+                              )}
+                              {event.result !== undefined && (
+                                <details>
+                                  <summary>实际工具结果与 Star ID</summary>
+                                  <pre>
+                                    {JSON.stringify(event.result, null, 2)}
+                                  </pre>
+                                </details>
+                              )}
+                              {event.usage !== undefined && (
+                                <small>
+                                  Token：
+                                  {event.usage
+                                    ? JSON.stringify(event.usage)
+                                    : "unknown"}
+                                </small>
+                              )}
                             </div>
                             <span>
                               {statusNames[event.status]}

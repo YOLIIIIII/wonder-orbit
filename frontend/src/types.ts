@@ -83,8 +83,34 @@ export interface Run {
   elapsed_ms: number | null;
   summary: string;
   error_type: string | null;
-  events: { kind: string; name: string; status: string; elapsed_ms: number }[];
+  events: {
+    kind: string;
+    name: string;
+    status: string;
+    elapsed_ms: number;
+    arguments?: unknown;
+    result?: unknown;
+    usage?: unknown;
+  }[];
   state: {
+    autonomous?: {
+      goal: { text: string };
+      constraints: {
+        available_minutes: number | null;
+        budget: number | null;
+        min_minutes?: number;
+        energy_level?: string | null;
+        unverified_constraints?: string[];
+      };
+      evidence: { star_id: string; title: string }[];
+      model_requests: number;
+      tool_executions: number;
+      usage: unknown;
+      final: { direction: string; star_ids: string[] } | null;
+      question?: string;
+      stop_reason: string;
+      mode: string;
+    };
     request: AgentRequest;
     draft?: { draft: StarInput; missing_fields: string[]; questions: string[] };
     learning_card?: LearningCard | null;

@@ -353,6 +353,24 @@ main {
 .primary:hover:not(:disabled) {
   background: #684c96;
 }
+.autonomous-form {
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.run-detail [aria-label="自主探索结果"] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.autonomous-constraints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.autonomous-constraints > label {
+  flex: 1 1 200px;
+  min-width: 0;
+}
 .secondary {
   border: 1px solid #d8cce6;
   background: #fcfafc;
@@ -929,6 +947,8 @@ li {
   background: #c88a87;
 }
 .timeline li > div {
+  min-width: 0;
+  flex: 1;
   display: flex;
   flex-direction: column;
 }
@@ -943,6 +963,7 @@ li {
   display: block;
 }
 .timeline li > span:last-child {
+  flex-shrink: 0;
   font-size: 10px;
   margin-left: auto;
   text-align: right;

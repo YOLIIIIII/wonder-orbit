@@ -1939,3 +1939,283 @@ K最终收尾：最终源码完成后重新逐项执行前端 lint、typecheck�
 用户本轮已明确授权通过后commit/push，取代K初交付时的禁止提交快照。提交前将复核具体11路径的cached name-status/check/stat及完整staged diff；推送后核对本次SHA的push Actions终态/各Job，结果保存至.cache/agent004k-final/delivery-result.json并最终报告。此处不提前宣称CI成功，不为回填自身SHA再创建第二个提交。真实Qwen请求0；PG/完整容器/真实模型质量未在本机验证。M3穿插M2边界与剩余P0/P1见本日Backlog，下一项建议已有原材料场景人工体验及单独讨论无材料Quest问题，不自动实现。
 
 收尾文档检查：47个新增/变更段落本地链接目标存在，未逐一重查历史锚点；范围与明确11路径完全相同，保护哈希未变。本轮只追加人工反馈与真实证据，不将文档收尾冒称为再次应用测试。
+
+
+<a id="agent-004-l-20261123"></a>
+## 2026-11-23 · AGENT-004-L / EVAL-001 知识质量离线准备
+
+来源：用户本轮任务书；开始HEAD为5978d72fb4143174f99e95b84d0b35d259d8db0c，工作区干净。本轮真实Qwen授权0/执行0；未改.env、未访问个人正式库、未commit/push/云连接/部署。先核对AGENTS/ROADMAP/Backlog、IDEA-005/006及K最新证据，再审阅model_adapter/learning/schemas/workflow、G历史保护和现有EVAL规范。AGENT-004与EVAL-001整体状态仍见Backlog，准备切片不代表真实质量通过。
+
+交付：[固定四例](../evals/knowledge_l_cases.json)、[评价规范及未来命令](../evals/KNOWLEDGE_L_RUBRIC.md)、[独立入口](../evals/run_knowledge_quality_l.py)、[Fake SDK保护回归](../backend/tests/test_knowledge_quality_l.py)。案例与标准采用CRLF→LF SHA256冻结，未来正式调用前校验；不能根据输出倒改。L-01相关完整科普、L-02无关包装、L-03有限月光观察、L-04相同科普原文主动问酶作用与普遍性。引用/偏移/规则为自动证据；相关、忠实、限定、无据扩展、成熟自然与信息价值、Quest独立价值、恰当拒答及科学正确性分别人工记录not_rated，引用通过不能代替科学或语义分。
+
+入口仅adapter_dto，公开合成Star摘要与固定父上下文，不查数据库；L-04不依赖先生成的L-01答案，不发送AI卡片。父Run真实性、审批/幂等由隔离API回归覆盖，不能称完整Workflow真实模型基线。默认仅打印计划、不读.env/数据库、不联网、不创建账本；子进程audit测试阻止socket/sqlite/.env/.cache访问。正式专用.cache/knowledge-quality-l-budget尚未创建；Fake账本仅在pytest临时目录。
+
+未来需要新明确授权，窗口最多4次、L-01→02→03→04、每例一次、零重试；--allow-live和精确--authorization双条件，严格Mock/Host/Qwen配置预检，预写fsync尝试，失败/未知不补用，旧目录阻止重入，基础设施/SDK/结构失败停跑。报告分开原DTO/原偏移及纠正记录/来源门控/Quest规则/人工项；executed/complete均不表示质量合格。记录实际SDK构造参数白名单、tool_choice/schema/消息、SDK真实input/output/total计数（未知不估算）、源码/案例/标准哈希与Git SHA/dirty。未显式设置temperature等列入unset，temperature=null/not_explicitly_set，不写0；服务端默认值未知。异常只保存分类与安全字段路径，无密钥/隐藏推理。
+
+产品小修：旧mock_knowledge_proposals无论有无知识证据都构造“找到一份入门材料”；现仅返回简洁不足说明和空Quest，复用已有K补充入口。Workflow现成succeeded/409审批保护即可承接，不改真实Prompt/DTO/API/表/迁移。方向回归保留无方向/动手/创意审批，新增合成历史knowledge候选：新Run零Quest，旧Run不重算且旧候选仍可审批/幂等。K浏览器断言无接受按钮、补材料、取消不请求、明确提交新根Run与旧历史不变。
+
+环境：Windows PowerShell；项目.venv Python3.12、.tools Node22.23.3配合本机npm及已有node_modules。pytest conftest禁.env并使用tmp隔离SQLite；浏览器启动器[preview.py](../.cache/agent004l/preview.py)核对专用新库preview-l-rerun.db和8023/5193空闲，Settings.env_file=None、Mock/空Key/零重试/关闭tracing，Alembic upgrade head、health确认Mock后才运行。结束关闭服务并删除临时Vite配置。
+
+| 本轮实际命令 | 结果及证据 |
+| --- | --- |
+| `.venv/Scripts/pytest.exe -q -rs` | **497 passed / 1 skipped / 1 warning，47.83s**；PG独立环境未配置而skip，既有故意非法model_copy序列化warning保留。[最终日志](../.cache/agent004l/pytest-delivery.txt)。包括G当前合成回归、L授权/四槽/双请求/持久化失败/中断unknown/SDK失败/usage缺失/参数unset/材料及规范篡改与默认无访问audit。 |
+| `.venv/Scripts/ruff.exe check --no-cache backend evals` / `format --check --no-cache backend evals` | 通过，49文件格式符合。[check](../.cache/agent004l/ruff.txt)、[format](../.cache/agent004l/ruff-format.txt)。 |
+| frontend `npm run lint` / `typecheck` / `test` / `build` | 退出0；4 files / 96 tests通过。[lint](../.cache/agent004l/lint-final.txt)、[类型](../.cache/agent004l/typecheck.txt)、[测试](../.cache/agent004l/test.txt)、[构建](../.cache/agent004l/build.txt)。 |
+| frontend `npm run format:check` | 最终退出0。[日志](../.cache/agent004l/format-check-final.txt)。 |
+| `node e2e/smoke.mjs` | 1440/390主要闭环/四方向/来源/审批/历史通过；故障重试fixture未启用，明确skip。[日志](../.cache/agent004l/smoke.mjs.txt)。 |
+| `node e2e/continuation-preview.mjs` | 双尺寸J接续/取消/回答/不足/历史/父材料边界通过。[日志](../.cache/agent004l/continuation-preview.mjs.txt)。 |
+| `node e2e/replenishment-preview.mjs` | 双尺寸有/无原材料K入口、零Quest无接受按钮、预填/编辑/取消/非法输入、一次主动提交新根Run、旧Run/Quest/偏好不变通过。[日志](../.cache/agent004l/replenishment-preview.mjs.txt)。 |
+| `.venv/Scripts/python.exe evals/check_knowledge_g_history.py` | 22份G/v1/v3与公开历史文件哈希一致，仅只读核对，未重放正式采样。[日志](../.cache/agent004l/history-final.txt)。 |
+| `.venv/Scripts/python.exe evals/run_knowledge_quality_l.py` | 默认离线计划生成，无正式账本。[计划](../.cache/agent004l/offline-plan.json)。 |
+
+助手观察[移动无材料结果](../.cache/agent004l/direction-result-knowledge-390.png)：补充材料按钮与简短说明可见，无正式Quest接受入口；不是用户亲测认可。保留K此前仅无原材料场景人工认可的边界。
+
+失败及修正记录：新案例首次哈希错误使用CRLF字节，已统一LF并补跨平台/篡改测试；旧方向测试仍期待必有Quest，按新验收改为零Quest并保留其他方向与历史审批覆盖。首次全量pytest494 passed/1 skipped，新增usage与规范保护后496 passed/1 skipped；这些不是最终新增历史审批测试后的全量数。首次浏览器smoke在旧方向断言失败，修正后新隔离库重跑三脚本全通过。前端首次npm路径无可执行文件未执行，改为本机npm配合指定Node后通过；一次format:check命中运行中的临时Vite配置，服务退出清理后复查通过，不改生产配置。
+
+未执行：真实Qwen、真实语义/科学评分、PG独立环境、完整容器、用户本轮产品体验。旧轮测试不是本轮重跑；本节只记录上列实际命令。新规范/材料与本轮新链接/修改范围另做本地静态检查，未重查全部历史锚点。
+
+为什么用户需要：用固定可审阅案例验证知识结果，避免继续以Mock演示代替真实质量证据，也消除无材料时被要求完成形式化任务的干扰。Agent系统解决什么：建立不可补用调用预算与输出/来源/语义三层证据，保持原材料与AI结果、建议与正式审批边界。学到什么：精确引用及技术执行成功不能说明回答忠实或有学习价值；零Quest可以是完整结果，当前改善属于确定性产品策略/UX和评测可靠性，尚无Qwen能力提升证据。下一步只有获得明确授权后执行L四例窗口并人工逐维审核，不恢复历史G/v3。
+
+收尾实际检查：git diff --check通过；11个tracked修改、4个新增，暂存区为空；默认L正式账本不存在、临时Vite配置已清理。新增/变更Markdown本地链接目标检查通过（不认证外链/历史锚点），范围仅本项目授权代码/测试/评测及维护文档，详见.cache/agent004l/document-scope-check.json。最终全量497与此前494/496为本轮不同时间的实际重跑，不混用旧轮记录。
+
+
+<a id="agent-004-l-preflight-20261124"></a>
+## 2026-11-24 · AGENT-004-L 正式授权窗口：预检停止，未采样
+
+用户本轮明确授权仅L最多4次Qwen、每例1次、零重试、失败不补跑；要求源码/案例/规范符合既有冻结，任何冻结或证据完整性问题即停止，不得擅自调整条件继续。优先读取AGENTS/ROADMAP/Backlog、IDEA-005/006与L最新实证，并审阅固定案例、rubric、完整runner、当前adapter、共享门控/规则与Fake测试。开始HEAD=5978d72fb4143174f99e95b84d0b35d259d8db0c；原11个tracked修改/4个新增为上轮L遗留，未提交；没有把dirty状态误称新篡改或干净基线。
+
+**决定：真实调用0次，L-01/02/03/04全部not_run；未进入真实配置/SDK预检及Live调用段。** 案例哈希776c3c583fa3dd7cab14c92019f0f40a6d1b4aa553403b85603a8bbad9d67469及规范哈希269e393f08364467cd40e4bf1918ef5351706aace55900a0c9668c13a9e4fff0按CRLF→LF匹配；计划与上轮保存JSON相同。四例公开非敏感数据、固定父上下文、adapter_dto/无数据库、四槽/单例一次/零SDK与外层重试、失败/持久化停跑经离线审阅及测试确认。服务端配置的实际bailian/Qwen/Host/Key有效性未检验；没有凭空声称真实配置已通过。
+
+阻断证据：L的SUITE_HASH/RUBRIC_HASH是预期值，但source_hashes仅在sample创建真实报告时计算；上轮offline-plan.json和document-scope-check.json没有源码哈希，L入口及案例仍未跟踪，旧K提交不能覆盖L改动。定向搜索docs/evals/.cache/agent004l未找到既有L源码冻结清单，无法满足本次“源码哈希符合既有冻结记录”。不是发现源码哈希不匹配，而是此前未保存预期基准。上轮准备遗漏了这一证据，本轮不能通过现在补算哈希冒称历史冻结后继续。当前诊断哈希单独标current_source_hashes_for_diagnosis_only，未改Prompt/Schema/案例/rubric/Temperature/调用入口。
+
+| 本轮实际检查 | 结果 |
+| --- | --- |
+| `.venv/Scripts/python.exe evals/run_knowledge_quality_l.py` | 退出0，默认离线计划。对比上轮JSON相同；未创建正式输出或账本。[计划](../.cache/agent004l-preflight-20261124/offline-plan.json)。 |
+| `.venv/Scripts/pytest.exe -q backend/tests/test_knowledge_quality_l.py --basetemp=.cache/agent004l-preflight-20261124/pytest-tmp` | **26 passed，3.44s**；Fake SDK授权/四槽/单例一次/双请求拒绝/失败停止/未知中断/持久化失败/usage未知/参数unset/案例及规范篡改/默认离线访问保护。[日志](../.cache/agent004l-preflight-20261124/fake-sdk-tests.txt)。 |
+| `.venv/Scripts/python.exe evals/check_knowledge_g_history.py` | 退出0，22份历史G/v1/v3等证据哈希一致；不重放正式采样。[检查结果](../.cache/agent004l-preflight-20261124/history.json)。 |
+| 本地只读哈希、计划、路径核对 | 案例/规范符合预期，正式.cache/knowledge-quality-l-budget及.cache/knowledge-quality-l均不存在；当前源码哈希仅诊断用途。[预检记录](../.cache/agent004l-preflight-20261124/preflight.json)。 |
+
+计划比较首次按UTF-8读取旧输出失败（UnicodeDecodeError）；两个PowerShell重定向计划实际为gb18030，按该编码读取后JSON一致。没有重写旧计划或将此错误伪装模型失败。固定案例/规范仍按原UTF-8文件哈希；没有修复采样器编码或更改实验条件。
+
+审核报告：[AGENT004L_LIVE_REVIEW.md](AGENT004L_LIVE_REVIEW.md)完整列出四例用户问题、公开材料、固定预期、每例not_run及未观察项目；没有模型输出可展示，不以空卡片/空Quest/拒答伪装成功响应。Token usage全部unknown（无SDK响应），无调用Token总量可相加；所有语义维度not_rated，科学正确性未核实，不给Codex初评分。未生成正式raw.json或attempt，未消耗调用槽。
+
+未设置PYTHONPATH/MOCK_MODE/MODEL_MAX_RETRIES临时覆盖，未进入需要try/finally恢复的正式调用段；调用方环境原值保留，未改.env。没有打印Key、专属Host或.env内容；没有个人数据库或正式Star/Run/Quest写入，无commit/push/云连接/部署。本轮仅新增预检产物和审核/维护文档，既有源码/实验条件保持；链接/修改范围及git diff --check另行检查。未重跑全量pytest、Ruff、前端或浏览器，因为本轮无业务代码/依赖修改；上轮497 passed及96个前端测试是旧轮证据，不称本轮重跑。
+
+为什么用户需要：消费真实额度前确认实验版本可追溯。Agent系统解决什么：防止运行时记录的当前源码哈希被当成事先冻结版本证明，将执行证据与质量评分分开。学到什么：上轮案例/评分标准冻结完整，但源码冻结基准漏存；Fake通过也不能补齐这项历史证据。本轮没有模型质量样本或提升结论。M3穿插M2仍未整体完成，状态/P0/P1只见本日Backlog。下一步明确可追溯源码冻结基准及处理方式，等待用户后续指示；不自行继续第一轮/第二轮采样。
+
+本轮收尾检查：git diff --check通过；41个新增/变更Markdown本地链接目标存在（未认证外链/历史锚点）；8个诊断源码哈希在文档交付后保持相同，前后历史保护检查JSON一致。工作区11个tracked修改、5个新增（含原L遗留），暂存区为空；细节保存在.cache/agent004l-preflight-20261124/delivery-check.json。
+
+
+<a id="agent-004-l-first-live-20261124"></a>
+## 2026-11-24 · AGENT-004-L 新正式冻结基准与首次真实采样
+
+来源：用户本轮明确允许建立当天“首次真实采样前正式冻结基准”，并通过全部预检后直接沿用原最多4次/每例1次/零重试/失败不补跑授权，不是新增4次。此前[预检停止报告](AGENT004L_LIVE_REVIEW.md)及.cache/agent004l-preflight-20261124证据原样保留；未伪造11-23源码记录。本轮先读AGENTS/路线图/Backlog/Idea及最新验证，审阅L完整采样器/案例/规范、实际本地导入链、相关K源码/测试/浏览器diff、未跟踪L文件。8个此前诊断源码哈希仍一致；K生产相关diff仅无材料Mock fallback，Live Prompt/Schema/参数无未审阅变化。
+
+### 基准范围与时间
+
+**首次真实采样前正式冻结基准**实际时间：**2026-11-24T17:17:38.667958+08:00** / 09:17:38.667958Z。HEAD=5978d72fb4143174f99e95b84d0b35d259d8db0c，dirty=true。独立忽略目录[冻结清单](../.cache/knowledge-quality-l-freeze-20261124/manifest.json)、[快照](../.cache/knowledge-quality-l-freeze-20261124/snapshot)、[K差异补丁](../.cache/knowledge-quality-l-freeze-20261124/k-related.patch)；manifest自身SHA256=37415053368862a8056106d0bba99f47acb86e115fd703ec93b3b034aeb0e81f。
+
+23文件逐字节SHA256及CRLF→LF配套值：app/__init__/config/model_adapter/learning/schemas/rules；L入口、check_learning_quality、共享v3纯规则与持久化函数、run_live预检；固定案例/rubric；pyproject.toml/uv.lock；conftest及L/共享评测测试；忽略目录内冻结guard/6项测试/配置预检/一次调用脚本/scope/K补丁。完整快照包含相关未跟踪文件，依赖实际版本与Python版本记录在清单；前端/数据库不在adapter_dto调用链，不扩大其环境验证。无.env/真实凭据/私人材料。新增保护只在忽略目录，无产品/采样源码或依赖变更。冻结后未修改实验相关文件，调用前guard及调用后全23文件校验通过。
+
+### 本轮实际命令与结果
+
+环境Windows PowerShell、项目.venv Python3.12；所有测试只用Fake/临时隔离库，不访问个人库。
+
+| 实际命令/动作 | 结果及证据 |
+| --- | --- |
+| `.venv/Scripts/python.exe .cache/knowledge-quality-l-freeze-20261124/test_freeze_guard.py` | 新增**6 passed，0.108s**；同字节、含换行的源码变化、缺文件、快照修改、路径逃逸、禁止.env。[日志](../.cache/knowledge-quality-l-freeze-20261124/freeze-tests.txt)。 |
+| `.venv/Scripts/pytest.exe -q backend/tests/test_knowledge_quality_l.py --basetemp=.cache/knowledge-quality-l-freeze-20261124/pytest-tmp` | 既有**26 passed，4.06s**，未改测试以绕过保护。[日志](../.cache/knowledge-quality-l-freeze-20261124/fake-sdk-tests.txt)。 |
+| `.venv/Scripts/python.exe evals/run_knowledge_quality_l.py` | 默认离线计划通过；固定案例/规范哈希仍匹配原SUITE_HASH/RUBRIC_HASH，四例公开非敏感、顺序L-01→02→03→04；L-04固定公开父上下文不生成父Run。[计划](../.cache/knowledge-quality-l-freeze-20261124/offline-plan.txt)。 |
+| `.venv/Scripts/ruff.exe check --no-cache backend evals` | 通过。[日志](../.cache/knowledge-quality-l-freeze-20261124/ruff.txt)。 |
+| `.venv/Scripts/python.exe evals/check_knowledge_g_history.py` | 调用前后均通过，22份G/v1/v3等证据一致；只读核对未重放。[前](../.cache/knowledge-quality-l-freeze-20261124/history-before.json)/[后](../.cache/knowledge-quality-l-freeze-20261124/history-after.json)。 |
+| 调用方 `. .cache/knowledge-quality-l-freeze-20261124/launch-once.ps1` | try/finally保存/设置/恢复PYTHONPATH、MOCK_MODE、MODEL_MAX_RETRIES。真实Settings离线预检bailian/qwen3.8-flash、mock=false、max_retries=0、max_tokens=2048、timeout=30通过；不打印Key/专属Host。正式L目录未用，调用前重新校验23文件后，仅一次执行用户指定CLI命令。 |
+| `.venv/Scripts/python.exe evals/run_knowledge_quality_l.py --allow-live --authorization 'AGENT-004-L:4'` | **退出1，实际1请求**，L-01 failed/invalid_tool_call；L-02/03/04 not_run，未重试/补跑。只有L-01 attempt/result及plan，无complete。[原始报告](../.cache/knowledge-quality-l/raw.json)、[账本](../.cache/knowledge-quality-l-budget)。 |
+| 调用后源码/账本/环境核对 | 全23冻结文件未变；报告6项source_hashes按各自算法全部匹配基准（runner原字节，其余LF规范化），suite哈希、HEAD及dirty一致；旧报告字节不变。1个attempt；环境原值及存在性恢复true。[核对](../.cache/knowledge-quality-l-freeze-20261124/postflight.json)、[恢复记录](../.cache/knowledge-quality-l-freeze-20261124/environment-restoration.json)。 |
+
+### 实际结果及证据边界
+
+L-01唯一SDK响应usage为input2620/output495/total3115，耗时12552ms。实际参数qwen3.8-flash、timeout30、max_retries0、max_tokens2048、use_responses_api=false、enable_thinking=false，tool_choice=generate_quest_proposal。Temperature/top_p/seed/penalties均未显式设置，temperature=null/not_explicitly_set，供应商实际默认值未知。后三例usage=unknown（无请求），不伪造SDK返回0。剩余3个未执行槽不能补用。
+
+invalid_tool_call分类在adapter检测invalid_tool_calls、tool_calls数量或名称不符时产生；本次冻结版报告未保存失败响应正文/tool_calls详情，因此无法判明具体分支或还原495输出Token。不能猜测为未调用工具/错误名称/多工具，不能声称模型未生成文本。没有合法DTO：raw_output/validated_output/gate/quest为null，structure_valid=null，来源/引用偏移/确定性修正/预算规则未运行，不将null解释为模型主动拒答/零Quest成功。失败属于工具协议校验，不是已完成的科学/语义评价。
+
+[完整四例审核报告](AGENT004L_FIRST_LIVE_REVIEW.md)逐例保留问题/材料/预期、实际可观察状态/usage及未取得内容的原因；无可展示的合法知识卡片/discovery/Quest/questions，失败响应缺失限制明示、不伪造。全部人工维度not_rated，科学正确性未独立核实，无Codex初评。未自动修复输出、Prompt、Schema或工具；未开展第二轮/追加调用，未访问个人正式库或创建Star/Run/Quest，未修改.env、commit/push/云连接/部署。
+
+本轮未重跑无关全量pytest、前端/浏览器及PG/容器：用户明确不扩大UI范围，且未改业务源码/依赖；此前497后端/96前端是旧轮证据，不称本轮通过。当前M3穿插M2未整体完成，状态与剩余P0/P1只见Backlog。
+
+为什么用户需要：让首次真实采样有可追溯的版本、额度和失败证据。Agent系统解决什么：补齐调用前冻结→一次受控请求→SDK实际usage与停止状态的链条。学到什么：供应商首个响应未满足当前工具协议；Fake/冻结保护通过不能保证Live兼容，更不证明知识质量。本轮没有知识能力或产品策略提升结论。下一步仅人工审阅失败及证据缺口；不自动用剩余3槽继续。
+
+交付收尾：git diff --check通过；冻结目录经git check-ignore确认被忽略。71个新增/变更Markdown本地链接目标存在（不认证外链/历史锚点）；四例完整问题/材料/固定预期均在新审核报告。最终23文件冻结校验、raw/账本校验、先前停止报告哈希通过；工作区11个tracked修改、6个新增（包含前轮遗留），暂存区空。详细结果保存在.cache/knowledge-quality-l-freeze-20261124/delivery-check.json。
+
+<a id="agent-004-m-20261124"></a>
+## 2026-11-24 · AGENT-004-M 工具协议诊断与独立采证准备
+
+范围来源：用户本轮任务书；真实Qwen额度0。先读AGENTS/路线图/Backlog、IDEA-005/006与L最新记录，审阅config/adapter/锁定及实际SDK、L采样器/冻结快照/raw/预算。未发现漏存的失败响应字段，L-01具体协议分支与根因不可恢复；未猜测495输出Token。详细字段位置、模拟矩阵、教学代码及精确实验条件见 [M交付报告](AGENT004M_DIAGNOSTICS.md)。
+
+本轮只新增内存白名单协议诊断、公开材料专用M单槽采证/冻结及24项离线测试，原拒绝及Pydantic校验保持。未改Live Prompt/ProposalResult/Temperature/max_tokens/tool_choice/模型/重试/知识Quest策略/config/锁文件；旧L Mock改动是原工作区内容。未改.env、未访问个人库、未重放历史采样、未commit/push/云连接/发布。M正式输出/额度目录均未创建；快照为离线准备，不是请求授权。
+
+环境：Windows PowerShell、项目.venv Python3.12、仓库已有Node22.23.3与frontend/node_modules。pytest conftest禁.env、清空真实Key、Mock/Fake并使用tmp隔离SQLite；实际SDK转换测试只调用本地转换函数，无网络。所有写入限本项目。
+
+| 实际命令/检查 | 本轮结果/证据 |
+| --- | --- |
+| `.venv/Scripts/pytest.exe -q backend/tests/test_tool_diagnostics_m.py --basetemp=.cache/agent004m/expanded-tmp` | **24 passed，10.08s**；九类矩阵、fail closed、诊断异常、敏感canary、实际SDK本地转换、独立单槽/失败中断/存储/冻结保护。[日志](../.cache/agent004m/m-tests.txt)。 |
+| `.venv/Scripts/pytest.exe -q -rs --basetemp=.cache/agent004m/final-tmp` | **521 passed / 1 skipped / 1 warning，72.80s**；未排除历史测试。PG未配置隔离集成环境跳过；warning为既有故意非法model_copy序列化提示。[日志](../.cache/agent004m/pytest-final.txt)。 |
+| `.venv/Scripts/ruff.exe check --no-cache backend evals` | 通过。[日志](../.cache/agent004m/ruff.txt)。 |
+| Node22下 `npm run lint` / `npm run typecheck` / `npm run test` / `npm run build`（frontend） | 四项退出0；**96 tests / 4 files**，build 1581 modules。[lint](../.cache/agent004m/frontend-lint.txt)、[typecheck](../.cache/agent004m/frontend-typecheck.txt)、[test](../.cache/agent004m/frontend-test.txt)、[build](../.cache/agent004m/frontend-build.txt)。 |
+| `.venv/Scripts/python.exe .cache/agent004m/check_evidence.py` | Fake实际调用与L已存请求的messages、tool_schema、tool_options、构造参数全部相同；112份L文件/旧报告字节不变；当前SDK四版本与锁相同。[核对](../.cache/agent004m/evidence-check.json)、[保护清单](../.cache/agent004m/protected-before.json)。 |
+| `.venv/Scripts/python.exe evals/check_knowledge_g_history.py` | 22份历史文件哈希通过，仅只读不重放。[日志](../.cache/agent004m/history.txt)。 |
+| `.venv/Scripts/python.exe .cache/agent004m/prepare_offline.py` | 默认M计划无网络/SQLite/.env/数据库文件访问；独立23文件快照及manifest哈希/SDK版本验证通过，requests=0。[计划](../.cache/agent004m/offline-plan.json)、[冻结](../.cache/knowledge-diagnostic-m-freeze/manifest.json)、[准备日志](../.cache/agent004m/freeze-plan.txt)。 |
+| `git diff --check` 及变更文档本地链接/范围检查 | 通过；忽略目录的离线证据未加入暂存区，最终检查见[交付核对](../.cache/agent004m/delivery-check.json)。 |
+
+真实记录的初次失败：M测试首跑15 passed/1 failed，因共享测试config默认为max_tokens1024，M严格要求L-01的2048；修正测试配置后24项与最终全量通过，未放宽入口校验。首个完整pytest为513 passed/1 skipped，是新增后续8项测试之前的中间运行，不与最终521混为一谈。前端初次命令用了系统Node16：typecheck通过，lint因structuredClone缺失、test/build因fs/promises.constants缺失失败；切换已有Node22后四项全部重跑成功，未升级/改锁文件。
+
+未执行：任何真实模型请求、新M真实窗口、个人数据库、浏览器E2E、PG/容器。原因：本轮真实额度0且只授权离线诊断；没有UI变动，不新增浏览器场景；独立PG/容器环境未提供。历史浏览器及L真实结果不是本轮重跑。没有取得新ProposalResult真实样本或任何语义质量评分，不宣称修复Qwen兼容或提高知识质量。
+
+为什么用户需要：下一次协议失败能够提供分类和安全证据，减少再次无法定位的额度浪费。Agent系统解决什么：补齐SDK解析→工具协议→Schema参数三层可观测性，同时不改变候选校验和审批权限。学到什么：请求/usage不能替代响应证据；非法JSON、调用协议不合格和Schema参数错误属于不同层次，Fake只能验证处理路径，不能还原L或证明真实质量。属于Agent可靠性工程，无UI/UX或模型能力提升结论。
+
+当前M3穿插M2未整体完成；本轮离线切片交付后停止，AGENT-004/EVAL-001整体保持in_progress。无新增已证实P0，剩余P1为UX-003、INFRA-001/002、EVAL-001。下一项仅建议新明确授权后M-01单请求，不能复用L余槽。Git HEAD仍为5978d72fb4143174f99e95b84d0b35d259d8db0c；工作区11个tracked修改、10个未跟踪文件（含既有L遗留），暂存区空，无commit/push。
+
+<a id="internship-demo-20261129"></a>
+## 2026-11-29 · M-01正式诊断 / AGENT-007实习展示
+
+来源：用户本轮任务书。读取AGENTS/ROADMAP/Backlog、IDEA-005/006/016、L/M最新实证，复评全部未完成含deferred，新增AGENT-007/IDEA-017。当前M3穿插M2未整体完成，近期展示切片优先。旧任务不设done。
+
+A：M调用前23文件冻结/完整快照/manifest及SDK校验、独立未用窗口、L-01输入/messages/Prompt/Schema/tool_options/实际参数一致；112份L文件、G/v1/v3等22份历史哈希通过。50项L/M Fake通过。临时进程MOCK_MODE=false、MODEL_MAX_RETRIES=0，try/finally恢复，PYTHONPATH=backend;evals；实际原命令 `.venv/Scripts/python.exe evals/run_tool_diagnostic_m.py --allow-live --authorization AGENT-004-M:1 --public-materials-only`。实际1次请求/零重试：executed、structure_valid、conditions=[]，generate_quest_proposal/object，有效1无效0、finish_reason=tool_calls。2620输入+520输出=3140 Token。只读引用检查保留知识卡、原偏移24/85更正20/85、Quest0；语义not_rated，保留超出材料推导的审阅问题，不推断L根因。[完整实际内容/自动检查](AGENT004M_LIVE_RESULT.md)。M冻结/账本/raw共29文件字节保护再次通过。任务B之后源码改变不重新冻结、不重跑M。
+
+B/C：独立真实StateGraph的decide→条件execute_tool/finalize/clarify/stop，工具执行以原SDK tool_call_id生成ToolMessage供下一决策。程序3请求/3只读执行/单步1调用/零重试；实际状态/权限取舍见[交付](INTERNSHIP_DEMO.md)。[两条Fake证据](evidence/autonomous-paths.json)来自生产图和隔离SQLite，模型browse/search不同请求导致实际执行不同工具；不是Qwen实证。Live自主API本轮关闭，实际自主Live0。
+
+D：`powershell -File scripts/demo.ps1`、另一终端`powershell -File scripts/demo.ps1 -Web`。Alembic迁移现有结构，七颗公开合成Star，固定`.cache/intern-demo/demo.db`且seed拒绝其他库，不清空个人库。桌面/移动[截图及2–3分钟讲解](INTERNSHIP_DEMO.md)。本机演示服务保留供用户体验，无公网发布。
+
+E 实际环境：Windows PowerShell、.venv Python3.12、仓库Node22.23.3；pytest conftest禁.env/真实Key/trace、tmp隔离SQLite，浏览器核对目标库与合成ID。
+
+| 实际命令/检查 | 结果与证据 |
+| --- | --- |
+| `.venv/Scripts/pytest.exe -q -rs --basetemp=.cache/intern-demo/delivery-tmp` | **542 passed / 1 skipped / 1 warning，97.66s**；21项新增图/Fake/API测试、旧Collect/Explore/J/K/审批全量不排除。[日志](../.cache/intern-demo/pytest-delivery.txt)。PG缺隔离环境跳过；warning为既有故意非法model_copy序列化。 |
+| `.venv/Scripts/ruff.exe check --no-cache backend evals scripts/seed_demo.py` | 通过，[日志](../.cache/intern-demo/ruff.txt)。 |
+| frontend在Node22执行 `npm run lint`、`npm run typecheck`、`npm run test`、`npm run build`、`npm run format:check` | [lint](../.cache/intern-demo/frontend-lint-latest.txt)、[类型](../.cache/intern-demo/frontend-typecheck-latest.txt)、[96项测试](../.cache/intern-demo/frontend-test-latest.txt)、[构建](../.cache/intern-demo/frontend-build-latest.txt)、[格式](../.cache/intern-demo/frontend-format-latest.txt)，最终结果核对记于下方。 |
+| `node frontend/e2e/autonomous.mjs` | 1440/390px首页→实际只读图→足迹/摘要/ID/计数/Mock/unknown；审批409，Quest未增，无pageerror/溢出。[日志](../.cache/intern-demo/browser-latest.txt)、[运行JSON](../.cache/intern-demo/browser.json)。E2E_ALLOW_WRITE=true，DATABASE_URL核对专用库，PLAYWRIGHT_BROWSERS_PATH=项目.cache/browsers。 |
+| `.venv/Scripts/python.exe .cache/intern-demo/regression_final.py` | 新隔离库`.cache/intern-demo/regression-final/preview-final.db`；smoke.mjs、continuation-preview.mjs、replenishment-preview.mjs全部退出0，双尺寸，原收集/审批/探索/反馈/偏好/知识卡/J/K通过。[日志](../.cache/intern-demo/regression-final-launch.txt)。浏览器故障注入/重试fixture未启用，明确skip，不冒称该浏览器路径通过。 |
+| 证据保护/范围 | L112文件不变、G等22历史文件通过、M29文件不变；.cache/intern-demo/m-protected.json、history.txt；未重放采样。git diff --check/最终链接与任务范围核对见交付核对记录。 |
+
+保留首轮失败：图12 passed/3 failed因夹具缺少时间估算而被正确过滤，补夹具不放宽规则；之后15通过再扩至21。前端95 passed/1 failed因新增表单违反旧空档案无文本框，限定已连接且有档案显示后96通过。首次浏览器缺系统默认浏览器，切换项目已有.cache/browsers，未安装外部文件。完整smoke原知识卡键盘焦点竞争超时，改为locator.press Enter后全套重跑成功。新增偏好字段曾引起移动长JSON溢出，改中文数值摘要后双尺寸重跑成功。中间536/539是本轮过程结果；旧521不是本轮最终结果。
+
+F：未验证自主Qwen真实决策、用户体验、知识语义质量、PG/容器；本轮未提交推送，未触发新CI。未来授权建议仅两个公开合成Run，每Run≤3请求/≤3只读执行、合计≤6 Qwen请求，30秒/2048 tokens、tool_choice=auto、零重试、失败不补跑，公开输入/路径预期/证据范围见[精确计划](INTERNSHIP_DEMO.md)。执行前另准备冻结/不可重用账本/准确命令；本轮没有构建/执行额外Live运行器，不挪用M授权。
+
+G：HEAD仍5978d72；未commit/push/暂存、未改.env/依赖、未访问个人正式库、未云连接/部署。保留原L/M工作区和所有历史证据。建议既有L/M准备与本轮M实际结果、自主展示实现/测试/截图/文档分组审阅后提交，本轮不执行Git写入。AGENT-007离线切片交付，用户体验/Live待验收，状态只在Backlog。无新增已证实P0；剩余P1 UX-003、INFRA-001/002、EVAL-001及AGENT-007验收。
+
+为什么用户需要：可向招聘方运行和解释Agent闭环。Agent解决什么：工具决策、执行观察回流、程序预算与审计，保留审批/来源边界。学到什么：结构/引用通过不等于知识正确；Fake动态路径不能代替真实模型证据；未知成本不能视为免费。首页/足迹是UI价值，状态图/执行器/消息关联是Agent工程改进，不虚称模型质量提升。
+
+交付核对追加：frontend最新lint/typecheck/build/format全部通过，96 tests/4 files通过；542后端为最终回归。新增本地文档链接139项检查0断链，git diff --check通过、暂存区空；M29文件字节不变。完整Git文件清单与模式/额度边界见[交付核对](../.cache/intern-demo/delivery-check.json)。本机演示服务保留，停止新增开发/真实请求，等待用户体验及未来独立授权。
+
+<a id="agent007-live-20261129"></a>
+## 2026-11-29续轮 · AGENT-007主按钮/正式真实验证/体验收尾
+
+用户实际体验反馈按钮不明显，授权两个公开合成场景、总计≤6真实Qwen请求、每Run≤3请求/≤3工具、单步1工具、零重试、失败不补跑、仅只读专用库；不适用于L/M/日常Live。读取规则/路线/Backlog、IDEA-017/既有Fake证据与上轮542/96验证，复评全部未完成含deferred，维持P1与既有依赖，不把旧AGENT-004/EVAL-001设done。
+
+实际结果：A三轮search_stars(海洋)→get_star_details(demo-ocean)→请求browse_stars(limit5)，前两项实际执行并通过SDK原tool_call_id回流；第三轮读取工具被硬预算拒绝，没有第四次请求、没有最终建议。调用协议均合法，finish_reason均tool_calls，完整用户可见文本均空；3247输入/81输出/3328总Token，Run6161ms。正式运行器对任何safe_error均停全窗口（比用户列举的SDK等故障停跑更保守），因此A预算停止后B not_run、0请求，余3槽不补用。取得真实工具/观察回流，未取得含最终方向的端到端成功。完整公开目标/数据/逐轮响应/usage/关联/诊断：[审核](AGENT007_LIVE_REVIEW.md)、[已审阅公开JSON](evidence/agent007-live.json)。不推测隐藏决策原因，不混用Fake或历史结果。
+
+正式准备先实际保存源码快照/manifest哈希，再独立重算验证源码、案例、原Prompt内容、Schema、SDK/依赖版本、配置、初始库哈希；公开完整初始数据与preflight关联哈希保存。正式入口`evals/run_autonomous_live.py --prepare`与`--allow-live --authorization AGENT-007:2runs:6requests`分开执行，prepare/采样均拒绝已有窗口，不可重放。复用v3 durable_create/snapshot、原配置校验、SDK版本/类型辅助，不改L/M入口。唯一BudgetClient在每次SDK invoke前持久化/fsync attempt，SDK及外层零重试，模型只能选白名单，query_only只读连接。源库`.cache/agent007-live/source.db`七颗合成Star/1明确偏好、Quest/Reflection/Run初始0，前后文件SHA-256相同。Temp环境try/finally恢复并输出确认，trace关闭，未改.env/Key/个人库。日常API仍拒绝自主Live，viewer新增操作仍Mock。
+
+代码审阅发现第三次读取工具旧图会执行无法再观察的第三工具，调用前已修为当场stop；第三次合法final/clarify仍可结束。Prompt只提常量供冻结，内容保持；不在真实失败后修Prompt/配置补跑。按钮缺primary是灰色原因；复用现有紫色样式/Compass/各状态，分钟预算并排换行，表单边线分隔规则建议，研发术语从主按钮移走。用户可见停止原因中文化，真实usage长行移动换行。属于UI可用性与Agent预算/采证工程，不是模型质量提升。
+
+| 本轮实际命令/检查 | 结果 |
+| --- | --- |
+| `.venv/Scripts/pytest.exe -q backend/tests/test_autonomous.py backend/tests/test_autonomous_live.py --basetemp=.cache/agent007-live/ready2-tmp` | **30 passed，2.08s**，正式调用前；单一预算/attempt、真实消息关联、SDK/持久化失败停B、不可重用、敏感信息/隐藏块不保存、环境恢复、固定SDK无重试配置、第三请求路由。[日志](../.cache/agent007-live/preflight-tests-final.txt)。 |
+| `.venv/Scripts/python.exe .cache/agent007-live/preflight.py` | 实际冻结保存后重算通过，独立账本未用、只读源库/完整初始数据核对、配置30秒2048tokens零重试，无真实请求。[预检](../.cache/agent007-live/preflight.json)。 |
+| `.venv/Scripts/python.exe evals/run_autonomous_live.py --allow-live --authorization AGENT-007:2runs:6requests`，PYTHONPATH=backend;evals | **实际3请求**，A stopped、B not_run、window closed、环境恢复。[入口输出](../.cache/agent007-live/execution.txt)、[不可重用账本](../.cache/agent007-live/budget/closed.json)。本轮唯一真实调用入口。 |
+| `.venv/Scripts/pytest.exe -q -rs --basetemp=.cache/agent007-live/full-tmp` | **551 passed / 1 skipped / 1 warning，72.82s**，全量不排除历史；PG未配置隔离环境skip，warning为既有故意非法model_copy序列化。[日志](../.cache/agent007-live/pytest.txt)。旧542不是本轮结果。 |
+| `.venv/Scripts/ruff.exe check --no-cache backend evals scripts/seed_demo.py scripts/prepare_live_demo.py` | 通过；没有依赖/锁文件/数据表变更。 |
+| Node22.23.3 frontend分别执行lint/typecheck/test/build/format:check | 全部通过，**96 tests/4 files**，build1581modules。[lint](../.cache/agent007-live/frontend-lint-delivery.txt)、[类型](../.cache/agent007-live/frontend-typecheck-delivery.txt)、[test](../.cache/agent007-live/frontend-test-delivery.txt)、[build](../.cache/agent007-live/frontend-build-delivery.txt)、[格式](../.cache/agent007-live/frontend-format-delivery.txt)。 |
+| `node frontend/e2e/autonomous.mjs`，E2E_ALLOW_WRITE=true，DATABASE_URL=专用viewer路径，PLAYWRIGHT_BROWSERS_PATH=项目.cache/browsers | 1440/390px按钮primary/hover色/键盘focus-visible/loading/disabled，延迟响应重复提交仅1次API请求；实际Mock图到足迹，Quest未增、无pageerror/溢出，截图更新。[日志](../.cache/agent007-live/button-browser-final.txt)。 |
+| `node frontend/e2e/autonomous-live-review.mjs`，同一专用viewer | 真实A Live足迹读回、usage3328/预算停止/顺序/ID，双尺寸；实际Mock一分钟无结果澄清；明确Mock失败UI夹具，不冒称真实SDK失败。额外Live0，Quest未增。[日志](../.cache/agent007-live/review-browser-delivery.txt)、[证据](../.cache/agent007-live/review-browser.json)。 |
+| `.venv/Scripts/python.exe .cache/agent007-live/regression.py` | 新专用`.cache/agent007-live/regression/preview-final.db`，smoke.mjs/continuation-preview.mjs/replenishment-preview.mjs全退出0；Collect/Explore/审批/反馈/偏好/知识卡/J/K双尺寸通过。[日志](../.cache/agent007-live/regression.txt)。浏览器故障注入/retry fixture仍明确skip，未混称通过。 |
+| `.venv/Scripts/python.exe scripts/prepare_live_demo.py`及新目录portable/viewer.db重建 | 从审核JSON离线Alembic迁移/种子/真实AgentRun导入成功，幂等再次运行通过；不依赖私库或原始SDK、不调用模型。[便携重建日志](../.cache/agent007-live/portable-viewer.txt)。 |
+
+首轮失败保留：28项测试通过后Ruff发现lambda赋值，改def；扩展SDK失败停B测试暴露默认参数捕获原verify/ledger路径，首跑29通过/1失败且0真实请求，改显式传入后30通过，正式冻结在修正之后。首次按钮hover断言抢在CSS过渡结束前，改等待实际色值；首次Live移动端真实Token JSON长行溢出，局部换行修复后通过。失败UI夹具首轮只拦截列表未拦截详情，超时；补充同一Mock详情响应后通过。均为本轮实际失败，不删日志，不用补发Live验证。
+
+未执行：B、任何第四次或新Live、真实最终建议/最终来源验证、长期稳定性、PG/完整容器、新CI。原因：正式全窗口安全停跑；其余不在本轮环境/授权。真实结果不能证明知识正确，不用Fake替代。AGENT-007维持in_progress等待最终人工验收；无新增已证实P0，剩余P1为UX-003、INFRA-001/002、EVAL-001和AGENT-007验收/结束策略缺口。当前M3穿插M2仍未整体完成。
+
+所有初始39文件保留，本轮追加范围/排除项见[提交建议](COMMIT_REVIEW.md)，没有暂存/commit/push/Cloud/发布。冻结后没有修改参与实验的生产源码/Prompt/Schema/配置。历史163文件及本次正式冻结/原始证据/账本、源库哈希与Git状态/链接检查在下方最终核对追加。截图“before”为首轮实际页面，本轮after/focus/loading/Live足迹为本轮实际浏览器结果，非模型生成。
+
+用户需要：更明显的主操作、可解释真实研发实证。Agent系统解决：统一计数、持久化尝试、只读库、观察关联和最后一轮路由。学到：硬预算保护成功但模型未按时交付；程序安全与产品收束必须分别验证。后续只等待人工验收和提交授权，不扩大基础设施或使用剩余额度。
+
+最终交付核对：21文件正式源码/快照/运行配置及源库再次verify通过；历史163文件与本次冻结/账本/results合计196文件字节不变，正式attempt仅3份、closed存在。179项新增本地链接0断链，git diff --check通过，公开JSON无禁止SDK/密钥字段、变更文件密钥模式扫描0命中。HEAD仍5978d72，17个tracked修改、38个新增文件（含原39文件），暂存区空，依赖/.env相关无diff。完整清单见[交付核对](../.cache/agent007-live/delivery-check.json)。演示viewer本机服务保持运行供最终人工验收，新增操作仍Mock；本轮到此停止，不额外请求或提交。
+
+<a id="agent007-closeout-20261129"></a>
+## 2026-11-29最终收束 · AGENT-007预算阶段与命名终态（离线）
+
+来源用户本轮任务书，真实Qwen授权0。读取规则/路线/Backlog、IDEA-017和首次Live/上轮551回归实证，复评全部未完成含deferred，当前仍M3穿插M2。旧Live保持3请求3328Token，A实际search/details并观察回流、第三次browse预算拒绝，无最终；B未执行，旧窗口closed。所有原报告/公开JSON/冻结/源库/账本保留，未重跑。
+
+当前策略：每请求首条SystemMessage明确used_requests、remaining_requests_including_current、request_number、stage。前两轮5工具auto，允许提前finish/clarify；仅剩最后1次时PhaseDecisionClient只绑定submit_exploration_result，named-function格式，不暴露读取工具。Terminal方向+非空已见Star IDs或不足原因二选一，内部复用原finalize/clarify及来源/预算/状态校验；终态提交不计读取执行数、不给审批权限、不自动填建议。错协议/结构/来源/阶段仍关闭，3请求硬上限与零重试保持。详见[收束交付](AGENT007_CLOSEOUT.md)。
+
+兼容性：先核对安装langchain-openai1.7.0/core1.6.9/openai3.28.0/pydantic2.14.0及bind_tools源码名称→对象映射；查阅百炼官方Function Calling文档，明确Qwen非思考required不保证调用且思考模式不支持required/named对象。本实现enable_thinking=false，使用named终态而非required。随后当前SDK通过httpx.MockTransport实际序列化/解析，驱动生产图和隔离SQLite：[公开本地SDK证据](evidence/agent007-closeout-sdk.json)。这是真SDK+假HTTP响应，不是供应商网络兼容或新Qwen结果，合成usage不是实际消费。未保存Key/头/隐藏推理/SDK对象。[官方依据](https://help.aliyun.com/zh/model-studio/qwen-function-calling)。
+
+| 实际检查/命令 | 本轮结果 |
+| --- | --- |
+| `.venv/Scripts/pytest.exe -q backend/tests/test_autonomous.py backend/tests/test_autonomous_live.py backend/tests/test_autonomous_closeout.py --basetemp=.cache/agent007-closeout/targeted-tmp` | **43 passed，2.88s**；之后扩展6项窗口/冻结检查进入全量。两工具+终态、提前结束/澄清、最后不能检索、无依据、协议/结构/来源、关联与硬上限、当前SDK真实请求体均覆盖。[日志](../.cache/agent007-closeout/targeted.txt)。 |
+| `.venv/Scripts/pytest.exe -q -rs --basetemp=.cache/agent007-closeout/delivery-tmp` | **570 passed / 1 skipped / 1 warning，75.16s**；旧Collect/Explore/审批/J/K全量未排除。PG缺隔离环境skip；warning为既有故意非法model_copy序列化。[最终日志](../.cache/agent007-closeout/pytest-delivery.txt)。本轮首个完整回归同570/1/1，122.25s，之后只隔离窗口测试ROOT使未来账本存在不影响测试，再全量重跑；旧551不是本轮结果。 |
+| `.venv/Scripts/ruff.exe check --no-cache backend evals scripts/seed_demo.py scripts/prepare_live_demo.py` | 通过。[日志](../.cache/agent007-closeout/ruff-delivery.txt)。无依赖/迁移/产品UI变化。 |
+| Node22.23.3 frontend `npm run lint/typecheck/test/build/format:check`（分别执行） | 类型/构建通过，**96 tests/4 files**；最后lint/格式在浏览器临时配置移除后通过。[lint](../.cache/agent007-closeout/frontend-lint-final.txt)、[类型](../.cache/agent007-closeout/frontend-typecheck.txt)、[测试](../.cache/agent007-closeout/frontend-test.txt)、[构建](../.cache/agent007-closeout/frontend-build.txt)、[格式](../.cache/agent007-closeout/frontend-format-final.txt)。 |
+| `.venv/Scripts/python.exe .cache/agent007-closeout/regression_final.py` | 专用新库`.cache/agent007-closeout/regression-final/preview-final.db`；smoke/continuation-preview/replenishment-preview三个既有浏览器脚本逐项结果见[日志](../.cache/agent007-closeout/regression-final.txt)，双尺寸；原Collect/Explore/审批/J/K。浏览器故障注入/retry fixture仍明确skip，不混称该路径通过。 |
+| `.venv/Scripts/python.exe evals/run_autonomous_live.py --window final-v1 --prepare`，PYTHONPATH=backend;evals | 真实请求0，21文件实际源码快照/manifest哈希保存后重新verify；独立source.db迁移并填七颗公开合成Star/1偏好、Quest/Reflection/Run0，冻结案例/Prompt/阶段工具Schema/策略版本/预算日程/配置/SDK与库哈希，临时环境try/finally恢复。[日志](../.cache/agent007-closeout/prepare.txt)、[新冻结](../.cache/agent007-final-v1/freeze/manifest.json)。 |
+| `.venv/Scripts/python.exe .cache/agent007-closeout/preflight.py`及独立verify | 21文件/源码副本/SDK/配置/源库重算通过，公开完整初始库和preflight关联哈希保存。budget与results均不存在、attempt0。[预检](../.cache/agent007-final-v1/preflight.json)。未构造或invoke真实模型。 |
+
+本轮失败如实保留：首个旧知识卡浏览器键盘操作仍抢在应用自动结果聚焦前，原文详情未打开超时；改测试等待应用结果容器真实获得焦点再Enter，保留键盘/详情断言，未修改产品焦点行为。首个format:check正遇浏览器启动器生成临时vite.preview-k.config.ts，报告其格式不符；该临时文件按启动器finally移除后再跑通过，不将临时配置提交。其余应用/SDK/图单测无失败。本轮真实模型请求0、没有产生模型/Token统计改善。
+
+运行器复用原文件，不新建通用平台：受限--window final-v1选原A（完整目标/约束不改）、总3请求、路径.cache/agent007-final-v1，旧prepare/live CLI操作拒绝；新账本不复用旧3槽。未来精确命令为 `.venv/Scripts/python.exe evals/run_autonomous_live.py --window final-v1 --allow-live --authorization AGENT-007-FINAL-v1:1run:3requests`，必须用户另行授权后才能执行。本轮未调用，失败不补跑/零重试/每步单工具/只读/来源权限校验保持。新策略真实SDK/供应商终态行为、方向质量、最终来源实证仍not_run；PG/容器/新CI未执行。
+
+当前离线收束增量可在用户授权后提交，不能宣称真实自主最终闭环已完成；AGENT-007维持in_progress。无新增已证实P0；剩余P1 UX-003、INFRA-001/002、EVAL-001及AGENT-007真实最终闭环/人工验收。分组审阅/排除清单更新于[COMMIT_REVIEW](COMMIT_REVIEW.md)。未暂存/commit/push、未改.env/依赖、未访问个人库/Cloud/部署。本轮新策略未修改旧报告/证据，冻结与历史字节核对、文档链接/secret模式/最终Git状态见下方追加核对。
+
+为什么用户需要：在有限演示额度内交付最终方向或明确不足。Agent解决什么：显式预算感知、最后阶段的工具权限收缩及严格终态门控。学到什么：只阻止第四请求不够，必须把结束阶段传给模型并在SDK和执行器两层限制工具；本地兼容通过仍不等于真实服务成功。是Agent可靠性改进，无新增UI或模型质量提升实证。完成后停止，等待新单场景真实授权及提交授权。
+
+最终核对追加：201份旧历史/冻结/账本/公开证据SHA-256全部不变；新final-v1的21文件源码/快照/runtime/源库独立verify通过，budget目录/results/attempt均不存在，本轮真实调用0。206项本地文档链接0断链、git diff --check通过、公开SDK假传输JSON无禁止字段、密钥模式0命中。HEAD仍5978d72，17个tracked修改、41个新增文件、暂存区空，依赖/.env相关无diff；[完整交付核对](../.cache/agent007-closeout/delivery-check.json)。现有本机审计viewer以后端新代码重启，仍强制Mock新增请求，无自动模型调用；到此停止等待单独真实调用及提交授权。
+
+<a id="agent007-final-live-20261130"></a>
+## 2026-11-30 · AGENT-007-FINAL-v1正式海洋A验证与展示收尾
+
+用户明确授权仅已冻结final-v1海洋A≤3次Qwen、零重试、失败不补跑、公开合成隔离库/只读与终态。先读AGENTS/路线/Backlog、IDEA-017及上轮570/96与旧Live实证；复评全部未完成含deferred，P0无新增证据，P1与旧依赖不变。当前M3穿插M2，AGENT-007维持in_progress等待最终人工体验与提交授权。
+
+预检实际通过：21文件源码/完整快照/manifest哈希、SDK/依赖、原Prompt/Schema/案例/配置/两阶段契约、隔离初始库均一致；源库7合成Star/1偏好、Quest/Reflection/Run0，query_only=ON；201份历史SHA-256相同，attempt0/预算目录未用。49项相关Fake测试49 passed，5.15s。没有修改实验条件、补建或重做冻结。预检记录：[本轮](../.cache/agent007-final-review/preflight.json)，旧冻结manifest SHA为73bcd9657e147e25ec4cd2ff7d174a3faaae835792448974762196dab2a3b617。
+
+准确命令`.venv/Scripts/python.exe evals/run_autonomous_live.py --window final-v1 --allow-live --authorization AGENT-007-FINAL-v1:1run:3requests`，PYTHONPATH=backend;evals；SDK/外层无重试，每请求预写/fsync attempt，原窗口不复用，runner及外层PYTHONPATH try/finally恢复，trace关闭。**实际3请求**：search_stars(query海洋)→get_star_details(demo-ocean)→submit_exploration_result(direction/ID)，2次真实只读执行，前两次结果按SDK真实tool_call_id进入下一真实请求。阶段分别exploration/exploration/final，预算0/3→1/2→2/1，第三次仅终态工具。三轮各有效1无效0、conditions=[]、finish_reason=tool_calls，content普通字符串为空，最终方向在工具参数。逐轮Token1018/25/1043、1149/29/1178、981/94/1075；合计**3148输入+148输出=3296 Token**。invoke与采证2115/843/1585ms，Run4933ms。未增加第四次、正式Quest或档案/偏好写入；源库哈希未变，closed3、attempt3。技术协议与含方向的真实工具循环交付成功；人工体验pending、科学关键词未独立核实。完整原样建议及分层审核：[正式报告](AGENT007_FINAL_LIVE_REVIEW.md)、[已审核公开证据](evidence/agent007-final-v1.json)。
+
+旧A3请求3328Token、第三次browse预算拒绝/无最终、B未执行保持；不能以本次结果覆盖旧历史或以两次单样本推断稳定提升/性能改善。未保存隐藏推理、Key、响应头或完整SDK对象。没有新产品/Java/Prompt/Schema/依赖/数据库结构变更；只为既有离线足迹导入增加--final-evidence选择已审核JSON，独立request_key保留旧Run，新增用户请求仍Mock。完整现有分组提交审阅已更新，不含缓存、数据库或原始SDK数据。
+
+| 实际命令/检查 | 本轮结果与证据 |
+| --- | --- |
+| `.venv/Scripts/python.exe .cache/agent007-final-review/preflight.py` | 上述完整只读预检通过，0请求、环境恢复；没有重复运行会排他写旧preflight的准备脚本。 |
+| `pytest -q backend/tests/test_autonomous.py backend/tests/test_autonomous_live.py backend/tests/test_autonomous_closeout.py --basetemp=.cache/agent007-final-review/preflight-tmp` | **49 passed**，正式调用前。[日志](../.cache/agent007-final-review/tests.txt)。 |
+| 正式原入口 | **3请求、A executed/complete_loop=true/completed**，窗口关闭。[日志](../.cache/agent007-final-review/execution.txt)、[closed](../.cache/agent007-final-v1/budget/closed.json)。 |
+| `.venv/Scripts/pytest.exe -q -rs --basetemp=.cache/agent007-final-review/full-tmp` | **570 passed / 1 skipped / 1 warning，64.88s**，全量含旧Collect/Explore/审批/J/K。PG未配置隔离环境skip；warning为既有故意非法model_copy序列化。[日志](../.cache/agent007-final-review/pytest.txt)。上轮570不是本轮替代证据。 |
+| Ruff backend/evals/prepare_live_demo.py | 通过，[日志](../.cache/agent007-final-review/ruff.txt)。 |
+| Node22 frontend lint/typecheck/test/build/format:check（分别执行） | 五项通过，**96 tests/4 files**，build1581 modules。[lint](../.cache/agent007-final-review/frontend-lint.txt)、[类型](../.cache/agent007-final-review/frontend-typecheck.txt)、[test](../.cache/agent007-final-review/frontend-test.txt)、[build](../.cache/agent007-final-review/frontend-build.txt)、[格式](../.cache/agent007-final-review/frontend-format.txt)。 |
+| `.venv/Scripts/python.exe scripts/prepare_live_demo.py --final-evidence` | 已审阅JSON→专用viewer离线导入成功、再次执行幂等；新目录portable/viewer.db从公开JSON迁移/重建通过，[日志](../.cache/agent007-final-review/portable.txt)。无模型调用，旧失败Run不改。 |
+| `node .cache/agent007-final-review/browser.mjs`，PLAYWRIGHT_BROWSERS_PATH=项目.cache/browsers | API核对7合成Star、当前连接Mock、已保存Live run_id；1440/390px最新完整方向/3决策顺序/3296 usage与原证据一致，无pageerror/溢出、Quest未增。[日志](../.cache/agent007-final-review/browser.txt)、[证据](../.cache/agent007-final-review/browser.json)。纯读回，不重放模型请求，截图为本轮实际页面。 |
+
+本轮应用/SDK/图测试未失败；两个本地报告脚本命令最初因PowerShell引号转义语法失败，改为明确文件/patch后完成，不影响冻结或真实调用，未因此补请求。本轮未重跑旧浏览器smoke/J/K全流程（无产品流程变化，本轮最新Live读回已覆盖，旧自动化本轮pytest全量覆盖）；旧浏览器记录属于2026-11-29。未执行PG/容器、新CI、更多场景/重复模型采样、人工体验；未commit/push/Cloud/发布。
+
+为什么用户需要：实习展示需要真实工具循环最终交付，而不只是Mock或工具日志。Agent解决什么：本次实证覆盖自主工具名/参数、只读库、观察关联、受控终态与预算。学到什么：阶段/终态策略在这一次按预期工作，但兴趣引用不能验证模型添加的科学关键词，协议成功、建议交付与人工体验必须分开。当前无新增P0，剩余P1 UX-003、INFRA-001/002、EVAL-001及AGENT-007人工验收，M3不整体done。完成后停止等待用户体验与提交授权。
+
+最终核对：201份历史与本批36份原始安全证据/冻结/账本文件逐字节不变；21文件当前源码/快照/runtime/源库再次verify通过，正式attempt3、closed存在、没有第4次。本轮237项本地链接0断链、git diff --check通过、公开JSON无禁止SDK字段/密钥模式0命中。HEAD仍5978d72，17个tracked修改、45个新增文件、暂存区空，.env/依赖相关无diff；[完整Git与保护清单](../.cache/agent007-final-review/delivery-check.json)。本机viewer保留最新成功Live审计供体验，新增操作仍Mock；到此停止等待最终人工体验及提交授权。
+
+<a id="internship-release-20261130"></a>
+## 2026-11-30 · 实习展示版正式交付审阅与本地回归
+
+来源用户本轮明确反馈：已完成人工体验，授权展示版正常commit、push origin/main及Actions/独立PostgreSQL核实。本轮Qwen额度0，未调用模型、未改.env/个人库/依赖、无公网部署/Java/产品功能扩展。读取AGENTS/COMMIT_REVIEW/路线/Backlog/IDEA-017和最近实证，AGENT-007当前仅待正式提交/CI收尾，其他未完成含deferred优先级/依赖不变；M3不整体done。
+
+开始实查17个tracked修改、45个untracked文件，共62文件；分组审阅L/M诊断与无材料知识Mock兼容、自主Agent/终态/受控运行器、公开证据/演示脚本/截图和共享文档。单一主提交使main入口、ModelAdapter诊断模块、测试/固定案例和文档证据依赖一起落地；CI通过后另补小型交付证据文档提交。所有必要未跟踪文件将显式纳入，排除.env/Key/专属Host/数据库/.cache/.tools/私人数据及原始SDK对象。
+
+发现CI要求的ruff format未在此前局部回归中覆盖：8个新增Python文件格式检查失败，执行现有formatter后8文件整理、其余49文件不变；autonomous.py/run_autonomous_live.py/tool_diagnostics.py与实验冻结版本AST相同，后续完整回归通过，未改变Prompt/Schema/控制策略/参数。实验快照与账本不改，不重新冻结或重采；当前工作源码格式变化与调用前快照区分。其余内容为验收/招聘交付说明更新，无新增功能。
+
+| 实际命令/检查 | 本轮结果 |
+| --- | --- |
+| `.venv/Scripts/pytest.exe -q -rs --basetemp=.cache/release-20261130/pytest-tmp` | **570 passed / 1 skipped / 1 warning，67.37s**，全量含旧Collect/Explore、J/K、审批、L/M与Agent安全；本机PG无独立连接skip，warning为既有故意非法model_copy。[日志](../.cache/release-20261130/pytest.txt)。 |
+| `.venv/Scripts/ruff.exe check backend evals`、`ruff format --check backend evals` | 通过，57文件格式符合；初始8文件格式失败不隐去，未删除测试获得绿。[lint](../.cache/release-20261130/ruff.txt)、[格式](../.cache/release-20261130/format.txt)。 |
+| Node22 frontend format/lint/typecheck/test/build | 全通过；**96 tests/4 files**，build1581模块。[format](../.cache/release-20261130/frontend-format.txt)、[lint](../.cache/release-20261130/frontend-lint.txt)、[type](../.cache/release-20261130/frontend-typecheck.txt)、[tests](../.cache/release-20261130/frontend-test.txt)、[build](../.cache/release-20261130/frontend-build.txt)。 |
+| 原始62文件敏感字段与历史检查 | 201历史+36本批冻结/账本/安全原始输出共237文件逐字节不变；公开JSON无Key/headers/reasoning字段，专属Host仅SHA-256，文档example与测试public-alpha为明确占位。初始Host扫描对文档example误报，经确认后仅增加该具体占位白名单，不放行真实Host。[清单](../.cache/release-20261130/review.json)。 |
+| Git远程核对 | main，origin为既有YOLIIIIII/wonder-orbit；fetch后0 ahead/0 behind。初次fetch因失效127.0.0.1:7897代理失败，使用仅当前git命令的空代理覆盖恢复；未改全局/用户代理配置。 |
+
+既有真实实证：final-v1仅海洋A3请求/2只读/3296Token/零重试，search→details→终态成功，无第四请求、Quest或源库修改；用户已人工体验。旧A3请求3328Token无最终、B未执行、L协议失败等原报告不改。单场景不代表长期稳定或科学事实核实。Mock、保存Live足迹与实时调用的区别/准确启动/三分钟讲解/简历表述见[交付说明](INTERNSHIP_RELEASE.md)，共享导航同步，无checkpointer恢复/RAG/多用户权限/公网部署宣称。
+
+本轮不再重跑浏览器全流程（无产品交互变更），保留11-30真实足迹1440/390读回与11-29旧流程隔离浏览器历史；不是本轮重跑。PG/容器本机未执行，独立PG交由本次新Actions实际核验，不能提前称通过。历史VERIFICATION中的.cache链接是本机保留证据，不发布缓存；招聘方使用可移植docs/evidence公开JSON、真实截图和CI URL。后续提交SHA/CI结果单独追加真实记录，不用配置存在代替通过。
+
+用户需要：招聘方可运行、可解释并核实交付。Agent系统解决：把真实工具闭环、只读与审批边界、预算及失败历史一并交付。学到：本地通过不等于CI/干净克隆通过，格式、可移植证据和真实PG步骤也须验收。无新模型能力改进或准确率/性能统计。

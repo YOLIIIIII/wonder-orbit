@@ -5,6 +5,7 @@ from langchain_openai import ChatOpenAI
 from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import ValidationError
 from .config import Settings
+from .tool_diagnostics import protocol_diagnostics
 from .rules import SUPPORTED_CONSTRAINTS, exploration_steps
 from .schemas import AgentRequest, DraftResult, Preferences, Proposal, ProposalResult, StarInput
 
@@ -73,47 +74,11 @@ def explicit_interest_reason(text: str, reason: str | None) -> str | None:
 
 
 def mock_knowledge_proposals(request, stars, preferences, limit):
-    """仅提供一个材料获取示例；有材料时由固定Mock分支替换为比较体验。"""
-    proposals, seen = [], set()
-    selected = [(stars[0], None)]
-    adjacent = False
-    for star, focus in selected:
-        kind, title, steps = focus or ("generic", "找到一份入门材料", exploration_steps("knowledge"))
-        if kind in seen:
-            continue
-        seen.add(kind)
-        visible = " ".join([star.get("title", ""), star.get("text", "")])
-        literal_match = request.text in visible
-        adjacent = adjacent or not literal_match
-        relation = (
-            "可见文字完整包含本次主题，仅表示词面匹配，不是科学证据。"
-            if literal_match
-            else "相邻兴趣：仅有部分关键词关联，未找到本次主题的直接知识依据。"
-        )
-        proposals.append(
-            Proposal(
-                title=title,
-                description="Mock · 尚无可验证材料，可先选一份相关科普短文。",
-                estimated_minutes=min(limit, max(5, preferences.min_minutes)),
-                estimated_budget=0,
-                energy_level="low",
-                steps=steps,
-                based_on_star_ids=[star["star_id"]],
-                rationale=relation + "匹配词：" + "、".join(star.get("match_basis", [])) + "。",
-                uncertainties=[
-                    "Mock 有限规则示例；预计时间为估计值。",
-                    "只依据检索摘要中的可见文字，不代表掌握完整原文或外部资料。",
-                ],
-            )
-        )
-    questions = []
-    if adjacent:
-        questions.append(
-            "目前只找到相邻兴趣。可以选择下面的学习方向，或补充一颗更贴近本次问题的星星后再探索。"
-        )
-    if preferences.constraints:
-        questions.append("当前约束仅支持固定文字步骤，因此只展示一个保守示例。")
-    return ProposalResult(proposals=proposals, questions=questions)
+    """No source means no knowledge-backed activity; K supplies the recovery UI."""
+    return ProposalResult(
+        proposals=[],
+        questions=["尚未提供可用于回答问题的材料，请补充一份相关材料再探索。"],
+    )
 
 
 class ModelFailure(Exception):
@@ -128,9 +93,11 @@ class ModelAdapter:
     def __init__(self, config: Settings):
         self.config = config
         self.last_usage: dict[str, int] | None = None
+        self.last_tool_diagnostics: dict | None = None
 
     def request(self, tool_name: str, schema, payload: dict):
         self.last_usage = None
+        self.last_tool_diagnostics = None
         try:
             provider_options = {}
             if self.config.model_provider == "bailian" and self.config.model_name == "qwen3.8-flash":
@@ -208,6 +175,11 @@ class ModelAdapter:
                     if type(usage.get(key)) is int and usage[key] >= 0
                 }
                 self.last_usage = counts or None
+            try:
+                self.last_tool_diagnostics = protocol_diagnostics(message, tool_name)
+            except Exception:
+                # Observability must never replace or bypass the original checks below.
+                self.last_tool_diagnostics = {"diagnostic_status": "unavailable"}
             if (
                 getattr(message, "invalid_tool_calls", [])
                 or len(message.tool_calls) != 1

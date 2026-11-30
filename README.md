@@ -1,6 +1,37 @@
 # WonderOrbit · 星屿
 **A Personal Curiosity Agent**
 
+**实习展示版：**[招聘方快速启动、模式区别、截图与可用简历表述](docs/INTERNSHIP_RELEASE.md)。公开合成库默认Mock，无需.env或Key；保存的Live足迹可离线查看，不会重放模型请求。用户已完成人工体验，本轮仅正式交付，不增加模型请求或公网部署。当前提交/CI实证见[交付记录](docs/VERIFICATION.md#internship-release-20261130)。
+
+2026-11-30最新真实证据：已冻结final-v1海洋A实际3请求/3296 Token，Qwen选择search→detail，工具结果回流，第三次命名终态提交有档案依据的探索方向。结构/来源ID/时间预算检查通过，无正式Quest或档案修改；仅单场景，科学关键词未独立核实，人工体验待验收。[完整实际建议与审核](docs/AGENT007_FINAL_LIVE_REVIEW.md) · [公开执行证据](docs/evidence/agent007-final-v1.json)。旧A3请求3328Token无最终、B未执行的历史保持。默认新增请求仍Mock，查看真实足迹不增加模型调用。
+
+2026-11-29最终收束：每轮明确剩余预算；前两次自主工具决策或提前结束，第三次只绑定命名终态工具，提交已有依据方向或说明不足。当前SDK本地HTTP假传输和真实图验证通过；本轮Qwen请求0，新策略尚无真实成功证据。旧A仍为3请求/3328 Token、无最终建议，B未执行。[收束策略/兼容性/新单场景待授权命令](docs/AGENT007_CLOSEOUT.md)。
+
+实习展示入口：把“有空但不知道做什么”变成从真实兴趣档案找到一个可忽略的探索方向。新增独立、有预算的LangGraph只读自主子图；默认Mock，无需Key。两终端在仓库根目录运行 `powershell -File scripts/demo.ps1` 和 `powershell -File scripts/demo.ps1 -Web`，访问 http://127.0.0.1:5173 。固定使用专用合成演示库，不碰个人档案。首次依赖安装、截图、2–3分钟讲解与Live验证计划见[展示说明](docs/INTERNSHIP_DEMO.md)。
+
+续轮真实结果：A实际search→detail，两次工具结果回流；第三请求仍选择browse，被预算挡住，没有最终建议。B未执行，实际3请求/3328 Token，不能称端到端自主探索成功。[审核报告](docs/AGENT007_LIVE_REVIEW.md)与[公开证据](docs/evidence/agent007-live.json)。日常自主Live API仍关闭，可离线查看真实足迹；新增操作仍Mock。
+
+![自主探索实际足迹](docs/assets/demo-trace-1440.png)
+
+```mermaid
+flowchart LR
+  UI[React / TypeScript / Vite] --> API[FastAPI / Pydantic]
+  API --> W[确定性 Collect / Explore Workflow]
+  API --> A[独立自主 StateGraph]
+  A --> D[模型工具决策 / 程序阶段与剩余预算]
+  D --> T[只读白名单执行器]
+  T --> O[ToolMessage 观察]
+  O --> D
+  D --> F[方向 / 澄清 / 安全停止]
+  T --> DB[(SQLAlchemy / Alembic)]
+  W --> U[用户审批及约束校验]
+  U --> DB
+```
+
+确定性Workflow由后端固定检索/生成/校验顺序；自主Agent由模型返回工具名/参数决定实际路径，下一次决策接收真实执行结果。每Run最多3次决策/3次只读执行、单步1调用、零重试；只输出基于已见Star的兴趣方向，不给模型正式写入权限。浏览不要求编造关键词。时间/预算/来源ID由程序校验，成本未知不视为0，不把档案当科学资料。
+
+历史离线快照（2026-11-29首轮；续轮真实结果见上方）：[本轮自动化与浏览器证据](docs/VERIFICATION.md#internship-demo-20261129)验证Fake SDK驱动真实图和不同执行路径；Mock是模拟决策，真实Qwen自主决策尚未验证，API本轮关闭自主Live。单次[M-01](docs/AGENT004M_LIVE_RESULT.md)仅知识DTO协议/结构成功，存在语义审阅问题，不是自主Agent证据。既有CI证据见下文；本轮没有提交推送或触发新CI，不以CI配置证明通过。
+
 星屿不是 To-do List，而是一个帮助人们收藏生活中的念头，在需要时重新发现它们，并逐渐展开一点点探索的 AI 伙伴。
 
 兴趣、灵感、尚未实现的愿望、“以后想做”的念头，或暂时没有精力开始的方向，都可以先留在这里。念头不等于任务，允许搁置，也允许重新拾起。有方向时自主选择星星，没有方向时再请求引导；AI 帮你寻找有实际价值的下一小步，建议是否接受、是否继续，始终由你决定。

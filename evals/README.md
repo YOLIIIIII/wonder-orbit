@@ -333,3 +333,12 @@ v2 的 `gate.offset_resolution` 在有来源/卡片时记录 `original_start/end
 `python evals/run_knowledge_experience_g.py` 默认只显示公开离线计划，不读本地配置、不调用模型。真实入口仅 `python evals/run_knowledge_experience_g.py --allow-live`，使用原本地北京配置与最大输出Token配置；本批用户已授权最多四次，不需再次授权。正式入口执行一次后不可补跑。
 
 顺序固定为公开科学材料、CASE-01、CASE-04、与首例完全相同的科学上下文。独立账本 `.cache/knowledge-experience-g-budget/` 与报告 `.cache/knowledge-experience-g/raw.json`；不改旧v1/v3，禁止删除账本或通过报告删除补跑。默认人工字段not_rated，助手语义候选意见仅写独立报告，不当用户确认。实际结果与未执行事项见[验证](../docs/VERIFICATION.md#agent-004-g-20261118)。
+
+
+## AGENT-004-L（独立离线准备）
+
+默认 `.venv/Scripts/python.exe evals/run_knowledge_quality_l.py` 仅输出固定计划；四例及标准、未来明确授权后的精确命令、参数策略和账本路径见 [KNOWLEDGE_L_RUBRIC](KNOWLEDGE_L_RUBRIC.md)。本轮0真实调用，禁止复用G/v1/v3；Fake测试在pytest完整集合中执行，不能代替人工质量评分。
+
+## AGENT-004-M · 公开材料协议诊断（独立窗口，未执行）
+
+`run_tool_diagnostic_m.py`默认打印L-01相同输入的单请求离线计划；独立快照校验、排他预算与响应白名单采证，不复用L余槽。本轮真实额度0，不执行带 `--allow-live` 的入口。未来必须新明确授权，并满足公开材料限定、相同生成配置和源码/SDK冻结。参数解析证据与安全边界见[交付报告](../docs/AGENT004M_DIAGNOSTICS.md)。不将模拟响应描述为L-01还原，不将工具协议诊断描述为知识质量修复。

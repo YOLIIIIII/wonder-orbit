@@ -1,0 +1,419 @@
+{
+  "date": "2026-11-29",
+  "mode": "fake_sdk_real_stategraph",
+  "live_requests": 0,
+  "paths": [
+    {
+      "state": {
+        "goal": {
+          "text": "海洋或随便找点灵感",
+          "available_minutes": null,
+          "budget": null
+        },
+        "constraints": {
+          "available_minutes": 30,
+          "min_minutes": 1,
+          "energy_level": null,
+          "unverified_constraints": [],
+          "budget": null
+        },
+        "evidence": [
+          {
+            "star_id": "6996944e-2daf-462f-a48d-1e48bda87d6c",
+            "title": "深海的微光",
+            "category": "自然",
+            "tags": [
+              "海洋",
+              "深海"
+            ],
+            "text": "深海生物的发光现象",
+            "estimated_minutes": 10,
+            "estimated_budget": null,
+            "status": "collected",
+            "source_kind": "interest_archive_unverified"
+          }
+        ],
+        "model_requests": 3,
+        "tool_executions": 2,
+        "tool_results": [
+          {
+            "name": "browse_stars",
+            "rows": [
+              {
+                "star_id": "6996944e-2daf-462f-a48d-1e48bda87d6c",
+                "title": "深海的微光",
+                "category": "自然",
+                "tags": [
+                  "海洋",
+                  "深海"
+                ],
+                "text": "深海生物的发光现象",
+                "estimated_minutes": 10,
+                "estimated_budget": null,
+                "status": "collected",
+                "source_kind": "interest_archive_unverified"
+              }
+            ]
+          },
+          {
+            "name": "get_star_details",
+            "rows": [
+              {
+                "star_id": "6996944e-2daf-462f-a48d-1e48bda87d6c",
+                "title": "深海的微光",
+                "category": "自然",
+                "tags": [
+                  "海洋",
+                  "深海"
+                ],
+                "text": "深海生物的发光现象",
+                "estimated_minutes": 10,
+                "estimated_budget": null,
+                "status": "collected",
+                "source_kind": "interest_archive_unverified"
+              }
+            ]
+          }
+        ],
+        "next_action": "finalize",
+        "final": {
+          "direction": "重拾海洋兴趣",
+          "star_ids": [
+            "6996944e-2daf-462f-a48d-1e48bda87d6c"
+          ]
+        },
+        "safe_error": null,
+        "stop_reason": "completed",
+        "usage": null,
+        "mode": "fake"
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "name": "browse_stars",
+          "status": "succeeded",
+          "elapsed_ms": 0,
+          "arguments": {
+            "limit": 3
+          },
+          "usage": null
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 0
+        },
+        {
+          "kind": "tool",
+          "name": "browse_stars",
+          "arguments": {
+            "limit": 3
+          },
+          "result": [
+            {
+              "star_id": "6996944e-2daf-462f-a48d-1e48bda87d6c",
+              "title": "深海的微光",
+              "category": "自然",
+              "tags": [
+                "海洋",
+                "深海"
+              ],
+              "text": "深海生物的发光现象",
+              "estimated_minutes": 10,
+              "estimated_budget": null,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            }
+          ],
+          "status": "succeeded",
+          "elapsed_ms": 2
+        },
+        {
+          "kind": "node",
+          "name": "execute_tool",
+          "status": "succeeded",
+          "elapsed_ms": 2
+        },
+        {
+          "kind": "decision",
+          "name": "get_star_details",
+          "status": "succeeded",
+          "elapsed_ms": 0,
+          "arguments": {
+            "star_id": "6996944e-2daf-462f-a48d-1e48bda87d6c"
+          },
+          "usage": null
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 0
+        },
+        {
+          "kind": "tool",
+          "name": "get_star_details",
+          "arguments": {
+            "star_id": "6996944e-2daf-462f-a48d-1e48bda87d6c"
+          },
+          "result": [
+            {
+              "star_id": "6996944e-2daf-462f-a48d-1e48bda87d6c",
+              "title": "深海的微光",
+              "category": "自然",
+              "tags": [
+                "海洋",
+                "深海"
+              ],
+              "text": "深海生物的发光现象",
+              "estimated_minutes": 10,
+              "estimated_budget": null,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            }
+          ],
+          "status": "succeeded",
+          "elapsed_ms": 1
+        },
+        {
+          "kind": "node",
+          "name": "execute_tool",
+          "status": "succeeded",
+          "elapsed_ms": 1
+        },
+        {
+          "kind": "decision",
+          "name": "finish_exploration",
+          "status": "succeeded",
+          "elapsed_ms": 0,
+          "arguments": {
+            "direction": "重拾海洋兴趣",
+            "star_ids": [
+              "6996944e-2daf-462f-a48d-1e48bda87d6c"
+            ]
+          },
+          "usage": null
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 0
+        },
+        {
+          "kind": "node",
+          "name": "finalize",
+          "status": "succeeded",
+          "elapsed_ms": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "goal": {
+          "text": "海洋或随便找点灵感",
+          "available_minutes": null,
+          "budget": null
+        },
+        "constraints": {
+          "available_minutes": 30,
+          "min_minutes": 1,
+          "energy_level": null,
+          "unverified_constraints": [],
+          "budget": null
+        },
+        "evidence": [
+          {
+            "star_id": "3475a6c0-9922-448f-b7fb-8053aa619b35",
+            "title": "深海的微光",
+            "category": "自然",
+            "tags": [
+              "海洋",
+              "深海"
+            ],
+            "text": "深海生物的发光现象",
+            "estimated_minutes": 10,
+            "estimated_budget": null,
+            "status": "collected",
+            "source_kind": "interest_archive_unverified"
+          }
+        ],
+        "model_requests": 3,
+        "tool_executions": 2,
+        "tool_results": [
+          {
+            "name": "search_stars",
+            "rows": [
+              {
+                "star_id": "3475a6c0-9922-448f-b7fb-8053aa619b35",
+                "title": "深海的微光",
+                "category": "自然",
+                "tags": [
+                  "海洋",
+                  "深海"
+                ],
+                "text": "深海生物的发光现象",
+                "estimated_minutes": 10,
+                "estimated_budget": null,
+                "status": "collected",
+                "source_kind": "interest_archive_unverified"
+              }
+            ]
+          },
+          {
+            "name": "get_star_details",
+            "rows": [
+              {
+                "star_id": "3475a6c0-9922-448f-b7fb-8053aa619b35",
+                "title": "深海的微光",
+                "category": "自然",
+                "tags": [
+                  "海洋",
+                  "深海"
+                ],
+                "text": "深海生物的发光现象",
+                "estimated_minutes": 10,
+                "estimated_budget": null,
+                "status": "collected",
+                "source_kind": "interest_archive_unverified"
+              }
+            ]
+          }
+        ],
+        "next_action": "finalize",
+        "final": {
+          "direction": "重拾海洋兴趣",
+          "star_ids": [
+            "3475a6c0-9922-448f-b7fb-8053aa619b35"
+          ]
+        },
+        "safe_error": null,
+        "stop_reason": "completed",
+        "usage": null,
+        "mode": "fake"
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "name": "search_stars",
+          "status": "succeeded",
+          "elapsed_ms": 0,
+          "arguments": {
+            "query": "海洋"
+          },
+          "usage": null
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 0
+        },
+        {
+          "kind": "tool",
+          "name": "search_stars",
+          "arguments": {
+            "query": "海洋"
+          },
+          "result": [
+            {
+              "star_id": "3475a6c0-9922-448f-b7fb-8053aa619b35",
+              "title": "深海的微光",
+              "category": "自然",
+              "tags": [
+                "海洋",
+                "深海"
+              ],
+              "text": "深海生物的发光现象",
+              "estimated_minutes": 10,
+              "estimated_budget": null,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            }
+          ],
+          "status": "succeeded",
+          "elapsed_ms": 3
+        },
+        {
+          "kind": "node",
+          "name": "execute_tool",
+          "status": "succeeded",
+          "elapsed_ms": 3
+        },
+        {
+          "kind": "decision",
+          "name": "get_star_details",
+          "status": "succeeded",
+          "elapsed_ms": 0,
+          "arguments": {
+            "star_id": "3475a6c0-9922-448f-b7fb-8053aa619b35"
+          },
+          "usage": null
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 0
+        },
+        {
+          "kind": "tool",
+          "name": "get_star_details",
+          "arguments": {
+            "star_id": "3475a6c0-9922-448f-b7fb-8053aa619b35"
+          },
+          "result": [
+            {
+              "star_id": "3475a6c0-9922-448f-b7fb-8053aa619b35",
+              "title": "深海的微光",
+              "category": "自然",
+              "tags": [
+                "海洋",
+                "深海"
+              ],
+              "text": "深海生物的发光现象",
+              "estimated_minutes": 10,
+              "estimated_budget": null,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            }
+          ],
+          "status": "succeeded",
+          "elapsed_ms": 1
+        },
+        {
+          "kind": "node",
+          "name": "execute_tool",
+          "status": "succeeded",
+          "elapsed_ms": 1
+        },
+        {
+          "kind": "decision",
+          "name": "finish_exploration",
+          "status": "succeeded",
+          "elapsed_ms": 0,
+          "arguments": {
+            "direction": "重拾海洋兴趣",
+            "star_ids": [
+              "3475a6c0-9922-448f-b7fb-8053aa619b35"
+            ]
+          },
+          "usage": null
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 0
+        },
+        {
+          "kind": "node",
+          "name": "finalize",
+          "status": "succeeded",
+          "elapsed_ms": 1
+        }
+      ]
+    }
+  ]
+}

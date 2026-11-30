@@ -42,6 +42,19 @@ def test_direction_run_and_approval(client, star, direction):
     assert run["state"]["request"].get("exploration_direction") == direction
     assert client.get(f"/api/agent/runs/{run['run_id']}").json()["state"] == run["state"]
     assert client.get("/api/quests").json() == []
+    if direction == "knowledge":
+        assert run["status"] == "succeeded"
+        assert run["state"]["proposals"] == []
+        assert run["state"]["learning_card"] is None
+        assert (
+            client.post(f"/api/agent/runs/{run['run_id']}/decision", json={"approved": True}).status_code
+            == 409
+        )
+        assert (
+            client.post("/api/agent/runs", json=payload, headers={"Idempotency-Key": "direction"}).json()
+            == run
+        )
+        return
     proposal = run["state"]["proposals"][0]
     assert proposal["steps"] == DIRECTION_STEPS.get(direction, TEXT_STEPS)
     assert "Mock" in proposal["description"]
@@ -97,8 +110,9 @@ def test_missing_archived_and_constraints(client, star, direction):
     pref = dict(min_minutes=1, max_minutes=10, constraints=["仅室内", "不购买", "不外出"])
     assert client.put("/api/preferences", json=pref).status_code == 200
     run = client.post("/api/agent/runs", json=payload).json()
-    assert run["state"]["validation"] == [{"valid": True, "errors": []}]
-    assert run["state"]["proposals"][0]["estimated_minutes"] == 1
+    assert run["state"]["validation"] == ([] if direction == "knowledge" else [{"valid": True, "errors": []}])
+    if direction != "knowledge":
+        assert run["state"]["proposals"][0]["estimated_minutes"] == 1
     for settings, expected in [
         ({**pref, "constraints": ["不使用纸张"]}, "约束"),
         ({**pref, "min_minutes": 5}, "时间"),
@@ -166,22 +180,15 @@ def test_screenshot_knowledge_candidates(client):
         energy_level="low",
     )
     run = client.post("/api/agent/runs", json=payload).json()
-    proposals = run["state"]["proposals"]
-    assert len(proposals) == 1
-    assert proposals[0]["based_on_star_ids"][0] in ids
-    assert all(len(p["title"]) <= 20 and "给「" not in p["title"] for p in proposals)
-    assert all(
-        "相邻兴趣" in p["rationale"] and "未找到本次主题的直接知识依据" in p["rationale"] for p in proposals
+    assert run["state"]["proposals"] == []
+    assert run["state"]["validation"] == []
+    assert run["status"] == "succeeded"
+    assert "补充" in run["state"]["questions"][0]
+    assert (
+        client.post(f"/api/agent/runs/{run['run_id']}/decision", json={"approved": True}).status_code == 409
     )
-    steps = " ".join(step for p in proposals for step in p["steps"])
-    assert "科普短文" in steps and "不预填知识结论" in steps
-    assert "无需购书或写笔记" in steps
     assert client.get("/api/quests").json() == []
-    assert all(v["valid"] for v in run["state"]["validation"])
-    decision_url = f"/api/agent/runs/{run['run_id']}/decision"
-    decision = client.post(decision_url, json={"approved": True}).json()
-    assert client.post(decision_url, json={"approved": True}).json() == decision
-    assert len(client.get("/api/quests").json()) == 1
+    assert client.get(f"/api/agent/runs/{run['run_id']}").json() == run
 
 
 @pytest.mark.parametrize(
@@ -201,9 +208,8 @@ def test_knowledge_does_not_fill_duplicate_slots(texts):
         stars,
         Preferences(),
     )
-    assert len(result.proposals) == 1
-    assert len(result.proposals[0].title) <= 20
-    assert "相邻兴趣" in result.proposals[0].rationale
+    assert result.proposals == []
+    assert result.questions
 
 
 def test_mock_uses_visible_text_not_unpassed_original():
@@ -213,9 +219,31 @@ def test_mock_uses_visible_text_not_unpassed_original():
         star_id="real", title="深海", text="深海", original_text="隐藏的找入门书", match_basis=["深海"]
     )
     result = model.proposals(request, [star], Preferences())
-    assert result.proposals[0].title == "找到一份入门材料"
+    assert result.proposals == []
     assert "隐藏" not in result.model_dump_json()
     direct = {**star, "text": "深海发光"}
-    assert (
-        "词面匹配，不是科学证据" in model.proposals(request, [direct], Preferences()).proposals[0].rationale
-    )
+    assert model.proposals(request, [direct], Preferences()) == result
+
+
+def test_legacy_knowledge_quest_remains_reviewable(client, star):
+    """Simulate a persisted pre-L knowledge proposal; never regenerate history."""
+    from app.schemas import ProposalResult
+
+    baseline = client.post("/api/agent/runs", json={"request_type": "explore", "text": "海洋"}).json()
+    candidate = baseline["state"]["proposals"][0]
+    request = {"request_type": "explore", "text": "海洋", "exploration_direction": "knowledge"}
+    with patch(
+        "app.model_adapter.ModelAdapter.proposals", return_value=ProposalResult(proposals=[candidate])
+    ):
+        historical = client.post("/api/agent/runs", json=request).json()
+    assert historical["status"] == "awaiting_decision"
+    current = client.post("/api/agent/runs", json=request).json()
+    assert current["status"] == "succeeded"
+    assert current["state"]["proposals"] == []
+    url = f"/api/agent/runs/{historical['run_id']}"
+    assert client.get(url).json() == historical
+    accepted = client.post(url + "/decision", json={"approved": True})
+    assert accepted.status_code == 200
+    assert client.post(url + "/decision", json={"approved": True}).json() == accepted.json()
+    assert len(client.get("/api/quests").json()) == 1
+    assert client.get(url).json()["state"]["proposals"] == historical["state"]["proposals"]
