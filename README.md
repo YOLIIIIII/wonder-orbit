@@ -1,5 +1,90 @@
 # WonderOrbit · 星屿
-**A Personal Curiosity Agent**
+**A Personal Curiosity Agent · 个人好奇心档案馆与微型体验 Agent**
+
+## Live + RAG 阶段性基线（2026-12-01）
+
+用户已完成人工体验，认可 AGENT-008、AGENT-009 与产品体验修复作为阶段性开发基线。这是本地单用户版本的阶段性交付，仍有未验收与未实现能力，不代表全部产品功能最终完成。
+
+- **全功能真实 Qwen**：Collect 整理、Explore 知识/微型体验、自主探索及主动接续共用百炼配置。CRUD、审批、反馈与偏好规则不调用模型；正式 Star/Quest 仍由用户确认 API 授权写入。
+- **LangGraph 自主工具决策**：模型在白名单中选择浏览/搜索兴趣、读取 Star 详情、搜索公开资料或读取来源；真实工具结果以 ToolMessage 回流，再决定下一步。程序控制参数、权限、预算与停止条件，不给模型任意 SQL、命令或写入权限。
+- **Tavily 联网检索与 Agentic RAG**：用户可直接提出知识问题，无须先粘贴材料。Agent 按需搜索并读取真实来源，再生成知识结果；用户材料路径继续保留。没有 Embedding、向量索引或语义检索。
+- **来源、预算与足迹**：引文只接受实际已读来源；服务器按片段 ID 取原文并校验精确定位，拒绝未知/未读来源。原文默认折叠、按来源归组；兴趣关联只引用实际存在的 Star。足迹保存执行事件、结果、SDK 实际 usage 和脱敏错误，不保存密钥或隐藏推理。引用匹配不等于事实已经核实。
+
+首页保留欢迎区、星球、三个原入口、统计与最近星星。“今天想找点灵感”按需展开现有探索组件；既可自由提问，也可从 Star 详情预填目标，再由用户明确提交。详细设置与技术信息默认折叠。
+
+## 当前准确启动命令
+
+已有本地 Python/Node 依赖和百炼/Tavily 配置时，先停止占用 8000/5173 的旧服务，在**两个 PowerShell 窗口**分别执行：
+
+```powershell
+# 窗口一：真实 Qwen + Tavily，后端 127.0.0.1:8000
+Set-Location D:\Projects\wonder-orbit
+powershell -NoProfile -File .\scripts\demo.ps1 -Live -Search
+```
+
+```powershell
+# 窗口二：前端 127.0.0.1:5173
+Set-Location D:\Projects\wonder-orbit
+powershell -NoProfile -File .\scripts\demo.ps1 -Web
+```
+
+打开 [本机首页](http://127.0.0.1:5173)，确认“全功能 Live”；展开灵感入口后显示“实时 Live · Qwen”。脚本读取现有本地 `.env` 或环境变量中的 `MODEL_PROVIDER=bailian`、`MODEL_API_BASE_URL`、`MODEL_API_KEY`、`MODEL_NAME`、`TAVILY_API_KEY`，不修改 `.env` 或打印凭据。缺少模型配置时启动失败，不回退 Mock。首次安装用 `uv sync --frozen`，并在 `frontend` 执行 `npm ci`；所需字段见 [.env.example](.env.example)，真实 Key 只填在本机。
+
+Live 启动器每次创建并迁移新的 `.cache/live-demo/session-<ID>.db`，填充公开合成兴趣，仅监听本机、单 worker，不访问个人数据库。它是隔离体验入口；需要保留的会话库请留在本机，不能提交到 Git。
+
+## Live、Mock 与历史证据
+
+| 模式 | 后端命令 | 新生成行为 |
+| --- | --- | --- |
+| 全功能 Live + RAG | `powershell -NoProfile -File scripts/demo.ps1 -Live -Search` | 真实 Qwen，显式启用 Tavily，可能产生费用 |
+| Live，无联网搜索 | `powershell -NoProfile -File scripts/demo.ps1 -Live` | 真实 Qwen，不能假装联网获取知识 |
+| Mock | `powershell -NoProfile -File scripts/demo.ps1` | 本地规则/模拟决策，不代表真实模型效果，无需 Key |
+| 历史证据 | `powershell -NoProfile -File scripts/demo.ps1 -LiveEvidence` | 查看已离线导入的真实历史 Run；新请求仍为 Mock，不重放真实请求 |
+
+历史模式需要先按 [展示说明](docs/INTERNSHIP_DEMO.md) 离线导入公开证据。前端命令均为 `scripts/demo.ps1 -Web`。历史实验运行器的旧额度和授权窗口不能复用；本次交付没有新增 Qwen/Tavily 请求。
+
+每自主 Run 最多5次模型请求、两次搜索，SDK零自动重试；调用前扣次，失败/未知不退，重复幂等请求不重新执行。新知识任务剩余不足完成检索、阅读、生成所需的3请求时提前停止。`LIVE_SESSION_RUNS`/`LIVE_SESSION_REQUESTS` 默认20 Run/60请求，属于当前产品进程，重启重置；搜索按合成会话独立计量，启动器限制10请求/20Credits。普通产品 Live 不读取历史开发 Qwen 账本。
+
+`-Development` 仅用于另有调用授权的开发联调，并增加独立持久60请求门控；当前脚本对应 `.cache/quickfix-20261201/`，不会随重启恢复。历史批次与失败证据留存，不删除账本补用授权。它不是日常使用必需参数。
+
+## 验证与仍未完成的工作
+
+[验证记录](docs/VERIFICATION.md#live-rag-release-20261201) 区分本轮离线检查、历史真实证据与远程 CI；[AGENT-009 公开记录](docs/evidence/agent009-live-product.json)、[修复批次全部成功/失败 Run](docs/evidence/quickfix-20261201.json) 保留真实请求和失败。 [当前首页桌面](docs/assets/quickfix-home-connected-1440.png) · [手机](docs/assets/quickfix-home-connected-390.png)。
+
+- 修复后的全部新联网场景尚未完成完整验收；已有真实缓存原文生成的成功复验，不能冒充全部新检索链路成功。
+- 长期知识质量、稳定性与事实准确性仍需持续评估，来源门控不能取代语义判断。
+- Embedding、语义检索尚未实现。
+- 独立 PostgreSQL CI 只验证当前测试覆盖的数据库行为；完整 PostgreSQL/Compose 环境验收仍未完成。
+- 单用户本机 MVP，没有登录、多用户隔离或公网部署防护。本次没有部署公网。
+
+以下保留旧阶段记录，旧“仅自主Live/3次/尚无联网”等描述是当时快照，不能作为当前能力或启动说明。
+
+## 历史阶段快照
+
+2026-12-01 当前研发重点：**可实际使用的本地 Live Agent**。首页直接输入任意自然语言目标，模型自主选择既有只读工具，结果就地展示，并可查看本次真实工具参数、结果、请求数、Token 与耗时。保留紫色体系和旧工作流；INFRA-001/002 完整验收暂缓，SQLite 继续用于本地开发。
+
+在两个新的 PowerShell 窗口分别运行（停止已有 8000/5173 服务后）：
+
+```powershell
+Set-Location D:\Projects\wonder-orbit
+powershell -NoProfile -File .\scripts\demo.ps1 -Live
+```
+
+```powershell
+Set-Location D:\Projects\wonder-orbit
+powershell -NoProfile -File .\scripts\demo.ps1 -Web
+```
+
+打开 [本地首页](http://127.0.0.1:5173)，确认探索区显示“实时 Live · Qwen”，输入目标，按需修改时间/预算，点击“帮我找点灵感”。结果直接显示在当前区域，“查看本次执行过程”打开足迹。不解析目标中的数字为硬约束：修改目标中的时间/费用时也请同步数值字段。无相关档案时会说明不足或请求澄清，目前没有联网科学知识检索。
+
+`-Live` 读取现有本地百炼 `MODEL_PROVIDER=bailian`、`MODEL_API_BASE_URL`（HTTPS）、`MODEL_API_KEY`、`MODEL_NAME` 配置，不修改 `.env` 或输出凭据；缺失即启动失败。每次生成新的 `.cache/live-demo/session-<随机ID>.db`，迁移并填充公开合成兴趣，不连接个人库。仅监听 127.0.0.1、单进程；只有自主探索开启 Live，Collect/Explore 保持 Mock，正式写入仍需审批。
+
+**主动启用后可能产生模型费用。** 每次启动最多3个新 Live Run、合计9次请求，每 Run 最多3请求，SDK零重试、末轮收束、单步单工具。调用前扣次，失败/超时/未知请求不退还；相同幂等键不重启同一Run，并发不能突破额度。额度用完停止真实调用，页面提示。计数仅在当前服务进程有效，重启重置，不能作为跨重启费用保护；新启动使用新合成库，旧库留在缓存供本机审计。Token 未返回时显示未知，不估算费用金额。
+
+省略 `-Live` 是默认 Mock；`-LiveEvidence` 仍仅查看保存的历史真实证据，新请求为 Mock，与实时 Live 互斥。本轮开发真实 Qwen 请求 **0**，Fake SDK/隔离浏览器通过不代表本轮真实模型效果已验证。[本轮测试与边界](docs/VERIFICATION.md#live-product-20261201) · [下一轮联网最小方案](docs/PROJECT_GUIDE.md#external-knowledge-next)。
+
+以下带日期的展示/实验段落是历史记录，其“Live关闭/待授权”不代表上述新入口仍关闭。
+
 
 2026-11-30实习展示版已获用户人工验收并正常交付origin/main。[实现提交](https://github.com/YOLIIIIII/wonder-orbit/commit/014ec9fc8bedb405d64b5cdb273f52163f776bca) · [CI通过（含独立PostgreSQL）](https://github.com/YOLIIIIII/wonder-orbit/actions/runs/46401403139)。这是本地可演示MVP交付，不是公网部署；单场景真实证据和所有限制继续保留。
 

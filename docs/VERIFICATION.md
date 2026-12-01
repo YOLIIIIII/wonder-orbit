@@ -2231,3 +2231,263 @@ G：HEAD仍5978d72；未commit/push/暂存、未改.env/依赖、未访问个人
 - 当前仅追加本段和状态/交付链接的文档提交，不重跑应用或模型以“补绿色”；文档链接/范围与保护重新检查后正常push，最终头提交的新Actions结果在本轮最终报告另列，避免自引用提交SHA循环。
 
 本轮价值：招聘方得到可运行、可解释、可核验CI的Agent项目。Agent能力没有在此交付轮扩展；学习是把模型实证、规则、人工体验、干净CI/独立PG与真实发布边界分开验收。至此停止新增开发，等待用户后续明确任务。
+
+<a id="infra-001-20261130"></a>
+## 2026-11-30 · INFRA-001 本机环境核查：隔离 PostgreSQL 缺失
+
+本轮起点及最终 HEAD：`a293c654feb9d8df7c8a2e8051d4a3b5a044c37c`，起点工作区干净。用户要求恢复原产品路线，仅补 INFRA-001 正式数据库可靠性证据，真实 Qwen 授权0；无commit/push/部署、无完整Compose/并发/RAG/多智能体扩展。读取 AGENTS、ROADMAP、Backlog、IDEA-004、最新CI实证，以及 models.py/db.py、0001迁移、迁移env、conftest和test_postgres.py。未读取.env内容或个人数据库。
+
+### 实际环境与命令
+
+执行目录 `D:\Projects\wonder-orbit`，Windows PowerShell；使用已有 `.venv/Scripts/python.exe`，未安装依赖。**实际 PostgreSQL 服务端版本：未知/未取得**（无可安全使用的隔离服务端）；历史CI的PG16不是本轮版本实测。
+
+| 实际命令/检查 | 本轮结果 |
+| --- | --- |
+| `git status --short`、`git rev-parse HEAD` | 开始无修改，HEAD符合用户正式交付基线。 |
+| `Get-Command docker,psql,pg_ctl,initdb,python -ErrorAction SilentlyContinue`；另查 `podman,uv,wsl` | 首组只有系统python；另组只有wsl.exe。Python `shutil.which` 再核对docker/podman/psql/pg_ctl/initdb均null。 |
+| `Get-Service` 按postgres/docker筛选；`Get-Process -Name postgres,docker,'Docker Desktop',podman -ErrorAction SilentlyContinue` | 无匹配服务或运行进程。没有探测端口或连接数据库。 |
+| 常见目录/可执行文件 `Test-Path`、`.tools`目录检查 | Program Files/PostgreSQL、Program Files (x86)/PostgreSQL、LocalAppData/Programs/PostgreSQL、D:/Soft/PostgreSQL、D:/PostgreSQL及Docker标准docker.exe未发现；项目.tools只有bootstrap/node/python，无PG运行时。此为指定路径检查，不宣称扫描整机所有磁盘。 |
+| `wsl --list --quiet` | exit 1，解码后明确报告“未安装适用于 Linux 的 Windows 子系统”。未执行其建议的安装命令。 |
+| `.venv/Scripts/python.exe -m pytest backend/tests/test_postgres.py -q -rs --basetemp=.cache/infra001-20261130/pytest-tmp` | **1 skipped，0.05s，exit 0**，因无显式TEST_POSTGRES_URL。通过子进程环境副本移除TEST_POSTGRES_URL，防止继承未知连接；conftest禁用.env、设置隔离SQLite和Mock。skip不是PG通过，未运行数据库断言。 |
+
+本地原始结果：[环境JSON](../.cache/infra001-20261130/environment.json)、[pytest日志](../.cache/infra001-20261130/postgres-pytest.txt)。缓存不是可移植交付物，本节保留主要结果；pytest日志的中文skip原因受子进程编码影响，源代码skipif和上述原因一致。没有尝试PG连接，PG库/schema创建/写入/回滚/删除均0，真实Qwen请求0。
+
+### 验收缺口与后续解除方法（均未执行）
+
+| 正式验收项 | 本轮结果与原因 |
+| --- | --- |
+| 空库 `alembic upgrade head` | not_run：无专用临时PG库。 |
+| `alembic check` | not_run：同上，未用默认.env/SQLite冒充PG。 |
+| `alembic downgrade base` → 再次 `alembic upgrade head` | not_run：同上，未对任何已有数据库执行回滚。 |
+| JSON往返、关联外键限制、临时schema/数据清理 | not_run：测试入口skip，未取得数据库实证。 |
+
+源码审阅：0001建立6张业务表，降级按依赖逆序删除；ORM声明JSON及Quest→关联/Reflection的CASCADE、Star的RESTRICT。现有PG测试在随机schema内用ORM建表，写Star/Quest/关联后读tags，并验证删除被引用Star失败，finally中DROP SCHEMA CASCADE。该测试不经过Alembic，清理也没有后置查询断言，不能单独证明迁移回滚或完整清理验收；源码存在不等于本轮通过。目前没有实际运行暴露的缺陷，不推测性修改迁移或业务代码。
+
+解除方法：由用户准备一个专用、可销毁的本地PG实例（建议与既有CI相同主版本16），或在另行提供容器运行时后只启动独立测试PG容器，不启动完整Compose。本轮不自行安装Docker/WSL/PostgreSQL。实例只绑定本机、使用独立端口/测试角色/随机测试库名，不复用个人数据目录或个人数据库。重新执行时先核对host/port/current_database/current_user/version、库为空及本轮创建归属；只将该库的连接注入测试进程的DATABASE_URL/TEST_POSTGRES_URL，明确禁止.env回退和真实模型。再依次执行upgrade head、check、现有集成测试及清理后置查询、downgrade base并确认业务表消失、再次upgrade head/check与集成回归；最后仅删除本轮创建的库/实例并核对清理。以上是后续方案，不是本轮已运行命令或结果。
+
+### 文档交付、边界与复盘
+
+本轮仅更新IDEA_LOG用户来源、Backlog依赖/实证、ROADMAP恢复顺序和本节，不修改业务、测试、迁移、依赖或启动链路；无需更新PROJECT_GUIDE，也无新增已交付功能需要写入CHANGELOG。展示交付、公开证据及全部历史模型实验保持。应用全量pytest、前端lint/typecheck/test/build、浏览器、远程CI均未重跑：只有文档变化和环境核查，旧CI/测试不是本轮成绩。文档链接、差异范围与历史字节保护检查另附于下。
+
+为什么用户需要：避免把部分CI绿灯当作档案可迁移/可回滚保证，并保护个人数据。AI Agent系统解决什么：明确正式记录、来源关系和审计存储的数据库验收边界；本轮只获得环境阻断证据，没有提升模型能力。学到什么：ORM临时schema测试、Alembic迁移循环和清理后置断言是独立证据；缺服务端必须保留未知，skip不算通过。
+
+当前仍M3穿插M2，展示版已正式交付但产品整体未完成。INFRA-001保留planned，未满足验收；无新增已证实P0，未完成P1仍UX-003、INFRA-001/002、EVAL-001。下一项仅推荐提供专用隔离PG后继续INFRA-001，不自动开始其他工作。本轮完成文档核验后停止。
+
+本轮收尾核验：`git diff --check`通过；四份变更文档的424个本地路径均存在，INFRA-001仍为planned且实证链接对应本节；`git diff --exit-code -- backend frontend evals scripts docs/evidence docs/assets`返回0，既有源码、实验及已跟踪公开证据无差异。最终工作区仅上述4份文档修改，暂存区空，HEAD仍为用户基线，无commit/push。历史缓存未重放或改写；本轮新增本地缓存仅.cache/infra001-20261130。
+
+
+<a id="live-product-20261201"></a>
+## 2026-12-01 · AGENT-008 本地 Live 产品化
+
+基线 HEAD `a293c654feb9d8df7c8a2e8051d4a3b5a044c37c`。开始工作区已有 ROADMAP、IDEA_LOG、PRODUCT_BACKLOG、VERIFICATION 四份文档修改，保留并增量维护；无commit/push/公网部署。Windows PowerShell，项目内 Python 3.12 `.venv` 和 Node22；真实Qwen请求0，未修改.env、未连接个人数据库、未执行历史模型实验或付费搜索。正式评测冻结/账本不改。普通网页日常Live无需实验冻结。
+
+### 后端与预算检查
+
+- `python -m pytest backend/tests -q` 全量已运行（最终结果见下方收尾）；新增 `test_live_product.py` 的6例通过：Fake ChatOpenAI/PhaseDecisionClient→真实HTTP API→StateGraph→数据库工具，browse与search两路径、详情回流、末轮终态、usage累计、实际mode/model、同键读回、并发同键/异键、3个可执行Run与9请求原子上限、超时消耗/不泄漏错误、缺配置/错误数据库/启动拒绝。旧Collect/Explore、J/K、审批及历史证据相关测试包含在全量范围中。
+- 请求预扣发生在BudgetClient进入SDK前，异常/未知不退；单Run三次、最终阶段只提供终态工具、零SDK重试、单步单工具及来源/约束复用。API串行锁控制本地演示并发，数据库唯一键仍保护重复提交。超额提交可记录failed拒绝记录，但不执行模型；可执行Live Run最多3个。进程内计数只在该服务进程有效，重启重置；不是持久费用平台。
+- `python -m ruff check .` 通过；`python -m ruff format --check .` 最终90文件通过。首轮格式检查发现本轮触及的两个历史脚本未格式化，已仅格式化 seed_demo/prepare_live_demo 后通过。
+- 初轮Fake HTTP两例因测试Star缺时间估算被真实门控排除而failed；补充合成测试字段后通过，未放宽生产约束。首次API Token类型检查失败已修正为明确可空usage DTO。模型超时包括SDK APITimeoutError，失败事件仅记录公开状态/耗时，不存密钥或隐藏推理。
+
+### 前端检查
+
+项目Node22环境下在frontend执行 `npm run lint`、`npm run typecheck`、`npm test`、`npm run build`、`npm run format:check` 全通过，97 tests / 4 files，build1581模块。首次测试95通过/1失败，旧断言假定全首页无输入框，已限定原建议区域，不删除测试或降低审批断言。保留npm配置弃用提示，未变依赖。UI等待只表示真实请求等待，无流式事件/思考动画宣称。
+
+### 隔离浏览器检查
+
+数据库明确设为 `sqlite:///./.cache/live-product-e2e/browser.db`，首次检查不存在再Alembic upgrade；API始终Mock、空Key、tracing关闭。仅绑定127.0.0.1:8000/5173，运行完停止本轮进程。所有浏览器操作用此库，非个人库。首次Playwright未指定浏览器路径启动失败，使用已有 `.cache/browsers` 后通过，无下载依赖。
+
+- `node e2e/smoke.mjs` passed：Collect草稿批准/放下、档案/搜索/关联、Explore批准/修改、反馈/偏好/足迹、方向/材料、双尺寸只读编辑/失败恢复/无重复写。真实后端故障注入/重试浏览器子项因未启用fixture明确skip，后端与组件重试测试通过，不转写成浏览器通过。
+- `node e2e/live-product.mjs` passed：核对隔离库和Mock health、自然语言/点击例子、等待禁用/同一表单重复提交只发一次HTTP、首页直接显示服务端结果、查看本次足迹/真实工具结果、拒绝正式写入/Quest不变、1440/390无横向溢出和pageerror。前移主探索区后重跑该项。截图为真实本机Mock运行，不是假装实时Qwen： [桌面](assets/live-product-home-1440.png)、[移动](assets/live-product-home-390.png)、[桌面足迹](assets/live-product-trace-1440.png)、[移动足迹](assets/live-product-trace-390.png)。已实际查看两种尺寸首页及移动足迹截图。
+- `node e2e/continuation-preview.mjs` passed：J双尺寸直接/编辑/取消/明确提交/答案/不足/历史，父Run/Quest/偏好保持。
+- `node e2e/replenishment-preview.mjs` passed：K双尺寸有/无材料、键盘/修改/取消/无效请求/新根Run/新来源/约束/历史保护。
+
+### 启动脚本与模式检查
+
+PowerShell Parser核对 `scripts/demo.ps1` 语法通过。实际执行 `powershell -NoProfile -File scripts/demo.ps1 -Live`，仅该子进程注入公开假Key/fake-offline-qwen/https://example.invalid/v1/bailian（非用户真实配置），成功完成随机 `.cache/live-demo/session-<ID>.db` 迁移、合成seed与uvicorn单worker启动；只GET health/stars，确认autonomous_mode=live、mock_mode=true、7颗合成Star、请求数0后停止，**从未POST自主探索到此服务**。因此验证了精确启动路径，不代表实际百炼可达/模型质量。开发中发现seed原先忽略.env会丢失Live配置，改为读取Settings但在连接前严格校验演示库；该完整启动成功覆盖了修复。
+
+默认开关false；Live要求显式百炼provider/name/base/key，HTTPS有效URL且无凭据/查询/fragment、独立live-demo session SQLite、全局mock保持true；缺失启动失败，不回退。Live只授权autonomous，旧Workflow继续Mock；历史viewer health/导入来源标记区分历史证据，历史JSON未改。超时/模型/执行异常Run落failed，保留公开事件与结果；未新增恢复能力。
+
+### 未验证、交付与复盘
+
+真实Qwen网络/计费/用户自然语言质量/用户Live体验本轮未验证（授权0），实际配置缺失时不会冒充Live。PG单例skip是缺TEST_POSTGRES_URL；INFRA-001/002完整验收仍暂缓，本轮不运行PG/Compose/远程CI/跨重启持久预算/公网安全验收。旧测试和既有单场景真实证据不作为本轮真实模型成绩。
+
+为什么用户需要：能够在现场网页提交新目标并直接读结果，不再仅看历史演示。Agent系统解决：把已有自主决策/观察循环接到日常入口，同时以程序约束权限、调用次数与可追溯终态；首页前移、示例和等待是UI/UX价值，不夸大为模型提升。学到：配置必须贯通启动/迁移/seed/API，SDK失败也消耗额度；Fake证明执行契约与安全边界，不能证明真实知识质量。下一轮仅建议PROJECT_GUIDE中的受控web_search/read_source方案，本轮未实现联网工具。
+
+当前仍M3穿插M2，近期重点转为Live产品体验；AGENT-008离线实现交付，用户主动Live验收待进行，因此Backlog保持in_progress。无新增已证实P0；剩余P1 UX-003、INFRA-001/002、EVAL-001及AGENT-008验收，不宣称整体完成。
+
+
+收尾实测：最后一次全量 `python -m pytest backend/tests -q` 为 **576 passed / 1 skipped / 1 warning，36.84s**；skip为未配置PG，warning为既有Pydantic非法偏移测试的序列化提示。Ruff检查/格式最终通过（90文件）；前端97 tests及lint/typecheck/build/format全部通过。`git diff --check`通过，七份变更文档641个本地路径均存在。`git diff --exit-code -- .env docs/evidence evals`无差异；历史实验/公开证据保持，未重放。暂存区空，HEAD仍为用户基线；当前16份已跟踪文件修改、7个新文件（含4张截图），包含起点已有四份文档修改。只保留项目内实现/文档/合成缓存，所有本轮临时服务已停止，交给用户主动启动Live体验。
+
+收尾补充：明确显示Live会话“额度已用完，已停止真实模型调用”，新增组件测试验证实时模式标记、额度提示、提交禁用、其他生成Mock及零自动POST；前端全项重新运行通过，最终97 tests。此后仅文档更新，未再次运行模型或浏览器；Mock截图不受此Live限定提示变更影响。
+
+
+<a id="agent009-20261201"></a>
+## 2026-12-01 · AGENT-009 统一Live与真实Agentic RAG
+
+起点HEAD `a293c654feb9d8df7c8a2e8051d4a3b5a044c37c`；已有16个已跟踪修改/7个新增均保留，无reset/丢弃、commit/push/云连接/公网部署。初始路径/哈希存本机 `.cache/agent009/starting-work.json`。本批授权Qwen最多60请求、单自主Run最多5、零重试；用户续授权Tavily最多20 Search/Extract请求、40Credits、免费Researcher/Pay as you go关闭（用户提供信息，本轮未改套餐）。所有联调仅新建公开合成SQLite；未访问个人库、未修改或输出.env凭据、未重跑历史真实窗口。
+
+### 真实Qwen与Tavily计量
+
+| 项目 | 本批实际 |
+| --- | --- |
+| Qwen（qwen3.8-flash） | **56/60请求**，204743 input +15878 output = **220621 Token**；余4请求，未知usage为0。失败/未知按调用前预扣不退，本批技术失败均计入56。 |
+| Tavily | **10/20次Basic Search，0次Extract；实际10/40 Credits**，余10请求/30Credits。Search已返回正文，read_source读取缓存不重复扣供应商请求；没有购买/开通付费套餐。 |
+| 持久保护 | 两个独立控制缓存存于.cache/live-development-20261201；SQLite事务预扣跨进程并发保护，重启不恢复。实际多次重启后Qwen11、24等既有计数保持，最终56。兼容Development开关关闭也不能绕过本批产品Live持久上限。 |
+| 产品进程额度 | LIVE_SESSION_RUNS/LIVE_SESSION_REQUESTS可配置；默认20/60，仅当前服务进程有效。与上述固定持久批次上限同时适用；用户不能靠重启补用本批授权。 |
+
+[公开21条生成Run摘要、额度与完整真实Run](evidence/agent009-live-product.json)的请求数相加为56，另附429拒绝记录和确定性审批/反馈/偏好记录。未知请求不恢复；本批停止在56，不要求耗完。Token/Credits均来自SDK/供应商usage，未查询或虚构货币费用。额度剩4时，新自主Run按当前进程/批次剩余额度（上限5）提前进入最后收束；后续须由用户主动使用，开发不再调用。
+
+### 真实功能验收
+
+全部从本地现有配置加载Key，仅报告provider/model/Key是否存在；SDK零重试。首次用精确 `powershell -NoProfile -File scripts/demo.ps1 -Live -Development -Search` 完成合成库迁移/seed/本机单worker启动。其后修复时以该**同一合成库**显式环境重启uvicorn，不变更.env，不创建实验冻结或借历史账本。当前Development为兼容别名，普通-Live也强制本批持久保护。
+
+| 路径 | 实际结果及边界 |
+| --- | --- |
+| Collect | 真实模型生成海洋兴趣草稿，awaiting_decision、Live、真实usage；隔离确认API模拟用户明确批准，已保存Star。测试角色将时间10分钟/成本0/低精力作为公开场景编辑值，不冒称模型推断或用户真人体验。 |
+| 自主兴趣 | 真实search_stars→get_star_details→web_search→read_source→最终结果，5请求；另一条依据确认后的自然偏好，search→detail→detail→finish，4请求。执行路径由模型选择，未脚本固定工具顺序。 |
+| Explore用户材料 | 真实知识卡片生成成功；原材料标为用户提供/未经核实；没有独立价值/未通过约束的候选不自动保存。 |
+| J/K | 真实材料J接续、K新根材料探索均成功；公开原材料保留，不把旧AI解释当材料。隔离浏览器覆盖取消、替换、约束、原Run/Quest/偏好不变。 |
+| 微型体验 | 首次因额外learning_card被无材料门控拦截；收窄动作Schema后真实生成2条有效候选，约束检查全通过；明确审批API创建Quest，未自动写入。 |
+| 反馈与偏好 | 确定性反馈→候选偏好→明确确认自然类别；后续真实自主Run可核对explicit_preferences.categories=[自然]。反馈无新增模型请求、模式rules，不宣称模型自行学习/长期记忆。开发脚本最初错用note/difficulty被422拒绝，按真实契约改用user_feedback后成功。 |
+| 无材料Explore联网 | 初次冗余quote+片段字段被门控拒绝；采用服务端片段为权威引文后真实 `/api/agent/runs` knowledge无材料入口成功，web_search→read_source→read_source→finish，共4请求。原AgentRequest/时间/预算/精力保留，不静默截断用户输入。 |
+| RAG接续 | 已有真实外部来源的一次明确接续成功，读取继承的真实source_id并返回引用知识；继承来源是实际工具结果，不是前次AI解释。 |
+| 额度耗尽 | 在单独进程设产品请求额度1，真实Collect一次201；第二次429/budget_exhausted，没有新增模型调用，持久批次只增加1。没有为耗尽而用满60。 |
+
+### 完整真实网页Run与实际结果
+
+Run **38527fc8-90ff-405a-bff4-4671157e3647**，自然问题“深海里为什么常见蓝绿色的生物发光？请查公开资料，读一个来源后用几句话解释，说明证据范围与未知。”
+
+实际 **3次Qwen、11195 input/640 output=11835 Token**；模型选择web_search→read_source→finish_knowledge。知识卡片实际解释蓝绿光传播与海水吸收差异，以及发光反应的化学参与物，并说明颜色存在例外；实际最终文字、来源ID/URL/原文片段、事件/耗时与usage全部在上述JSON。来源为Kori Science科普网页节选，没有当作独立科研核实。本次未检索兴趣Star，所以star_ids为空、兴趣联系明确来自已确认类别，未伪造Star引用。
+
+`node e2e/agentic-live.mjs` 显式E2E_LIVE_ALLOW=true且数据库路径匹配本批合成session；通过真实网页提交、等待、就地知识卡片、来源链接、足迹、1440/390无横向溢出/pageerror。截图真实生成时批次已用48/60，之后8请求用于Explore修复与额度验证，最终56；未改图伪造最终数值。
+
+[桌面实拍](assets/agent009-live-home-1440.png) · [移动实拍](assets/agent009-live-home-390.png) · [桌面足迹](assets/agent009-live-trace-1440.png) · [移动足迹](assets/agent009-live-trace-390.png)。实际查看了两种尺寸首页截图。它们是本批实时Qwen+Tavily结果，不是Mock/历史窗口回放。
+
+### 发现的问题与修复
+
+- Live范围割裂：统一现有生成入口，不给CRUD/审批/反馈规则增加LLM；缺配置失败，不回退Mock。实际SDK usage、模式、终态与额度展示统一。
+- 动作输出混入知识卡片：产品动作Schema移除无关字段，保留历史评测接口，真实复验得2条有效候选。
+- 外部引用混用Star ID、漏/平铺引用、改写原文：ID域分开、已读来源门控、已知顶层引用位置归一化；read_source提供原文片段ID/真实偏移，后端根据选定片段生成实际引文。携带片段ID时冗余模型quote不采用；兼容纯quote仍严格逐字检查，未知来源/片段/URL额外字段仍拒绝。
+- 知识卡片已有实际兴趣联系但省略重复direction：沿用模型实际interest_relevance，不编造新方向；有矛盾的不足/知识结果仍拒绝。
+- Qwen auto会输出普通文本、没有工具调用：查官方文档确认required不能保证Qwen调用；使用命名决策封套，只强制提交格式，模型仍选择实际action/参数。同一原图/工具执行器，SDK消息ID关联保留，足迹标记SDK协议名和实际操作；末轮命名终态不变。
+- 持久预算拒绝不计为新增SDK调用；ModelAdapter额度拒绝返回明确429，失败Run有终态。历史3次契约独立保留，正常Live初始化为5次/0已调用，不沿用旧3次展示。
+
+上述失败都是真实记录，未用Mock替代；未通过的尝试仍列在公开case摘要中。修复中也曾出现SimpleNamespace兼容/动作返回类型/纯适配器导入业务DB的离线回归，已在实现中修正，未修改历史冻结文件来获得绿色结果。
+
+### 后端检查
+
+Windows PowerShell、项目Python3.12。实际命令 `python -m pytest backend/tests -q --tb=short`，测试进程移除宿主GIT_CONFIG_*临时环境；这是因为历史Fake runner清理敏感环境后会留下GIT_CONFIG_COUNT、导致git缺VALUE_0。没有改Git配置或历史runner。最后全量结果见收尾追加；此前全量已达到599 passed/1 skipped。conftest显式关闭全部Live/Search并禁用.env、清空测试Key；每个测试数据库/计数缓存独立，外部HTTP仅MockTransport。
+
+新增test_agentic_product覆盖共享Live生成/动作契约、并发60次持久上限/跨实例、单Run5次/末轮收束、失败不退、兼容开关不能绕过持久门控、Tavily Basic/Extract Fake传输与20/40上限/异常停止、无Key/不可用、任意URL/未知来源拒绝、外部恶意指令不能扩写权限、片段精确定位/字段归一化、模型自主封套消息关联。旧Collect/Explore/J/K/审批/历史证据测试全部包含。`ruff check .`与`ruff format --check .`通过，94文件格式符合。
+
+### 前端检查
+
+项目Node22，实际执行 `npm run lint`、`npm run typecheck`、`npm test`、`npm run build`、`npm run format:check`，最终全部通过，**98 tests/4 files**、build1581模块。新增外部知识卡片/真实来源/节选说明与接续入口测试。首轮未用到联网状态变量的lint失败已接入真实提示；一次旧异步焦点断言失败改为等待真实焦点，不删除测试；一次格式失败经Prettier重排后通过。无依赖更改。
+
+### 隔离Mock浏览器回归
+
+新库 `sqlite:///./.cache/agent009/mock-browser.db` 首先确认不存在再Alembic upgrade，空Key/Mock/全部Live与Search关闭、127.0.0.1；前端也只监听本机。设置项目已有PLAYWRIGHT_BROWSERS_PATH=.cache/browsers，无安装下载。实际执行 `node e2e/smoke.mjs`、`node e2e/continuation-preview.mjs`、`node e2e/replenishment-preview.mjs` 全通过：收集/放下/批准/档案检索/关联/体验候选审批/编辑/反馈/偏好/足迹、J/K双尺寸及原数据保护。故障注入真实后端失败/重试浏览器子项未启用fixture而明确skip；对应后端/组件测试通过，不冒称该浏览器子项执行。所有本轮服务已停止。
+
+### 未验证与复盘
+
+本轮不验收个人数据库、PG/Compose、生产多用户、公网安全、语义检索/Embedding、长期质量基线或用户最终体验。源码/浏览器绿不代表所有自然语言总能生成成功；未知工具/不合法输出/来源不足继续明确停止，无Mock兜底。单Run有界检索不能保证覆盖资料，也未做科学事实交叉核验；本批曾发现机构来源原文也有需进一步核实的生物学表述，未当成已解决科学结论。查询隐私过滤是有限规则，不冒称通用隐私识别/Prompt Injection免疫；权限边界由允许列表和无任意HTTP/SQL/代码工具保证。
+
+用户价值：现有页面能从收藏到知识/体验/接续真正调用模型，不强迫先粘贴材料。真正Agent能力增量：在同一图内自主选择兴趣检索或外部检索、消费真实工具观察、复用明确上下文并输出有实际来源的知识；首页/折叠/链接是UI/UX改进，不夸大成模型能力。学到：模型输出契约与供应商协议是产品主路径；用服务端来源/片段ID降低原文重抄错误，比放松门控可靠；RAG忠实引用仍不等于科学正确。程序预算、失败证据和生成质量必须分别验收。
+
+当前仍M3穿插M2；INFRA-001/002暂缓，下一步是用户体验，后续另行选择语义检索/Embedding小切片，不自动开始或增加调用。
+
+
+收尾补充：本批所有API中的真实ModelAdapter调用（包括旧Live开关）、自主客户端都纳入同一持久开发计量；历史独立评测入口保持原边界且未执行。新增全测试自动隔离计数缓存，避免Fake SDK污染真实开发账本。旧开关的API图/适配器回归单独验证通过后再做最终全量；真实计数仍56/60，没有为了此改动追加真实请求。最终后端/范围检查结果追加于下方。
+
+
+最终预算收束补充：为避免剩余额度不足5时把最后一个可用请求仍用于读取，新Run取min(5,进程剩余,批次剩余)作为本次阶段上限；Fake HTTP验证批次只余2次时第一轮读取、第二轮强制终态，持久计数恰好60无第61次。收尾未追加真实请求。旧API兼容模式也禁用SDK自动重试，并计入同一批次，独立冻结历史实验契约不变。
+
+
+最终收尾实测：最后一次全量后端 **601 passed / 1 skipped / 1 warning，77.76s**（原始日志 `.cache/agent009/backend-final.txt`）；skip为未配置TEST_POSTGRES_URL，warning为既有非法引用偏移测试的Pydantic序列化提示，不是PG通过。前端最终98 tests、lint/typecheck/build与format全部通过；Ruff检查/94文件格式通过。7份变更文档653个本地链接目标均存在；起点23个修改/新增路径全部保留，起点截图字节不变。公开记录无凭据/headers/隐藏推理字段，21条生成Run请求数之和56；只读核对持久账本仍为Qwen56、Tavily10/10Credits。新源码/验证/截图可审阅，暂存区空，最终HEAD仍a293c654feb9d8df7c8a2e8051d4a3b5a044c37c；20份已跟踪文件修改、17个新增文件，包含上一轮全部未提交成果。旧evals与既有公开真实证据无diff。所有本轮服务停止；无commit/push/部署，不继续消耗剩余额度。
+
+
+<a id="quickfix-20261201"></a>
+## 2026-12-01 · AGENT-008/009 产品体验快速修复
+
+保留本轮起点全部未提交路径；起点SHA256快照 `.cache/quickfix/start.json`。没有commit/push、云连接、发布、依赖修改、业务表变更、个人库读取或.env改写。只访问明确的 `.cache/live-demo/session-*.db` 合成库及独立控制账本。旧AGENT-009公开证据保留。
+
+根因：用户隔离库 `session-d16acb5fd59048f296771bb46c06bfa6.db` 的深海Run `ea90c505-c725-4946-a27f-2dd7ef8d1a46` request_limit=4/实际3次；宋代Run `64cf7dd5-2ce4-4349-96a2-eb08bde61e37` limit=1/实际1次、clarification_required；猫Run `3ed4ffc8-5fff-45d7-bcfb-dfb17ab71e6b` 零请求被拒。available_product_requests无条件min旧开发账本，product_invoke无条件扣旧账本，导致产品0/60仍被开发56/60限制。末次收束把资料不足当澄清。现在普通Live不读开发Qwen账本；显式Development独立持久批次，产品搜索按合成会话分开。知识起步不足3请求提前零调用；额度不足、搜索服务失败、资料不足、澄清分别标记；来源与审批门控未放宽。
+
+首页只搬移原自主组件，由原灵感入口展开；欢迎区/星球/全部入口/统计/最近Star保留。设置与技术信息折叠，Star详情只预填自主目标再由用户提交。Prompt加入可靠来源选择、本土中文查询、正文编辑和实际已读引用范围；卡片自然分段、小标题、来源中文说明、按来源去重、原文折叠，不展示伪造兴趣联系。手机足迹Token长JSON的真实溢出已修复并复验。
+
+### 真实联调与预算
+
+[全部16个真实Run及实际元数据](evidence/quickfix-20261201.json)：请求数之和51，与持久账本一致。Qwen **51/60，244173 input +13020 output =257193 Token**，余9；每Run≤5，未知usage=0，SDK零重试。Tavily **10/10 Basic Search，0 Extract，实际10/20 Credits**；请求额度已满，开发搜索停止，没有买套餐。独立开发账本 `.cache/quickfix-20261201/`；业务库 `session-quickfix-20261201.db`。跨进程缓存原文复验也计入同一持久Qwen账本，不借重启增额度。
+
+- 三个原问题均从真实网页提交。首条深海技术成功但选泛科普、冗余数字；新检索已选WHOI/期刊，但模型夹带未读论文引文被拒。宋代原文检索成功，输出漏局限字段被拒；猫出现第三次搜索、空方向、超过旧引用上限、缺source_id/空引文等失败。失败Run全部保留，未用Mock替代。
+- 修复复验复用**本轮实际检索、已读的公开原文**，用同一AutonomousExplorer/Qwen/引文门控生成新Run，未重新搜索，开发脚本在 `.cache/quickfix/cached-live.py`，不建设新评测设施。Run state明确记录validation_source_run_id与real_qwen_cached_retrieved_sources_no_search。此步骤是开发直接调用同一生产图并保存Run，再用浏览器读取，**不是新的网页端完整搜索成功**。
+- 宋代成功Run `51a344bd-6a12-4d5d-8118-ec7cfb2dc09b`：故宫真实节选，3请求；实际片段：“宋人喝茶的第一步是把茶饼弄成粉……先在盏里放茶末，注入少量沸水调成膏状，再连续添水，同时用工具反复搅打”。
+- 深海成功Run `0566287b-53bd-4d25-a281-8675d8371baa`：WHOI真实节选，2请求；实际片段：“因为蓝绿色的光在海水中传得最远，能被同类看见”。正文仍有超出所选节选的演化/视觉解释，uncertainties明确未逐条核实；不宣称事实核查通过。
+- 猫成功Run `adbf02d5-5936-4dbc-8bc0-71a89b5b5b26`：Wiley猫福利综述真实节选，2请求；实际片段：“猫钻进纸箱，最直接的原因是‘冷’和‘想躲’。”按保温、压力、观察位置分段；综述并不证明每只猫的单一动机，正文解释仍需用户质量判断。
+- 已有Star由网页档案→音乐Star详情→从这颗星星探索→明确提交，最终真实search_stars→get_star_details→finish成功。先前因搜索额度已满而尝试多余搜索的失败保留；修正向模型传实际搜索可用性后复验成功。
+- 无方向网页自主探索真实browse_stars→get_star_details→finish，3请求成功，没有发起额外搜索或保存业务记录。
+
+### 后端检查
+
+Windows项目Python3.12；`Get-ChildItem Env:GIT_CONFIG_* | Remove-Item`仅清理测试子进程的宿主临时Git变量，再执行 `.venv/Scripts/python.exe -m pytest backend/tests -q --tb=short`：**605 passed / 1 skipped / 1 warning**，75.28s，日志 `.cache/quickfix/backend-verified.txt`。skip缺TEST_POSTGRES_URL，warning为既有非法偏移Pydantic提示。`ruff check .`通过；最终格式检查另见收尾。测试隔离库和Fake用于程序契约，不能替代上述Live证据。新增/调整旧账本满而产品仍可用、幂等、仅余1/2请求零调用、搜索额度与服务失败区分、知识无相关Star等保护。早期失败检查保留在.cache，非最终通过结果。
+
+### 前端检查
+
+项目Node22.23.3，`npm run lint`、`npm run typecheck`、`npm test`、`npm run build`、`npm run format:check`；最后98 tests/4 files通过，最终日志 `.cache/quickfix/frontend-last.txt`。旧“不能联网”断言按真实模式改为当前Mock文案，额度测试先打开入口与技术折叠；来源链接默认可见、原文默认折叠。
+
+### 真实浏览器检查
+
+Playwright项目已有浏览器，无安装。独立前端5174→API8010，未停止用户原8000/5173服务。开发脚本 `.cache/quickfix/live-browser.mjs` 与 `inspect-results.mjs`：首页原入口/星球/统计/最近Star、明确提交、自由问题、Star预填路径、无方向路径、实际结果与来源、1440/390、无pageerror、无横向溢出检查通过。早期脚本Vite临时配置模块解析/标题定位/初始化等待问题导致超时，未计为模型失败；修正临时配置native loader和等待连接后继续。手机足迹长Token文本曾造成405/390溢出，追加定点换行CSS后重跑三个结果通过。三个知识成功结果是在足迹中读取本轮真实保存结果，没有回放Mock。
+
+[首页桌面](assets/quickfix-home-connected-1440.png) · [首页手机](assets/quickfix-home-connected-390.png) · [宋代回答](assets/quickfix-song-answer-1440.png) · [猫回答](assets/quickfix-cat-answer-390.png) · [深海回答](assets/quickfix-deep-answer-1440.png)。实际查看截图，不改图。
+
+### 边界与复盘
+
+为什么用户需要：首页回到熟悉的入口，正常使用不会再被旧开发余额阻断，知识内容更便于阅读和核对。Agent解决：预算范围、阶段终态与真实来源上下文一致，模型看到实际搜索剩余额度和可引用范围；首页折叠与排版属于UI/UX，不是模型能力提升。学到：供应商接受工具调用不等于知识质量达标；可选表达字段不应强迫编造兴趣，真实来源片段门控必须继续拒绝未读来源/缺失来源。Prompt改善仍无法保证每次输出或事实正确。
+
+未完成：三个知识题在最终代码下重新进行完整网页检索→生成的成功验收尚未全部取得；本轮搜索额度已到10，不能继续补跑。已提供真实缓存原文成功结果及失败记录，交用户体验，不把缓存复验冒充新检索。长期质量基线/用户语义验收/PG与Compose仍未完成，不宣称M3整体完成。
+
+
+收尾：Ruff检查/94文件格式通过，git diff --check通过（仅既有LF/CRLF提示）；7份相关文档661个本地链接目标均存在。起点37个修改/新增路径全部保留，起点所有截图/公开证据SHA256不变，.env无diff。最终前端98 tests及lint/typecheck/build/format全部通过，CSS换行后真实浏览器三个结果重跑通过。
+
+体验服务已切为全新普通产品会话 `.cache/live-demo/session-quickfix-experience-20261201.db`，无模型/搜索调用，health实测Qwen产品0/60、Tavily0/10（20Credits）、无development_batch字段；开发账本仍51/60与10/10。当前前端 http://127.0.0.1:5174 → API8010 保留运行供用户体验，用户原8000/5173服务未停止。临时准确复现当前实例：在项目根目录分别执行 `powershell -NoProfile -File .cache/quickfix/experience.ps1` 与 `.tools/node/node_modules/node/bin/node.exe frontend/node_modules/vite/bin/vite.js --config .cache/quickfix/vite.config.mjs --configLoader native`（重启前先停止本轮8010/5174服务）。日常标准启动仍为README两个窗口的 `powershell -NoProfile -File scripts/demo.ps1 -Live -Search` 和 `powershell -NoProfile -File scripts/demo.ps1 -Web`，对应8000/5173，需先关闭这些端口的旧服务。没有在新产品会话中以开发身份追加真实调用。
+
+
+<a id="live-rag-release-20261201"></a>
+## 2026-12-01 · Live + RAG 阶段性交付审阅
+
+来源：用户本轮明确已完成人工体验，认可当前版本作为阶段性基线，授权正常commit及push origin/main。起点HEAD a293c654feb9d8df7c8a2e8051d4a3b5a044c37c，main；fetch后远程同HEAD。Qwen/Tavily新请求授权均0，实际均0；未执行任何历史真实运行器、Live浏览器分支或新模型实验。AGENT-008阶段性人工验收已记Backlog；不把此认可扩展为全部新联网场景、长期知识质量或产品最终完成。
+
+### 全量审阅与提交范围
+
+按a293c654逐项审阅全部修改/新增：后端Live启动校验、同一模型适配器与自主图、工具/来源/Pydantic契约、持久开发账本与产品进程额度分离、调用前扣次/并发/幂等/零重试、错误与足迹；前端首页最小整合、Star预填、知识与来源呈现、材料/J/K兼容；启动/seed/历史导入脚本、测试、README/导航与两份公开JSON及全部截图。审阅不新增业务功能或专项。
+
+交付完整性修正：.env.example补充实际Live/Search/预算字段；httpx是已有锁定包，从dev提升为Tavily运行时直接依赖，pyproject与uv.lock一致，未升级任何包；两个浏览器入口按当前灵感展开定位，新增脚本输出改到.cache，避免覆盖历史公开截图。Live脚本仍需显式授权，默认分支拒绝执行。
+
+安全检查：待提交文本无常见API Key/私钥/GitHub Token特征；与本机实际Key在内存中比对无匹配，未打印值。两份公开JSON解析并递归核对无有效凭据/headers/隐藏推理payload字段，内容为公开合成场景与实际公开来源，不包含个人数据库。Git忽略.env、.cache、数据库、依赖目录与日志；禁止路径未跟踪。起点全部路径保留，原截图/公开证据字节不变；evals全目录与既有两个开发持久账本SHA256不变，.env只读哈希不变。工作快照仅留本机.cache/release-20261201/start-manifest.json，不提交运行缓存或数据库。
+
+### 本轮后端检查
+
+项目Python3.12，先在本次测试进程移除宿主临时GIT_CONFIG_*变量，再执行 `.venv/Scripts/python.exe -m pytest backend/tests -q --tb=short`：**605 passed、1 skipped、1 warning，66.16s**。skip为缺TEST_POSTGRES_URL；warning是既有非法引用偏移Pydantic序列化提示，非本轮新失败。本轮SQLite测试及Fake SDK/HTTP均隔离，无真实凭据或模型调用。日志仅在.cache/release-20261201/pytest.txt。
+
+`ruff check backend evals`及`ruff format --check backend evals`通过（63文件）。独立新库 `.cache/release-20261201/browser.db` 执行Alembic upgrade head及alembic check通过、无新升级操作；未碰个人库。uv离线同步/锁一致性通过：`uv lock --offline --default-index https://pypi.org/simple --cache-dir .cache/uv`、`uv sync --frozen --offline --cache-dir .cache/uv`与对应`lock --check`。首次误用默认缓存路径的offline lock因缓存缺包失败，随后使用本项目已有缓存成功；最终锁文件只移动根项目httpx依赖声明，版本/包哈希不变。
+
+### 本轮前端检查
+
+项目Node22.23.3：`npm run lint`、`npm run typecheck`、`npm test`（**98 tests/4 files**）、`npm run build`（1581模块）、`npm run format:check`均通过。`node --check e2e/agentic-live.mjs`通过；显式E2E_LIVE_ALLOW=false时执行该脚本在任何请求前拒绝，本轮没有执行真实分支。
+
+### 本轮隔离Mock浏览器与静态检查
+
+临时后端8012/前端5176、独立新SQLite，Mock=true、Live/Autonomous/Search=false、Key为空，监听本机。核对隔离DATABASE_URL和E2E_ALLOW_WRITE=true后执行 `node e2e/live-product.mjs`，E2E_BASE_URL=http://127.0.0.1:5176，PLAYWRIGHT_BROWSERS_PATH使用项目已有浏览器：1440/390首页展开、示例、明确提交、重复提交只一次POST、结果就地可见、真实Mock HTTP/图/工具、足迹、零正式Quest写入、无pageerror/横向溢出全部通过。截图仅写.cache/release-20261201/browser，旧公开图未重拍或改写。此检查只证明产品交互与程序契约，不算Live语义验收。
+
+`git diff --check`通过（仅工作副本LF/CRLF提示）；7份相关文档665个本地链接目标存在（本段追加前计数）。源码/测试/配置示例/锁与导航匹配，主表未变，不需要新业务Alembic迁移。Git网络首轮被已失效本机代理阻断，单次命令使用 `git -c http.proxy= -c https.proxy= fetch origin main`成功，未修改全局/仓库网络配置。
+
+### 远程CI（待推送后核验）
+
+仓库现有MVP checks包含backend/frontend两个job；backend先迁移/检查、全量pytest，再独立设置TEST_POSTGRES_URL执行test_postgres.py。此处只描述现有配置，实际远程结果在推送后另行追加，不以配置存在冒称通过。
+
+### 阶段边界与复盘
+
+仍未完成：修复后全部新联网场景完整验收、长期知识质量、Embedding/语义检索、完整PG/Compose环境验收。独立PG CI即使通过，也不代表完整数据库运行环境或Compose验收。M3继续，现有P1 UX-003/INFRA-001/002/EVAL-001与其他未完成/deferred维持；本轮完成后停止，不开启新开发或实验。
+
+为什么用户需要：把已认可的可运行本地版本转成可追溯、可拉取的开发基线，并提供准确的模式与启动说明。Agent系统价值：交付既有自主决策、受控检索/来源/预算/足迹链路，不新增模型能力。学到：技术成功、引用匹配、用户阶段认可和长期知识质量是不同证据；交付还需配置/依赖/验证脚本与公开证据完整，不能靠本机缓存或历史测试替代远程验收。

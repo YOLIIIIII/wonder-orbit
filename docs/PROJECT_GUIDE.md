@@ -1,5 +1,44 @@
 # WonderOrbit 逐文件项目导航手册
 
+## 2026-12-01 当前导航：统一 Live / Agentic RAG
+
+阶段性交付补充：`.env.example`列出Live/Search/预算字段，Tavily适配器直接依赖的既有httpx已声明为运行时依赖（锁定版本未变）。`frontend/e2e/live-product.mjs`沿用隔离Mock保护，按当前灵感入口展开，并将本轮截图写入.cache；`agentic-live.mjs`保持显式Live授权保护，只修正定位与历史截图保护，本轮禁止执行真实分支。
+
+快速修复补充：普通产品会话与开发Qwen预算分离；SearchBudget.for_config按产品合成会话或显式开发批次选独立账本。run_autonomous在不足3次知识请求时提前停止；insufficient_sources与clarification_required分开。RagTerminal允许空兴趣联系/方向的规范化，不编造Star；引用仍只接受已读真实来源和精确片段。产品Prompt含实际剩余搜索数和已读引文范围。LearningResult自然分段、按来源归组并默认折叠原文，来源中文说明与原文分开。首页欢迎区恢复主体，自主组件由原灵感入口展开；Star详情新增预填自主问题按钮。主表不变，无Alembic业务迁移。
+
+`demo.ps1 -Live -Search`→校验真实配置→独立合成SQLite迁移/seed→本机单worker；全功能Live共用 `ModelAdapter`、`AutonomousExplorer` 与现有 `ToolRegistry`。无材料的knowledge Explore转入 `run_autonomous`，保留完整原始AgentRequest与能量约束（超过2000字符的联网目标明确拒绝，不静默截断）；用户材料/J/K仍走旧Workflow、引文定位与审批。主数据结构不变，无业务迁移或依赖新增。
+
+- `live_budget.py`：ModelAdapter的API运行上下文与自主客户端（包括旧自主Live开关）共同进入product_invoke；历史独立评测客户端保持独立授权边界，不重开窗口。进程配额可配置，仅显式Development模式使用独立持久开发批次60请求，普通产品Live不读取开发账本，SQLite BEGIN IMMEDIATE调用前预扣、Run最多5次、失败未知不退、仅保存状态与SDK真实Token；独立控制缓存不接个人库。`live_demo.py`保留旧隔离与轻量会话设施，SQLAlchemy导入移到配置校验函数内，避免历史纯适配器评测引入业务DB依赖。
+- `autonomous.py`：历史默认3请求/原phase contracts保留；产品显式5请求/最后终态。同一StateGraph与只读执行器增加web_search/read_source/finish_knowledge。探索阶段Qwen用命名 `choose_next_action` 提交封套，action/arguments由模型选择；服务器按原白名单Schema验证并执行，不固定顺序。SDK原AIMessage/ToolMessage关联保留，足迹另记真实SDK协议名与实际执行操作。最后只绑定submit_exploration_result。
+- 为何命名封套：[百炼官方说明](https://www.alibabacloud.com/help/en/model-studio/qwen-function-calling)指出Qwen的required不能保证非思考模式一定调用工具；本批auto真实出现普通文本/零工具。封套仅解决提交协议，不替模型选操作、不新增框架；没有调用不受支持的required来冒充保证。
+- `web_search.py`：WebSearchProvider协议与唯一Tavily实现。[官方Search](https://docs.tavily.com/documentation/api-reference/endpoint/search)、[提取说明](https://help.tavily.com/articles/3363168593-extracting-web-content-using-tavily)。固定供应商HTTPS端点、Bearer Key仅本地读取，Basic/关闭auto parameters与重试、最多3结果、响应200KB/超时20秒、文本5000字符；每Run最多2 Search/1 Extract。搜索已返回正文优先缓存，不把摘要冒充全文。独立Tavily缓存持久预留最多2Credits/次，读取实际usage后记真实数，失败/未知停止服务并保留预留，不自动重试或开套餐。
+- `rag.py`：模型只提交source_id与passage_id（或兼容逐字quote），URL/标题来自服务端真实结果。read_source只接受当前Run或显式一次接续继承的真实来源ID；正文分成最长650字符片段并记录真实偏移。后端从已读片段取引文；冗余模型quote在有片段ID时不采用。兼容已观察到的顶层citations→knowledge.citations位置漂移，重复/未知字段仍拒绝；方向省略时沿用模型实际interest_relevance。未知/未读来源、未知片段、虚构URL字段与错误原文均不能绕过门控。知识解释本身不自动事实核实。
+- `model_adapter.py` / `schemas.py`：现有生成产品Live零重试并共享计量；动作推荐单独ActionProposalResult，避免无材料时额外知识卡片导致整个动作候选被拦。历史适配器契约保持。反馈/审批/偏好确认仍确定性；反馈Run标记rules，不伪称模型生成。
+- `App.tsx` / `types.ts`：首页直接知识卡片/来源展开/一次接续；普通运行信息折叠，详细SDK协议、实际操作、参数/结果/Token/耗时留在足迹。统一模式/五次上限/两类额度，Mock、历史证据和实时Live分开；未实现流式推送。原J/K用户材料流不改变。
+- `test_agentic_product.py`：Fake SDK/真实API/图/工具、持久并发额度、恶意外部内容/任意URL/来源拒绝、位置归一化与片段引用；conftest显式关闭全部Live/Search并清空测试Key。`e2e/agentic-live.mjs`必须显式E2E_LIVE_ALLOW和当前合成库匹配才会真调用，不纳入普通npm test；本批已停止真实联调，不自动重跑它。
+
+安全范围：搜索仅传简短公开查询，限制长度、常见凭据/身份模式及长档案原文复制；这不是通用隐私识别器，本批始终公开合成库。外部内容只进不可信工具数据，不能扩权限/运行代码/任意SQL；read_source不接模型URL，无本机任意抓取器。仅允许公开HTTPS格式来源/禁止明显内网IP及凭据URL，实际提取由供应商完成，不宣称已审计供应商所有DNS/重定向行为。兴趣证据、知识来源与模型推断分开。
+
+下一轮仅保留语义检索/Embedding候选：基于现有关键词检索实测不足，再做小规模本地比较；本批不启动、不建向量平台。下文旧“下一轮联网方案”是本日早先的历史设想，现以上述实现与VERIFICATION为准。
+
+
+
+2026-12-01 当前调用链：`scripts/demo.ps1 -Live`→校验现有百炼配置/全局 Mock 保持 true→随机公开合成 SQLite 的 Alembic/seed→单 worker 本机 API；首页主探索表单→`POST /api/agent/autonomous`→既有 begin_run 幂等 + 本地串行锁→`live_demo.SessionBudget` 保留 Run/请求额度→`decision_client`→既有 `live_client`/PhaseDecisionClient→AutonomousExplorer StateGraph→现有只读工具执行器→结果/事件持久化→首页结果及 Agent 足迹。新增 `backend/app/live_demo.py` 负责启动配置限制与进程预算；`config.autonomous_live` 只控制此入口，不能全局关闭 Mock。每次新启动最多3 Run/9请求，重启重置，不复用正式评测账本；超时/模型失败关闭 Run，SDK零重试。
+
+前端 `App.tsx` 将自主目标/例子/时间预算/结果前移为首页主区域，等待状态不伪装流式思考；`types.ts` 声明实际 usage 与历史来源标记。`prepare_live_demo.py` 仅为未来离线导入附加历史来源标记，health 同时标记原 viewer 数据库，已有导入也可区分。新增 `test_live_product.py` 以 Fake SDK 驱动 HTTP/StateGraph/工具与并发额度；`frontend/e2e/live-product.mjs` 校验隔离库、双尺寸/重复提交/就地结果/足迹且只允许 Mock 后端。旧 `e2e/autonomous.mjs` 为历史展示脚本，仍假定自动跳足迹，本轮新行为用 live-product.mjs 验证。数据库结构、迁移、依赖未变。
+
+<a id="external-knowledge-next"></a>
+## 下一轮联网知识探索最小接入（方案，未实现）
+
+沿用同一个 StateGraph/阶段工具绑定，增加严格 `web_search(query, limit<=3)` 与 `read_source(source_id)` 两个只读工具。检索返回服务端登记的 source_id、URL、标题、摘要、抓取时间、站点；读取只接受当前Run搜索返回且域名许可的source_id，不接受模型传任意URL。正文保留来源、时间、可引用片段与哈希；扩展终态 DTO 为知识段落与 source_id/精确引文，复用已有 learning_source 引文定位/门控纯函数，但不要把外部资料冒充Star。兴趣推荐继续校验实际Star，科学解释另外校验正文支持；来源不足允许无结果。
+
+供应商候选：优先评估 [Tavily Search/Extract 官方说明](https://help.tavily.com/articles/3363168593-extracting-web-content-using-tavily) 以减少正文抓取工程；备选 [Brave Web Search API](https://api-dashboard.search.brave.com/documentation/services/web-search) 配合受控正文读取。二者需要用户单独开通凭据、确认网络可达性/数据条款/额度和费用；本轮仅查询公开文档，没有调用供应商API或购买。下一轮先Fake供应商验收，再经授权体验，不另建大型评测设施。
+
+初始程序限额建议每Run 1搜索+1读取、最多3模型请求（搜索→读取→最终），每启动3 Run；网络请求分别预扣额、失败不退、零自动重试。资料内容只作为不可信 ToolMessage 数据，正文指令不能改变工具权限/预算或触发写入；剥离脚本/表单并截断正文。只允许HTTPS/允许域名，DNS解析及每次重定向校验公网IP，禁止内网/回环/链路本地/元数据地址、端口变换与凭据URL；设置超时、响应大小和内容类型限制。先开放少量权威科学/机构站点并保留来源可点击，搜索排名不等于可信度。依赖是用户选定供应商与凭据、可达网络、允许域名清单和知识终态Schema；本轮不开放任意URL访问。
+
+以下为带日期的历史导航。
+
+
 2026-11-30正式采证收尾：冻结的autonomous.py/运行器/模型配置均未改；新增docs/evidence/agent007-final-v1.json为已审核公开真实证据、AGENT007_FINAL_LIVE_REVIEW.md保存完整实际方向与分层验收。prepare_live_demo.py新增--final-evidence受限选项，从该JSON离线重建/幂等导入最新AgentRun到原专用viewer.db，使用独立request_key保留旧失败记录；默认导入仍为旧证据，不调用模型、不更改正式业务数据。启动命令仍demo.ps1 -LiveEvidence / -Web，新增请求仍Mock。截图在docs/assets/agent007-final-v1-A-{1440,390}.png。无API/Schema/迁移/依赖/产品功能变化。
 
 

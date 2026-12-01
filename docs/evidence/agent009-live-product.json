@@ -1,0 +1,2008 @@
+{
+  "batch": "agent009-20261201",
+  "scope": "公开合成隔离联调，不是历史实验重跑；个人数据未使用",
+  "budgets": {
+    "qwen": {
+      "limit": 60,
+      "requests": 56,
+      "remaining": 4,
+      "input_tokens": 204743,
+      "output_tokens": 15878,
+      "total_tokens": 220621,
+      "unknown_usage_requests": 0,
+      "resets_on_restart": false
+    },
+    "tavily": {
+      "requests": 10,
+      "credits_reserved_or_actual": 10,
+      "max_requests": 20,
+      "max_credits": 40,
+      "stopped": false
+    }
+  },
+  "cases": [
+    {
+      "case": "after-feedback-fixed",
+      "run_id": "a04131c6-f34a-4a12-b447-1ef1edb2f0de",
+      "mode": "live",
+      "status": "succeeded",
+      "error_type": null,
+      "requests": 4,
+      "usage": {
+        "input_tokens": 9662,
+        "output_tokens": 385,
+        "total_tokens": 10047
+      },
+      "tools": [
+        "search_stars",
+        "get_star_details",
+        "get_star_details"
+      ]
+    },
+    {
+      "case": "after-feedback",
+      "run_id": "24d7b502-2f02-4223-a26f-88e2c02e522f",
+      "mode": "live",
+      "status": "failed",
+      "error_type": "invalid_arguments",
+      "requests": 4,
+      "usage": {
+        "input_tokens": 9324,
+        "output_tokens": 518,
+        "total_tokens": 9842
+      },
+      "tools": [
+        "search_stars",
+        "browse_stars",
+        "get_star_details"
+      ]
+    },
+    {
+      "case": "autonomous-interest",
+      "run_id": "ce7e0bd0-da3c-484b-a3b2-f3d832195d3a",
+      "mode": "live",
+      "status": "succeeded",
+      "error_type": null,
+      "requests": 5,
+      "usage": {
+        "input_tokens": 18855,
+        "output_tokens": 1225,
+        "total_tokens": 20080
+      },
+      "tools": [
+        "search_stars",
+        "get_star_details",
+        "web_search",
+        "read_source"
+      ]
+    },
+    {
+      "case": "browser-rag-failed-2",
+      "run_id": "fea37192-292c-4cbf-b3b0-5d0ec6058cf3",
+      "mode": "live",
+      "status": "failed",
+      "error_type": "invalid_tool_call",
+      "requests": 3,
+      "usage": {
+        "input_tokens": 8570,
+        "output_tokens": 823,
+        "total_tokens": 9393
+      },
+      "tools": [
+        "web_search",
+        "read_source"
+      ]
+    },
+    {
+      "case": "browser-rag-failed-3",
+      "run_id": "4ccdee1e-60b4-43da-912c-ec286a3d475c",
+      "mode": "live",
+      "status": "failed",
+      "error_type": "invalid_external_evidence",
+      "requests": 3,
+      "usage": {
+        "input_tokens": 10439,
+        "output_tokens": 960,
+        "total_tokens": 11399
+      },
+      "tools": [
+        "web_search",
+        "read_source"
+      ]
+    },
+    {
+      "case": "browser-rag-failed-4",
+      "run_id": "54a0f9a8-69d5-4b86-a04a-7a62529db32c",
+      "mode": "live",
+      "status": "failed",
+      "error_type": "invalid_arguments",
+      "requests": 3,
+      "usage": {
+        "input_tokens": 10730,
+        "output_tokens": 632,
+        "total_tokens": 11362
+      },
+      "tools": [
+        "web_search",
+        "read_source"
+      ]
+    },
+    {
+      "case": "browser-rag-failed",
+      "run_id": "7c7192a8-24ae-49ed-94a4-d260a291b7d8",
+      "mode": "live",
+      "status": "failed",
+      "error_type": "invalid_arguments",
+      "requests": 3,
+      "usage": {
+        "input_tokens": 10204,
+        "output_tokens": 1085,
+        "total_tokens": 11289
+      },
+      "tools": [
+        "web_search",
+        "read_source"
+      ]
+    },
+    {
+      "case": "browser-rag",
+      "run_id": "38527fc8-90ff-405a-bff4-4671157e3647",
+      "mode": "live",
+      "status": "succeeded",
+      "error_type": null,
+      "requests": 3,
+      "usage": {
+        "input_tokens": 11195,
+        "output_tokens": 640,
+        "total_tokens": 11835
+      },
+      "tools": [
+        "web_search",
+        "read_source"
+      ]
+    },
+    {
+      "case": "collect",
+      "run_id": "83de70d5-9cbd-4de5-a97d-1226c122d948",
+      "mode": "live",
+      "status": "awaiting_decision",
+      "error_type": null,
+      "requests": 1,
+      "usage": {
+        "input_tokens": 1182,
+        "output_tokens": 212,
+        "total_tokens": 1394
+      },
+      "tools": [
+        "create_star_draft"
+      ]
+    },
+    {
+      "case": "explore-web-failed",
+      "run_id": "c9db9fb0-c281-49fb-b161-24d6446f0357",
+      "mode": "live",
+      "status": "failed",
+      "error_type": "invalid_arguments",
+      "requests": 3,
+      "usage": {
+        "input_tokens": 13013,
+        "output_tokens": 677,
+        "total_tokens": 13690
+      },
+      "tools": [
+        "web_search",
+        "read_source"
+      ]
+    },
+    {
+      "case": "explore-web",
+      "run_id": "1ec506ad-a897-4116-8519-32c826bd1351",
+      "mode": "live",
+      "status": "succeeded",
+      "error_type": null,
+      "requests": 4,
+      "usage": {
+        "input_tokens": 23264,
+        "output_tokens": 736,
+        "total_tokens": 24000
+      },
+      "tools": [
+        "web_search",
+        "read_source",
+        "read_source"
+      ]
+    },
+    {
+      "case": "feedback",
+      "run_id": "0b892f66-c4b7-41c7-8147-e641cdbd3e0e",
+      "mode": "rules",
+      "status": "succeeded",
+      "error_type": null,
+      "requests": 0,
+      "usage": null,
+      "tools": [
+        "record_reflection"
+      ]
+    },
+    {
+      "case": "hands-on-fixed",
+      "run_id": "49c8876a-ffa5-45e5-ad51-7bc0fc22205b",
+      "mode": "live",
+      "status": "awaiting_decision",
+      "error_type": null,
+      "requests": 1,
+      "usage": {
+        "input_tokens": 1303,
+        "output_tokens": 853,
+        "total_tokens": 2156
+      },
+      "tools": [
+        "search_stars",
+        "get_star_details",
+        "get_star_details",
+        "get_star_details",
+        "get_user_preferences",
+        "generate_quest_proposal",
+        "validate_quest_proposal",
+        "validate_quest_proposal"
+      ]
+    },
+    {
+      "case": "hands-on",
+      "run_id": "b1879358-2a38-4a6b-827a-805d26946e8e",
+      "mode": "live",
+      "status": "awaiting_decision",
+      "error_type": null,
+      "requests": 1,
+      "usage": {
+        "input_tokens": 1881,
+        "output_tokens": 1143,
+        "total_tokens": 3024
+      },
+      "tools": [
+        "search_stars",
+        "get_star_details",
+        "get_star_details",
+        "get_star_details",
+        "get_user_preferences",
+        "generate_quest_proposal"
+      ]
+    },
+    {
+      "case": "material-J",
+      "run_id": "78bb86eb-722b-4552-9d0c-a2d245ac3993",
+      "mode": "live",
+      "status": "succeeded",
+      "error_type": null,
+      "requests": 1,
+      "usage": {
+        "input_tokens": 2831,
+        "output_tokens": 370,
+        "total_tokens": 3201
+      },
+      "tools": [
+        "search_stars",
+        "get_star_details",
+        "get_star_details",
+        "get_star_details",
+        "get_user_preferences",
+        "generate_quest_proposal"
+      ]
+    },
+    {
+      "case": "material-K",
+      "run_id": "cd8af02a-4cd3-40d9-989a-29503ad1b250",
+      "mode": "live",
+      "status": "succeeded",
+      "error_type": null,
+      "requests": 1,
+      "usage": {
+        "input_tokens": 2982,
+        "output_tokens": 464,
+        "total_tokens": 3446
+      },
+      "tools": [
+        "search_stars",
+        "get_star_details",
+        "get_star_details",
+        "get_star_details",
+        "get_user_preferences",
+        "generate_quest_proposal"
+      ]
+    },
+    {
+      "case": "material",
+      "run_id": "6f34f979-a3f7-49b5-bf26-983fce7fba13",
+      "mode": "live",
+      "status": "succeeded",
+      "error_type": null,
+      "requests": 1,
+      "usage": {
+        "input_tokens": 2722,
+        "output_tokens": 1291,
+        "total_tokens": 4013
+      },
+      "tools": [
+        "search_stars",
+        "get_star_details",
+        "get_star_details",
+        "get_star_details",
+        "get_user_preferences",
+        "generate_quest_proposal",
+        "validate_quest_proposal",
+        "validate_quest_proposal"
+      ]
+    },
+    {
+      "case": "rag-continue",
+      "run_id": "4be33a7e-3166-4aaf-adb3-80ee263b03de",
+      "mode": "live",
+      "status": "succeeded",
+      "error_type": null,
+      "requests": 5,
+      "usage": {
+        "input_tokens": 19471,
+        "output_tokens": 1110,
+        "total_tokens": 20581
+      },
+      "tools": [
+        "read_source",
+        "read_source",
+        "search_stars",
+        "get_star_details"
+      ]
+    },
+    {
+      "case": "rag-ocean-fixed",
+      "run_id": "64a44079-99d5-43f7-97d7-15f810866d62",
+      "mode": "live",
+      "status": "succeeded",
+      "error_type": null,
+      "requests": 4,
+      "usage": {
+        "input_tokens": 13745,
+        "output_tokens": 1160,
+        "total_tokens": 14905
+      },
+      "tools": [
+        "web_search",
+        "read_source",
+        "search_stars"
+      ]
+    },
+    {
+      "case": "rag-ocean",
+      "run_id": "a73edc8f-1a13-4cf9-84f9-bf44c9b3bf06",
+      "mode": "live",
+      "status": "failed",
+      "error_type": "invalid_external_evidence",
+      "requests": 5,
+      "usage": {
+        "input_tokens": 32194,
+        "output_tokens": 1408,
+        "total_tokens": 33602
+      },
+      "tools": [
+        "web_search",
+        "read_source",
+        "search_stars",
+        "get_star_details"
+      ]
+    },
+    {
+      "case": "real-process-quota-first",
+      "run_id": "42e1a731-46e0-407a-b1c8-aa754ba6efc6",
+      "mode": "live",
+      "status": "awaiting_decision",
+      "requests": 1,
+      "usage": {
+        "input_tokens": 1176,
+        "output_tokens": 186,
+        "total_tokens": 1362
+      },
+      "tools": [
+        "create_star_draft"
+      ]
+    }
+  ],
+  "complete_real_run": {
+    "run_id": "38527fc8-90ff-405a-bff4-4671157e3647",
+    "request_key": "1f6ea9f0-14a0-4a55-97bb-e09a61db3952",
+    "request_hash": "fd363b023d4a81bbe76261da09ac3a7aa8d6cf4ef82bda403af4ac659b623c5c",
+    "request_type": "autonomous",
+    "status": "succeeded",
+    "started_at": "2026-12-01T12:37:08.295458+00:00",
+    "ended_at": "2026-12-01T12:37:21.744263+00:00",
+    "model_name": "qwen3.8-flash",
+    "mode": "live",
+    "events": [
+      {
+        "kind": "model",
+        "name": "qwen_request",
+        "status": "succeeded",
+        "usage": {
+          "input_tokens": 2457,
+          "output_tokens": 48,
+          "total_tokens": 2505
+        },
+        "elapsed_ms": 2190
+      },
+      {
+        "kind": "decision",
+        "name": "web_search",
+        "stage": "exploration",
+        "request_number": 1,
+        "status": "succeeded",
+        "elapsed_ms": 2199,
+        "arguments": {
+          "query": "why is deep sea bioluminescence blue green wavelength ocean"
+        },
+        "model_tool_name": "choose_next_action",
+        "usage": {
+          "input_tokens": 2457,
+          "output_tokens": 48,
+          "total_tokens": 2505
+        }
+      },
+      {
+        "kind": "node",
+        "name": "decide",
+        "status": "succeeded",
+        "elapsed_ms": 2199
+      },
+      {
+        "kind": "tool",
+        "name": "web_search",
+        "arguments": {
+          "query": "why is deep sea bioluminescence blue green wavelength ocean"
+        },
+        "result": [
+          {
+            "source_id": "src-12b1aeee1e784ca9",
+            "url": "https://sikho.ai/blog/deep-sea-bioluminescence-creatures-light",
+            "title": "Deep-Sea Bioluminescence: How Ocean Creatures Make Light",
+            "summary": "If you've ever noticed that most deep-sea bioluminescence appears blue or green, there's a scientific reason. Light behaves differently underwater than it does in air. Light travels differently underwater because longer wavelengths can't travel as far, and most of the bioluminescence produced in the ocean is in the form of blue-green light because these colors are shorter wavelengths of light, which can travel through and thus be seen in both shallow and deep water. [...] This creates an evolutionary pressure: organisms that produce blue-green light have a communication advantage because their signals travel farther and are visible to more potential mates, prey, and predators. Light traveling from the sun of longer wavelengths—such as red light—doesn't reach the deep sea, which is why many deep sea animals are red: it's effectively the same as being invisible.\nThe Stoplight Loosejaw: A Remarkable Exception",
+            "text_kind": "extracted_excerpt",
+            "retrieved_at": "2026-12-01T12:37:13.244203+00:00"
+          },
+          {
+            "source_id": "src-c93699aa9b844b55",
+            "url": "https://oceaninfo.com/ocean/bioluminescence",
+            "title": "Bioluminescence: A Fascinating Phenomenon - Ocean Info",
+            "summary": "In the ocean, most bioluminescence appears blue-green. This is due to the physics of light underwater; shorter wavelengths, like blue and green, travel more efficiently through water than longer wavelengths, like red. This adaptation ensures that bioluminescent signals are visible even in the ocean’s depths, where sunlight struggles to penetrate. [...] The color of the light produced can vary, but in the ocean, it’s usually blue-green because these wavelengths travel best through water. Animals control their light emission by regulating the availability of oxygen to the reaction.\nSome organisms don’t produce their own luciferin and luciferase, obtaining them through diet or symbiotic relationships with bacteria.\nWhat Colors Are Emitted?",
+            "text_kind": "extracted_excerpt",
+            "retrieved_at": "2026-12-01T12:37:13.244203+00:00"
+          },
+          {
+            "source_id": "src-22a379aea3e341da",
+            "url": "https://koriscience.com/bioluminescence-explained-en",
+            "title": "Bioluminescence Explained: Why Deep-Sea Creatures Glow and How Their Light Works - Kori Science",
+            "summary": "Blue light travels better through seawater than many other colors. Red light is absorbed quickly underwater, while blue light can travel farther. That makes blue light especially useful in the ocean.\nFor deep-sea creatures, this means blue or blue-green light can be seen from a greater distance. It is useful for signaling, attracting prey, confusing predators, or blending into the dim light coming from above. [...] Deep-sea animals produce light for survival. They may use it to attract prey, confuse predators, hide their body outline, communicate with others, or find mates in dark environments where sunlight is limited or absent.\nQ3. Why is most marine bioluminescence blue?\nMost marine bioluminescence is blue or blue-green because blue light travels farther through seawater than many other colors. This makes it especially useful for communication, camouflage, and hunting in the ocean. [...] There are exceptions. Some animals produce green, yellow, violet, or even red light. But in the marine world, blue is the classic color of bioluminescence because water itself favors it.\nWhy Do Deep-Sea Animals Glow?\nDeep-sea animals do not glow just to look beautiful. Their light usually serves",
+            "text_kind": "extracted_excerpt",
+            "retrieved_at": "2026-12-01T12:37:13.244203+00:00"
+          }
+        ],
+        "status": "succeeded",
+        "elapsed_ms": 2722
+      },
+      {
+        "kind": "node",
+        "name": "execute_tool",
+        "status": "succeeded",
+        "elapsed_ms": 2722
+      },
+      {
+        "kind": "model",
+        "name": "qwen_request",
+        "status": "succeeded",
+        "usage": {
+          "input_tokens": 3450,
+          "output_tokens": 52,
+          "total_tokens": 3502
+        },
+        "elapsed_ms": 1263
+      },
+      {
+        "kind": "decision",
+        "name": "read_source",
+        "stage": "exploration",
+        "request_number": 2,
+        "status": "succeeded",
+        "elapsed_ms": 1272,
+        "arguments": {
+          "source_id": "src-22a379aea3e341da"
+        },
+        "model_tool_name": "choose_next_action",
+        "usage": {
+          "input_tokens": 3450,
+          "output_tokens": 52,
+          "total_tokens": 3502
+        }
+      },
+      {
+        "kind": "node",
+        "name": "decide",
+        "status": "succeeded",
+        "elapsed_ms": 1272
+      },
+      {
+        "kind": "tool",
+        "name": "read_source",
+        "arguments": {
+          "source_id": "src-22a379aea3e341da"
+        },
+        "result": [
+          {
+            "source_id": "src-22a379aea3e341da",
+            "url": "https://koriscience.com/bioluminescence-explained-en",
+            "title": "Bioluminescence Explained: Why Deep-Sea Creatures Glow and How Their Light Works - Kori Science",
+            "summary": "Blue light travels better through seawater than many other colors. Red light is absorbed quickly underwater, while blue light can travel farther. That makes blue light especially useful in the ocean.\nFor deep-sea creatures, this means blue or blue-green light can be seen from a greater distance. It is useful for signaling, attracting prey, confusing predators, or blending into the dim light coming from above. [...] Deep-sea animals produce light for survival. They may use it to attract prey, confuse predators, hide their body outline, communicate with others, or find mates in dark environments where sunlight is limited or absent.\nQ3. Why is most marine bioluminescence blue?\nMost marine bioluminescence is blue or blue-green because blue light travels farther through seawater than many other colors. This makes it especially useful for communication, camouflage, and hunting in the ocean. [...] There are exceptions. Some animals produce green, yellow, violet, or even red light. But in the marine world, blue is the classic color of bioluminescence because water itself favors it.\nWhy Do Deep-Sea Animals Glow?\nDeep-sea animals do not glow just to look beautiful. Their light usually serves",
+            "text_kind": "extracted_excerpt",
+            "read": true,
+            "retrieved_at": "2026-12-01T12:37:13.244203+00:00",
+            "passages": [
+              {
+                "passage_id": "p1",
+                "text": "Bioluminescence Explained\nImagine turning off every light in a room, then walking into an even darker place where sunlight has not reached for hundreds, sometimes thousands, of feet. No streetlights. No moonlight. No warm glow from a window. Just cold water, crushing pressure, and silence.\nThat is the world many deep-sea animals call home.\nBut the deep ocean is not simply a black emptiness. In fact, it is full of tiny flashes, blue sparks, glowing trails, pulsing dots, and mysterious signals. A jellyfish drifts by with a ghostly shimmer. A deep-sea anglerfish waves a glowing lure like a fishing rod.",
+                "start": 0,
+                "end": 606
+              },
+              {
+                "passage_id": "p2",
+                "text": "A squid releases a cloud of sparkling light to confuse a predator. In the darkness, light becomes more than beauty. It becomes language.\nThis is the wonder of bioluminescence.\nBioluminescence is the ability of living organisms to produce light through chemical reactions inside their bodies. In the deep ocean, where sunlight fades quickly, this natural light can mean the difference between eating and starving, hiding and being seen, escaping and being caught.",
+                "start": 607,
+                "end": 1069
+              },
+              {
+                "passage_id": "p3",
+                "text": "In this article, we will look closely at the bioluminescence principle, why deep-sea creatures glow, how luciferin and luciferase work, and why this natural light is also valuable for modern biology and biotechnology.\nWhat Is Bioluminescence?\nBioluminescence is light produced by living organisms. It is different from reflected light, like the shine on a fish’s scales, and different from artificial light, like a flashlight or LED bulb. Bioluminescent organisms create light through a biological chemical reaction.\nOn land, the most familiar example is probably the firefly. In the ocean, however, bioluminescence is far more common.",
+                "start": 1070,
+                "end": 1705
+              },
+              {
+                "passage_id": "p4",
+                "text": "Many marine animals use light, including jellyfish, squid, shrimp, bacteria, fish, plankton, and even some sharks.\nIn the open ocean, especially in the twilight zone and midnight zone, bioluminescence is one of the most important survival tools. The deeper you go, the less sunlight remains. Below a certain depth, animals cannot rely on vision in the normal way. So some of them evolved a different strategy: they make their own light.\nThat light can be used to attract prey, scare predators, hide a body outline, find a mate, or send signals to others of the same species.\nThe Science Behind Bioluminescence: Luciferin and Luciferase",
+                "start": 1706,
+                "end": 2341
+              },
+              {
+                "passage_id": "p5",
+                "text": "The basic principle of bioluminescence comes down to chemistry.\nMost bioluminescent reactions involve a light-producing molecule called luciferin. When luciferin reacts with oxygen, energy is released in the form of light. In many organisms, this reaction is helped by an enzyme called luciferase.\nA simple way to think about it is this:\nLuciferin is the material that can glow.  \nLuciferase is the helper that makes the glowing reaction happen efficiently.  \nOxygen is one of the key ingredients that allows the reaction to release light.\nThis is why bioluminescence is often called cold light.",
+                "start": 2342,
+                "end": 2937
+              },
+              {
+                "passage_id": "p6",
+                "text": "A candle or an old-fashioned bulb wastes a lot of energy as heat. Bioluminescent light is much more efficient because relatively little energy is lost as heat. For a small animal living in the deep sea, that matters. Energy is precious, and wasting it is dangerous.\nSome organisms use luciferase-based systems. Others use related light-producing proteins known as photoproteins. The exact chemistry can vary from species to species, which is one reason bioluminescence is so fascinating to scientists.\nWhy Is Deep-Sea Light Usually Blue?\nIf you look at many bioluminescent marine organisms, their light is often blue or blue-green.",
+                "start": 2938,
+                "end": 3569
+              },
+              {
+                "passage_id": "p7",
+                "text": "This is not random.\nBlue light travels better through seawater than many other colors. Red light is absorbed quickly underwater, while blue light can travel farther. That makes blue light especially useful in the ocean.\nFor deep-sea creatures, this means blue or blue-green light can be seen from a greater distance. It is useful for signaling, attracting prey, confusing predators, or blending into the dim light coming from above.\nThere are exceptions. Some animals produce green, yellow, violet, or even red light. But in the marine world, blue is the classic color of bioluminescence because water itself favors it.",
+                "start": 3570,
+                "end": 4189
+              },
+              {
+                "passage_id": "p8",
+                "text": "Why Do Deep-Sea Animals Glow?\nDeep-sea animals do not glow just to look beautiful. Their light usually serves a survival purpose.\nPurpose of Bioluminescence,How It Helps,Example\nHunting,Attracts prey toward the predator,Deep-sea anglerfish\nDefense,Startles or confuses predators,Vampire squid, glowing jellyfish\nCamouflage,Hides the animal’s shadow from below,Lanternfish, hatchetfish\nCommunication,Sends signals to mates or group members,Some squid and crustaceans\nEscape,Creates a glowing distraction,Vampire squid\n\nIn the deep ocean, darkness changes the rules of survival. A flash of light can be a trap, a warning, a disguise, or a message.",
+                "start": 4190,
+                "end": 4835
+              },
+              {
+                "passage_id": "p9",
+                "text": "The meaning depends on who sees it.\nReal Example 1: The Deep-Sea Anglerfish and Its Glowing Lure\nThe deep-sea anglerfish is one of the most famous examples of biolu",
+                "start": 4836,
+                "end": 5000
+              }
+            ]
+          }
+        ],
+        "status": "succeeded",
+        "elapsed_ms": 0
+      },
+      {
+        "kind": "node",
+        "name": "execute_tool",
+        "status": "succeeded",
+        "elapsed_ms": 0
+      },
+      {
+        "kind": "model",
+        "name": "qwen_request",
+        "status": "succeeded",
+        "usage": {
+          "input_tokens": 5288,
+          "output_tokens": 540,
+          "total_tokens": 5828
+        },
+        "elapsed_ms": 7209
+      },
+      {
+        "kind": "decision",
+        "name": "finish_knowledge",
+        "stage": "exploration",
+        "request_number": 3,
+        "status": "succeeded",
+        "elapsed_ms": 7219,
+        "arguments": {
+          "direction": "属于用户“自然”类兴趣中的海洋/深海方向；本次未检索星屿已有兴趣档案，故 star_ids 为空，仅依据公开网页资料作答。",
+          "star_ids": [],
+          "knowledge": {
+            "takeaway": "深海生物发光多为蓝绿色，主要是海水的物理特性造成的选择压力：在海水中，红光等长波长被迅速吸收，而蓝绿光传播距离更远，因此发出的信号能被更远的同类、猎物或捕食者看到。对依赖视觉的深海生物来说，蓝绿光在求偶通讯、诱捕猎物、惊吓或迷惑天敌、以及向下抵消自身剪影（伪装）等用途上效率最高，所以演化上更常见。化学层面，发光是荧光素（luciferin）在氧参与下经荧光素酶（luciferase）或类似光蛋白催化的反应，释放几乎不发热的“冷光”。不过这只是主流趋势而非规律：确实存在绿、黄、紫甚至红光的例外（例如某些动物能产生或转换出红光）。",
+            "interest_relevance": "属于用户“自然”类兴趣中的海洋/深海方向；本次未检索星屿已有兴趣档案，故 star_ids 为空，仅依据公开网页资料作答。",
+            "follow_up_question": "既然蓝绿光在水中传得最远，为什么少数深海物种反而进化出红色或黄色发光？它们是靠荧光蛋白把蓝光转换成红光，还是完全不同的化学反应？",
+            "uncertainties": [
+              "来源为科普类网站摘要与节选，未独立核对原始科研文献、光谱数据或具体吸收系数量值。",
+              "文中把“蓝绿光波长较短所以传播更远”作为解释，但对水的光学窗口（约470–490 nm 蓝绿段衰减最小）的描述较为简化，未区分纯水和含浮游生物/溶解有机物的海水差异。",
+              "关于红光发光的例外只提到存在，未给出确证机制与具体物种案例细节。",
+              "文章未提供深海生物发光峰值波长的统计比例数据，“常见蓝绿”这一说法的定量证据范围未知。"
+            ],
+            "citations": [
+              {
+                "source_id": "src-22a379aea3e341da",
+                "passage_id": "p7",
+                "quote": null
+              },
+              {
+                "source_id": "src-22a379aea3e341da",
+                "passage_id": "p5",
+                "quote": null
+              },
+              {
+                "source_id": "src-22a379aea3e341da",
+                "passage_id": "p8",
+                "quote": null
+              }
+            ]
+          },
+          "insufficient_reason": null
+        },
+        "model_tool_name": "choose_next_action",
+        "usage": {
+          "input_tokens": 5288,
+          "output_tokens": 540,
+          "total_tokens": 5828
+        }
+      },
+      {
+        "kind": "node",
+        "name": "decide",
+        "status": "succeeded",
+        "elapsed_ms": 7219
+      },
+      {
+        "kind": "node",
+        "name": "finalize",
+        "status": "succeeded",
+        "elapsed_ms": 2
+      }
+    ],
+    "state": {
+      "request": {
+        "text": "深海里为什么常见蓝绿色的生物发光？请查公开资料，读一个来源后用几句话解释，说明证据范围与未知。",
+        "available_minutes": 10,
+        "budget": 0
+      },
+      "model_requests": 3,
+      "request_limit": 5,
+      "usage": {
+        "input_tokens": 11195,
+        "output_tokens": 640,
+        "total_tokens": 11835
+      },
+      "autonomous": {
+        "goal": {
+          "text": "深海里为什么常见蓝绿色的生物发光？请查公开资料，读一个来源后用几句话解释，说明证据范围与未知。",
+          "available_minutes": 10,
+          "budget": 0
+        },
+        "constraints": {
+          "available_minutes": 10,
+          "min_minutes": 1,
+          "energy_level": null,
+          "unverified_constraints": [],
+          "budget": 0
+        },
+        "evidence": [],
+        "model_requests": 3,
+        "tool_executions": 2,
+        "tool_results": [
+          {
+            "name": "web_search",
+            "rows": [
+              {
+                "source_id": "src-12b1aeee1e784ca9",
+                "url": "https://sikho.ai/blog/deep-sea-bioluminescence-creatures-light",
+                "title": "Deep-Sea Bioluminescence: How Ocean Creatures Make Light",
+                "summary": "If you've ever noticed that most deep-sea bioluminescence appears blue or green, there's a scientific reason. Light behaves differently underwater than it does in air. Light travels differently underwater because longer wavelengths can't travel as far, and most of the bioluminescence produced in the ocean is in the form of blue-green light because these colors are shorter wavelengths of light, which can travel through and thus be seen in both shallow and deep water. [...] This creates an evolutionary pressure: organisms that produce blue-green light have a communication advantage because their signals travel farther and are visible to more potential mates, prey, and predators. Light traveling from the sun of longer wavelengths—such as red light—doesn't reach the deep sea, which is why many deep sea animals are red: it's effectively the same as being invisible.\nThe Stoplight Loosejaw: A Remarkable Exception",
+                "text_kind": "extracted_excerpt",
+                "retrieved_at": "2026-12-01T12:37:13.244203+00:00"
+              },
+              {
+                "source_id": "src-c93699aa9b844b55",
+                "url": "https://oceaninfo.com/ocean/bioluminescence",
+                "title": "Bioluminescence: A Fascinating Phenomenon - Ocean Info",
+                "summary": "In the ocean, most bioluminescence appears blue-green. This is due to the physics of light underwater; shorter wavelengths, like blue and green, travel more efficiently through water than longer wavelengths, like red. This adaptation ensures that bioluminescent signals are visible even in the ocean’s depths, where sunlight struggles to penetrate. [...] The color of the light produced can vary, but in the ocean, it’s usually blue-green because these wavelengths travel best through water. Animals control their light emission by regulating the availability of oxygen to the reaction.\nSome organisms don’t produce their own luciferin and luciferase, obtaining them through diet or symbiotic relationships with bacteria.\nWhat Colors Are Emitted?",
+                "text_kind": "extracted_excerpt",
+                "retrieved_at": "2026-12-01T12:37:13.244203+00:00"
+              },
+              {
+                "source_id": "src-22a379aea3e341da",
+                "url": "https://koriscience.com/bioluminescence-explained-en",
+                "title": "Bioluminescence Explained: Why Deep-Sea Creatures Glow and How Their Light Works - Kori Science",
+                "summary": "Blue light travels better through seawater than many other colors. Red light is absorbed quickly underwater, while blue light can travel farther. That makes blue light especially useful in the ocean.\nFor deep-sea creatures, this means blue or blue-green light can be seen from a greater distance. It is useful for signaling, attracting prey, confusing predators, or blending into the dim light coming from above. [...] Deep-sea animals produce light for survival. They may use it to attract prey, confuse predators, hide their body outline, communicate with others, or find mates in dark environments where sunlight is limited or absent.\nQ3. Why is most marine bioluminescence blue?\nMost marine bioluminescence is blue or blue-green because blue light travels farther through seawater than many other colors. This makes it especially useful for communication, camouflage, and hunting in the ocean. [...] There are exceptions. Some animals produce green, yellow, violet, or even red light. But in the marine world, blue is the classic color of bioluminescence because water itself favors it.\nWhy Do Deep-Sea Animals Glow?\nDeep-sea animals do not glow just to look beautiful. Their light usually serves",
+                "text_kind": "extracted_excerpt",
+                "retrieved_at": "2026-12-01T12:37:13.244203+00:00"
+              }
+            ]
+          },
+          {
+            "name": "read_source",
+            "rows": [
+              {
+                "source_id": "src-22a379aea3e341da",
+                "url": "https://koriscience.com/bioluminescence-explained-en",
+                "title": "Bioluminescence Explained: Why Deep-Sea Creatures Glow and How Their Light Works - Kori Science",
+                "summary": "Blue light travels better through seawater than many other colors. Red light is absorbed quickly underwater, while blue light can travel farther. That makes blue light especially useful in the ocean.\nFor deep-sea creatures, this means blue or blue-green light can be seen from a greater distance. It is useful for signaling, attracting prey, confusing predators, or blending into the dim light coming from above. [...] Deep-sea animals produce light for survival. They may use it to attract prey, confuse predators, hide their body outline, communicate with others, or find mates in dark environments where sunlight is limited or absent.\nQ3. Why is most marine bioluminescence blue?\nMost marine bioluminescence is blue or blue-green because blue light travels farther through seawater than many other colors. This makes it especially useful for communication, camouflage, and hunting in the ocean. [...] There are exceptions. Some animals produce green, yellow, violet, or even red light. But in the marine world, blue is the classic color of bioluminescence because water itself favors it.\nWhy Do Deep-Sea Animals Glow?\nDeep-sea animals do not glow just to look beautiful. Their light usually serves",
+                "text_kind": "extracted_excerpt",
+                "read": true,
+                "retrieved_at": "2026-12-01T12:37:13.244203+00:00",
+                "passages": [
+                  {
+                    "passage_id": "p1",
+                    "text": "Bioluminescence Explained\nImagine turning off every light in a room, then walking into an even darker place where sunlight has not reached for hundreds, sometimes thousands, of feet. No streetlights. No moonlight. No warm glow from a window. Just cold water, crushing pressure, and silence.\nThat is the world many deep-sea animals call home.\nBut the deep ocean is not simply a black emptiness. In fact, it is full of tiny flashes, blue sparks, glowing trails, pulsing dots, and mysterious signals. A jellyfish drifts by with a ghostly shimmer. A deep-sea anglerfish waves a glowing lure like a fishing rod.",
+                    "start": 0,
+                    "end": 606
+                  },
+                  {
+                    "passage_id": "p2",
+                    "text": "A squid releases a cloud of sparkling light to confuse a predator. In the darkness, light becomes more than beauty. It becomes language.\nThis is the wonder of bioluminescence.\nBioluminescence is the ability of living organisms to produce light through chemical reactions inside their bodies. In the deep ocean, where sunlight fades quickly, this natural light can mean the difference between eating and starving, hiding and being seen, escaping and being caught.",
+                    "start": 607,
+                    "end": 1069
+                  },
+                  {
+                    "passage_id": "p3",
+                    "text": "In this article, we will look closely at the bioluminescence principle, why deep-sea creatures glow, how luciferin and luciferase work, and why this natural light is also valuable for modern biology and biotechnology.\nWhat Is Bioluminescence?\nBioluminescence is light produced by living organisms. It is different from reflected light, like the shine on a fish’s scales, and different from artificial light, like a flashlight or LED bulb. Bioluminescent organisms create light through a biological chemical reaction.\nOn land, the most familiar example is probably the firefly. In the ocean, however, bioluminescence is far more common.",
+                    "start": 1070,
+                    "end": 1705
+                  },
+                  {
+                    "passage_id": "p4",
+                    "text": "Many marine animals use light, including jellyfish, squid, shrimp, bacteria, fish, plankton, and even some sharks.\nIn the open ocean, especially in the twilight zone and midnight zone, bioluminescence is one of the most important survival tools. The deeper you go, the less sunlight remains. Below a certain depth, animals cannot rely on vision in the normal way. So some of them evolved a different strategy: they make their own light.\nThat light can be used to attract prey, scare predators, hide a body outline, find a mate, or send signals to others of the same species.\nThe Science Behind Bioluminescence: Luciferin and Luciferase",
+                    "start": 1706,
+                    "end": 2341
+                  },
+                  {
+                    "passage_id": "p5",
+                    "text": "The basic principle of bioluminescence comes down to chemistry.\nMost bioluminescent reactions involve a light-producing molecule called luciferin. When luciferin reacts with oxygen, energy is released in the form of light. In many organisms, this reaction is helped by an enzyme called luciferase.\nA simple way to think about it is this:\nLuciferin is the material that can glow.  \nLuciferase is the helper that makes the glowing reaction happen efficiently.  \nOxygen is one of the key ingredients that allows the reaction to release light.\nThis is why bioluminescence is often called cold light.",
+                    "start": 2342,
+                    "end": 2937
+                  },
+                  {
+                    "passage_id": "p6",
+                    "text": "A candle or an old-fashioned bulb wastes a lot of energy as heat. Bioluminescent light is much more efficient because relatively little energy is lost as heat. For a small animal living in the deep sea, that matters. Energy is precious, and wasting it is dangerous.\nSome organisms use luciferase-based systems. Others use related light-producing proteins known as photoproteins. The exact chemistry can vary from species to species, which is one reason bioluminescence is so fascinating to scientists.\nWhy Is Deep-Sea Light Usually Blue?\nIf you look at many bioluminescent marine organisms, their light is often blue or blue-green.",
+                    "start": 2938,
+                    "end": 3569
+                  },
+                  {
+                    "passage_id": "p7",
+                    "text": "This is not random.\nBlue light travels better through seawater than many other colors. Red light is absorbed quickly underwater, while blue light can travel farther. That makes blue light especially useful in the ocean.\nFor deep-sea creatures, this means blue or blue-green light can be seen from a greater distance. It is useful for signaling, attracting prey, confusing predators, or blending into the dim light coming from above.\nThere are exceptions. Some animals produce green, yellow, violet, or even red light. But in the marine world, blue is the classic color of bioluminescence because water itself favors it.",
+                    "start": 3570,
+                    "end": 4189
+                  },
+                  {
+                    "passage_id": "p8",
+                    "text": "Why Do Deep-Sea Animals Glow?\nDeep-sea animals do not glow just to look beautiful. Their light usually serves a survival purpose.\nPurpose of Bioluminescence,How It Helps,Example\nHunting,Attracts prey toward the predator,Deep-sea anglerfish\nDefense,Startles or confuses predators,Vampire squid, glowing jellyfish\nCamouflage,Hides the animal’s shadow from below,Lanternfish, hatchetfish\nCommunication,Sends signals to mates or group members,Some squid and crustaceans\nEscape,Creates a glowing distraction,Vampire squid\n\nIn the deep ocean, darkness changes the rules of survival. A flash of light can be a trap, a warning, a disguise, or a message.",
+                    "start": 4190,
+                    "end": 4835
+                  },
+                  {
+                    "passage_id": "p9",
+                    "text": "The meaning depends on who sees it.\nReal Example 1: The Deep-Sea Anglerfish and Its Glowing Lure\nThe deep-sea anglerfish is one of the most famous examples of biolu",
+                    "start": 4836,
+                    "end": 5000
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "next_action": "finalize",
+        "final": {
+          "direction": "属于用户“自然”类兴趣中的海洋/深海方向；本次未检索星屿已有兴趣档案，故 star_ids 为空，仅依据公开网页资料作答。",
+          "star_ids": [],
+          "knowledge": {
+            "takeaway": "深海生物发光多为蓝绿色，主要是海水的物理特性造成的选择压力：在海水中，红光等长波长被迅速吸收，而蓝绿光传播距离更远，因此发出的信号能被更远的同类、猎物或捕食者看到。对依赖视觉的深海生物来说，蓝绿光在求偶通讯、诱捕猎物、惊吓或迷惑天敌、以及向下抵消自身剪影（伪装）等用途上效率最高，所以演化上更常见。化学层面，发光是荧光素（luciferin）在氧参与下经荧光素酶（luciferase）或类似光蛋白催化的反应，释放几乎不发热的“冷光”。不过这只是主流趋势而非规律：确实存在绿、黄、紫甚至红光的例外（例如某些动物能产生或转换出红光）。",
+            "interest_relevance": "属于用户“自然”类兴趣中的海洋/深海方向；本次未检索星屿已有兴趣档案，故 star_ids 为空，仅依据公开网页资料作答。",
+            "follow_up_question": "既然蓝绿光在水中传得最远，为什么少数深海物种反而进化出红色或黄色发光？它们是靠荧光蛋白把蓝光转换成红光，还是完全不同的化学反应？",
+            "uncertainties": [
+              "来源为科普类网站摘要与节选，未独立核对原始科研文献、光谱数据或具体吸收系数量值。",
+              "文中把“蓝绿光波长较短所以传播更远”作为解释，但对水的光学窗口（约470–490 nm 蓝绿段衰减最小）的描述较为简化，未区分纯水和含浮游生物/溶解有机物的海水差异。",
+              "关于红光发光的例外只提到存在，未给出确证机制与具体物种案例细节。",
+              "文章未提供深海生物发光峰值波长的统计比例数据，“常见蓝绿”这一说法的定量证据范围未知。"
+            ],
+            "citations": [
+              {
+                "source_id": "src-22a379aea3e341da",
+                "passage_id": "p7",
+                "quote": null
+              },
+              {
+                "source_id": "src-22a379aea3e341da",
+                "passage_id": "p5",
+                "quote": null
+              },
+              {
+                "source_id": "src-22a379aea3e341da",
+                "passage_id": "p8",
+                "quote": null
+              }
+            ]
+          }
+        },
+        "safe_error": null,
+        "stop_reason": "completed",
+        "usage": {
+          "input_tokens": 11195,
+          "output_tokens": 640,
+          "total_tokens": 11835
+        },
+        "mode": "live",
+        "explicit_preferences": {
+          "categories": [
+            "自然"
+          ],
+          "min_minutes": 1,
+          "max_minutes": 30,
+          "max_budget": null,
+          "energy_level": null,
+          "constraints": []
+        },
+        "request_limit": 5
+      },
+      "external_sources": [
+        {
+          "source_id": "src-12b1aeee1e784ca9",
+          "url": "https://sikho.ai/blog/deep-sea-bioluminescence-creatures-light",
+          "title": "Deep-Sea Bioluminescence: How Ocean Creatures Make Light",
+          "summary": "If you've ever noticed that most deep-sea bioluminescence appears blue or green, there's a scientific reason. Light behaves differently underwater than it does in air. Light travels differently underwater because longer wavelengths can't travel as far, and most of the bioluminescence produced in the ocean is in the form of blue-green light because these colors are shorter wavelengths of light, which can travel through and thus be seen in both shallow and deep water. [...] This creates an evolutionary pressure: organisms that produce blue-green light have a communication advantage because their signals travel farther and are visible to more potential mates, prey, and predators. Light traveling from the sun of longer wavelengths—such as red light—doesn't reach the deep sea, which is why many deep sea animals are red: it's effectively the same as being invisible.\nThe Stoplight Loosejaw: A Remarkable Exception",
+          "text": "Back to Blog\nThe Deep-Sea Light Show: How Bioluminescence Works\nDiscover how over 75% of deep-sea creatures produce their own light through bioluminescence. Learn the science, survival strategies, and fascinating adaptations of the ocean's glowing inhabitants.\nIntroduction: Nature's Most Spectacular Light Show\nImagine descending into complete darkness, thousands of feet beneath the ocean's surface, where sunlight never reaches. Yet instead of an empty void, you'd witness something extraordinary: a breathtaking light show created entirely by living organisms. Bioluminescence—the ability to produce light through chemical reactions—is one of nature's most remarkable survival strategies, and it's happening right now in the deepest parts of our oceans.\nIn the pelagic zone where 80 percent of the animals that live between 200 and 1,000 meters depth are bioluminescent, the deep sea has become a glowing ecosystem unlike anything on land. What was once thought to be a rare phenomenon is now understood to be one of the most common traits among marine life. This article explores the science, evolution, and incredible adaptations behind the ocean's living lights.\nWhat Is Bioluminescence? The Science Behind Living Light\nBioluminescence is the production of visible light by living organisms through a chemical reaction inside their bodies. Unlike electricity or fire, these creatures generate light without heat—making it one of nature's most efficient lighting systems. This cold light is perfect for the deep sea, where heat would be wasted energy in an environment where survival depends on every calorie.\nThe process relies on two key molecules: luciferin and luciferase. Luciferin is a molecule that, when it reacts with oxygen, produces light. Luciferase helps catalyze the chemical reaction between the luciferins and oxygen, during which the luciferin molecule is oxidized, forming light and a new molecule called oxyluciferin.\nHere's how the magic happens: When luciferin encounters oxygen in the presence of luciferase, a chemical reaction occurs that creates an excited-state molecule. A luciferase enzyme oxidizes a luciferin substrate to access an excited state, and this excited-state oxyluciferin emits a photon when it relaxes to the ground state. The result is visible light—pure chemistry, pure efficiency, and pure brilliance.\nHow Common Is Bioluminescence in the Deep Sea?\nThe numbers are staggering. 76% of the observed individuals in the water column have bioluminescence capability, according to comprehensive studies analyzing over 350,000 observations from deep-sea research vessels. Some groups are even more prolific: 97 to 99.7 percent of the cnidarians (jellyfish and siphonophores) in the videos are able to produce their own light.\nThis prevalence varies by organism type. Only about half of the fishes and cephalopods (squids and octopuses) are bioluminescent, showing that while widespread, bioluminescence isn't universal across all deep-sea species. However, bioluminescence has to be considered an important ecological trait from the surface to the deep-sea.\nThe consistency of bioluminescence across depths is remarkable. The proportion of glowing to non-glowing animals was pretty similar from the surface all the way down to 4,000 meters, with the total number of glowing animals decreasing with depth only because there are simply fewer animals of any kind in deeper water.\nWhy Blue and Green? The Physics of Light in Water\nIf you've ever noticed that most deep-sea bioluminescence appears blue or green, there's a scientific reason. Light behaves differently underwater than it does in air. Light travels differently underwater because longer wavelengths can't travel as far, and most of the bioluminescence produced in the ocean is in the form of blue-green light because these colors are shorter wavelengths of light, which can travel through and thus be seen in both shallow and deep water.\nThis creates an evolutionary pressure: organisms that produce blue-green light have a communication advantage because their signals travel farther and are visible to more potential mates, prey, and predators. Light traveling from the sun of longer wavelengths—such as red light—doesn't reach the deep sea, which is why many deep sea animals are red: it's effectively the same as being invisible.\nThe Stoplight Loosejaw: A Remarkable Exception\nBut evolution always finds exceptions to the rules. Enter the stoplight loosejaw fish (Malacosteus niger), one of the ocean's most extraordinary creatures. Malacosteus niger, commonly known as the stoplight loosejaw, is a species of deep-sea fish that belongs to the family Stomiidae, or dragonfishes.\nWhat makes this fish truly special is its unique bioluminescent system. Malacosteus and the related genera Aristostomias, Chirostomias and Pachystomias are the only fishes that produce red bioluminescence. This is a game-changer for hunting. Since red does not reach the deep sea from the surface, many deep-sea o",
+          "text_kind": "extracted_excerpt",
+          "read": false,
+          "retrieved_at": "2026-12-01T12:37:13.244203+00:00"
+        },
+        {
+          "source_id": "src-c93699aa9b844b55",
+          "url": "https://oceaninfo.com/ocean/bioluminescence",
+          "title": "Bioluminescence: A Fascinating Phenomenon - Ocean Info",
+          "summary": "In the ocean, most bioluminescence appears blue-green. This is due to the physics of light underwater; shorter wavelengths, like blue and green, travel more efficiently through water than longer wavelengths, like red. This adaptation ensures that bioluminescent signals are visible even in the ocean’s depths, where sunlight struggles to penetrate. [...] The color of the light produced can vary, but in the ocean, it’s usually blue-green because these wavelengths travel best through water. Animals control their light emission by regulating the availability of oxygen to the reaction.\nSome organisms don’t produce their own luciferin and luciferase, obtaining them through diet or symbiotic relationships with bacteria.\nWhat Colors Are Emitted?",
+          "text": "Have you ever seen the ocean glow in the dark or a forest light up with fireflies? This mesmerizing glow, known as bioluminescence, is one of nature’s most captivating phenomena. Found across a diverse range of species, from deep-sea creatures to fireflies and even fungi, bioluminescence involves organisms producing their own light through a fascinating chemical reaction. But why do they glow? Is it for survival, communication, or something else entirely?\nIn this article, we’ll dive into the science behind bioluminescence, explore its stunning colors, learn when and where to see it, and discover the many creatures that use this incredible ability to thrive in their environments.\nWhat is Bioluminescence?\nBioluminescence, often described as “living light,” is a captivating natural phenomenon where organisms produce and emit light. This light is a result of a chemical reaction happening within the organism’s body, a process referred to as chemiluminescence.\nUnlike the light we’re used to, bioluminescence is created through a chemical reaction inside the body, allowing organisms to produce light in the darkest environments. It plays a vital role in both marine and land ecosystems, serving different purposes such as communication, defense, or hunting.\nWhat is the Chemistry Behind It?\nThe main components of this reaction are luciferin, a light-emitting molecule, and luciferase, an enzyme that speeds up the reaction in the presence of oxygen.\nThe color of the light produced can vary, but in the ocean, it’s usually blue-green because these wavelengths travel best through water. Animals control their light emission by regulating the availability of oxygen to the reaction.\nSome organisms don’t produce their own luciferin and luciferase, obtaining them through diet or symbiotic relationships with bacteria.\nWhat Colors Are Emitted?\nIn the ocean, most bioluminescence appears blue-green. This is due to the physics of light underwater; shorter wavelengths, like blue and green, travel more efficiently through water than longer wavelengths, like red. This adaptation ensures that bioluminescent signals are visible even in the ocean’s depths, where sunlight struggles to penetrate.\nHowever, nature always finds ways to surprise us. Some deep-sea creatures, like the Dragonfish, have evolved to emit and detect red light. This gives them a unique advantage allowing them to see red-colored prey and communicate with each other while remaining invisible to other creatures that can’t perceive red light.\nIn shallower waters, certain worms emit a striking violet light, while bioluminescent algae can create patches of pink in the dark ocean. Even the phenomenon of “milky seas,” where vast stretches of the ocean glow with a soft, milky light, is a result of bioluminescent bacteria.\nWhen Can You See Bioluminescence?\nTiming is crucial when it comes to witnessing bioluminescence. Darkness is key, so nighttime, particularly between 10:00 PM and 2:00 AM, offers the best viewing opportunities. Dark or cloudy nights further enhance the visibility of the glowing light. Additionally, mid to late summer is generally considered the peak season in many regions.\nThe environment also plays a significant role. In marine settings, calm and clear waters provide the ideal conditions. Rough waves or choppy water can disrupt the glow, making it difficult to see. It’s particularly prevalent in the pelagic zone, the vast expanse of open ocean between 200 and 1,000 meters deep.\nKey Factors Influencing Bioluminescence\nSeveral environmental factors determine the intensity and visibility of bioluminescence.\nTemperature is a key factor, with most bioluminescent displays occurring in warmer waters, where certain species thrive.\nSalinity levels can also impact the ability of bioluminescent organisms to produce light, as can the availability of nutrients in the water.\nMoreover, the depth of the water plays a role: bioluminescence is more common in the deep sea, where sunlight is minimal.\nSeasonal changes, such as plankton blooms during the warmer months, can also lead to increased bioluminescent activity, making these natural light shows more visible.\nBioluminescent Creatures\nFrom microscopic bacteria and algae to larger creatures like jellyfish, worms, crustaceans, sea stars, squid, and even sharks, a vast array of organisms have evolved the ability to produce light. In fact, within fish alone, there are approximately 1,500 known bioluminescent species!\nWe also have a detailed list of bioluminescent organisms in the ocean, which you can explore to learn more about these creatures, as well as an exploration of deep-sea creatures that exhibit bioluminescent properties.\nScientists estimate that this “living light” has evolved independently at least 40 times, and new discoveries continue to be made, expanding our understanding of its prevalence in the natural world.\nBioluminescence in Fresh Water\nWhile bioluminescence is most commonly associated with marine environments,",
+          "text_kind": "extracted_excerpt",
+          "read": false,
+          "retrieved_at": "2026-12-01T12:37:13.244203+00:00"
+        },
+        {
+          "source_id": "src-22a379aea3e341da",
+          "url": "https://koriscience.com/bioluminescence-explained-en",
+          "title": "Bioluminescence Explained: Why Deep-Sea Creatures Glow and How Their Light Works - Kori Science",
+          "summary": "Blue light travels better through seawater than many other colors. Red light is absorbed quickly underwater, while blue light can travel farther. That makes blue light especially useful in the ocean.\nFor deep-sea creatures, this means blue or blue-green light can be seen from a greater distance. It is useful for signaling, attracting prey, confusing predators, or blending into the dim light coming from above. [...] Deep-sea animals produce light for survival. They may use it to attract prey, confuse predators, hide their body outline, communicate with others, or find mates in dark environments where sunlight is limited or absent.\nQ3. Why is most marine bioluminescence blue?\nMost marine bioluminescence is blue or blue-green because blue light travels farther through seawater than many other colors. This makes it especially useful for communication, camouflage, and hunting in the ocean. [...] There are exceptions. Some animals produce green, yellow, violet, or even red light. But in the marine world, blue is the classic color of bioluminescence because water itself favors it.\nWhy Do Deep-Sea Animals Glow?\nDeep-sea animals do not glow just to look beautiful. Their light usually serves",
+          "text": "Bioluminescence Explained\nImagine turning off every light in a room, then walking into an even darker place where sunlight has not reached for hundreds, sometimes thousands, of feet. No streetlights. No moonlight. No warm glow from a window. Just cold water, crushing pressure, and silence.\nThat is the world many deep-sea animals call home.\nBut the deep ocean is not simply a black emptiness. In fact, it is full of tiny flashes, blue sparks, glowing trails, pulsing dots, and mysterious signals. A jellyfish drifts by with a ghostly shimmer. A deep-sea anglerfish waves a glowing lure like a fishing rod. A squid releases a cloud of sparkling light to confuse a predator. In the darkness, light becomes more than beauty. It becomes language.\nThis is the wonder of bioluminescence.\nBioluminescence is the ability of living organisms to produce light through chemical reactions inside their bodies. In the deep ocean, where sunlight fades quickly, this natural light can mean the difference between eating and starving, hiding and being seen, escaping and being caught.\nIn this article, we will look closely at the bioluminescence principle, why deep-sea creatures glow, how luciferin and luciferase work, and why this natural light is also valuable for modern biology and biotechnology.\nWhat Is Bioluminescence?\nBioluminescence is light produced by living organisms. It is different from reflected light, like the shine on a fish’s scales, and different from artificial light, like a flashlight or LED bulb. Bioluminescent organisms create light through a biological chemical reaction.\nOn land, the most familiar example is probably the firefly. In the ocean, however, bioluminescence is far more common. Many marine animals use light, including jellyfish, squid, shrimp, bacteria, fish, plankton, and even some sharks.\nIn the open ocean, especially in the twilight zone and midnight zone, bioluminescence is one of the most important survival tools. The deeper you go, the less sunlight remains. Below a certain depth, animals cannot rely on vision in the normal way. So some of them evolved a different strategy: they make their own light.\nThat light can be used to attract prey, scare predators, hide a body outline, find a mate, or send signals to others of the same species.\nThe Science Behind Bioluminescence: Luciferin and Luciferase\nThe basic principle of bioluminescence comes down to chemistry.\nMost bioluminescent reactions involve a light-producing molecule called luciferin. When luciferin reacts with oxygen, energy is released in the form of light. In many organisms, this reaction is helped by an enzyme called luciferase.\nA simple way to think about it is this:\nLuciferin is the material that can glow.  \nLuciferase is the helper that makes the glowing reaction happen efficiently.  \nOxygen is one of the key ingredients that allows the reaction to release light.\nThis is why bioluminescence is often called cold light. A candle or an old-fashioned bulb wastes a lot of energy as heat. Bioluminescent light is much more efficient because relatively little energy is lost as heat. For a small animal living in the deep sea, that matters. Energy is precious, and wasting it is dangerous.\nSome organisms use luciferase-based systems. Others use related light-producing proteins known as photoproteins. The exact chemistry can vary from species to species, which is one reason bioluminescence is so fascinating to scientists.\nWhy Is Deep-Sea Light Usually Blue?\nIf you look at many bioluminescent marine organisms, their light is often blue or blue-green. This is not random.\nBlue light travels better through seawater than many other colors. Red light is absorbed quickly underwater, while blue light can travel farther. That makes blue light especially useful in the ocean.\nFor deep-sea creatures, this means blue or blue-green light can be seen from a greater distance. It is useful for signaling, attracting prey, confusing predators, or blending into the dim light coming from above.\nThere are exceptions. Some animals produce green, yellow, violet, or even red light. But in the marine world, blue is the classic color of bioluminescence because water itself favors it.\nWhy Do Deep-Sea Animals Glow?\nDeep-sea animals do not glow just to look beautiful. Their light usually serves a survival purpose.\nPurpose of Bioluminescence,How It Helps,Example\nHunting,Attracts prey toward the predator,Deep-sea anglerfish\nDefense,Startles or confuses predators,Vampire squid, glowing jellyfish\nCamouflage,Hides the animal’s shadow from below,Lanternfish, hatchetfish\nCommunication,Sends signals to mates or group members,Some squid and crustaceans\nEscape,Creates a glowing distraction,Vampire squid\n\nIn the deep ocean, darkness changes the rules of survival. A flash of light can be a trap, a warning, a disguise, or a message. The meaning depends on who sees it.\nReal Example 1: The Deep-Sea Anglerfish and Its Glowing Lure\nThe deep-sea anglerfish is one of the most famous examples of biolu",
+          "text_kind": "extracted_excerpt",
+          "read": true,
+          "retrieved_at": "2026-12-01T12:37:13.244203+00:00",
+          "passages": [
+            {
+              "passage_id": "p1",
+              "text": "Bioluminescence Explained\nImagine turning off every light in a room, then walking into an even darker place where sunlight has not reached for hundreds, sometimes thousands, of feet. No streetlights. No moonlight. No warm glow from a window. Just cold water, crushing pressure, and silence.\nThat is the world many deep-sea animals call home.\nBut the deep ocean is not simply a black emptiness. In fact, it is full of tiny flashes, blue sparks, glowing trails, pulsing dots, and mysterious signals. A jellyfish drifts by with a ghostly shimmer. A deep-sea anglerfish waves a glowing lure like a fishing rod.",
+              "start": 0,
+              "end": 606
+            },
+            {
+              "passage_id": "p2",
+              "text": "A squid releases a cloud of sparkling light to confuse a predator. In the darkness, light becomes more than beauty. It becomes language.\nThis is the wonder of bioluminescence.\nBioluminescence is the ability of living organisms to produce light through chemical reactions inside their bodies. In the deep ocean, where sunlight fades quickly, this natural light can mean the difference between eating and starving, hiding and being seen, escaping and being caught.",
+              "start": 607,
+              "end": 1069
+            },
+            {
+              "passage_id": "p3",
+              "text": "In this article, we will look closely at the bioluminescence principle, why deep-sea creatures glow, how luciferin and luciferase work, and why this natural light is also valuable for modern biology and biotechnology.\nWhat Is Bioluminescence?\nBioluminescence is light produced by living organisms. It is different from reflected light, like the shine on a fish’s scales, and different from artificial light, like a flashlight or LED bulb. Bioluminescent organisms create light through a biological chemical reaction.\nOn land, the most familiar example is probably the firefly. In the ocean, however, bioluminescence is far more common.",
+              "start": 1070,
+              "end": 1705
+            },
+            {
+              "passage_id": "p4",
+              "text": "Many marine animals use light, including jellyfish, squid, shrimp, bacteria, fish, plankton, and even some sharks.\nIn the open ocean, especially in the twilight zone and midnight zone, bioluminescence is one of the most important survival tools. The deeper you go, the less sunlight remains. Below a certain depth, animals cannot rely on vision in the normal way. So some of them evolved a different strategy: they make their own light.\nThat light can be used to attract prey, scare predators, hide a body outline, find a mate, or send signals to others of the same species.\nThe Science Behind Bioluminescence: Luciferin and Luciferase",
+              "start": 1706,
+              "end": 2341
+            },
+            {
+              "passage_id": "p5",
+              "text": "The basic principle of bioluminescence comes down to chemistry.\nMost bioluminescent reactions involve a light-producing molecule called luciferin. When luciferin reacts with oxygen, energy is released in the form of light. In many organisms, this reaction is helped by an enzyme called luciferase.\nA simple way to think about it is this:\nLuciferin is the material that can glow.  \nLuciferase is the helper that makes the glowing reaction happen efficiently.  \nOxygen is one of the key ingredients that allows the reaction to release light.\nThis is why bioluminescence is often called cold light.",
+              "start": 2342,
+              "end": 2937
+            },
+            {
+              "passage_id": "p6",
+              "text": "A candle or an old-fashioned bulb wastes a lot of energy as heat. Bioluminescent light is much more efficient because relatively little energy is lost as heat. For a small animal living in the deep sea, that matters. Energy is precious, and wasting it is dangerous.\nSome organisms use luciferase-based systems. Others use related light-producing proteins known as photoproteins. The exact chemistry can vary from species to species, which is one reason bioluminescence is so fascinating to scientists.\nWhy Is Deep-Sea Light Usually Blue?\nIf you look at many bioluminescent marine organisms, their light is often blue or blue-green.",
+              "start": 2938,
+              "end": 3569
+            },
+            {
+              "passage_id": "p7",
+              "text": "This is not random.\nBlue light travels better through seawater than many other colors. Red light is absorbed quickly underwater, while blue light can travel farther. That makes blue light especially useful in the ocean.\nFor deep-sea creatures, this means blue or blue-green light can be seen from a greater distance. It is useful for signaling, attracting prey, confusing predators, or blending into the dim light coming from above.\nThere are exceptions. Some animals produce green, yellow, violet, or even red light. But in the marine world, blue is the classic color of bioluminescence because water itself favors it.",
+              "start": 3570,
+              "end": 4189
+            },
+            {
+              "passage_id": "p8",
+              "text": "Why Do Deep-Sea Animals Glow?\nDeep-sea animals do not glow just to look beautiful. Their light usually serves a survival purpose.\nPurpose of Bioluminescence,How It Helps,Example\nHunting,Attracts prey toward the predator,Deep-sea anglerfish\nDefense,Startles or confuses predators,Vampire squid, glowing jellyfish\nCamouflage,Hides the animal’s shadow from below,Lanternfish, hatchetfish\nCommunication,Sends signals to mates or group members,Some squid and crustaceans\nEscape,Creates a glowing distraction,Vampire squid\n\nIn the deep ocean, darkness changes the rules of survival. A flash of light can be a trap, a warning, a disguise, or a message.",
+              "start": 4190,
+              "end": 4835
+            },
+            {
+              "passage_id": "p9",
+              "text": "The meaning depends on who sees it.\nReal Example 1: The Deep-Sea Anglerfish and Its Glowing Lure\nThe deep-sea anglerfish is one of the most famous examples of biolu",
+              "start": 4836,
+              "end": 5000
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "source_id": "src-22a379aea3e341da",
+          "passage_id": "p7",
+          "quote": "This is not random.\nBlue light travels better through seawater than many other colors. Red light is absorbed quickly underwater, while blue light can travel farther. That makes blue light especially useful in the ocean.\nFor deep-sea creatures, this means blue or blue-green light can be seen from a greater distance. It is useful for signaling, attracting prey, confusing predators, or blending into the dim light coming from above.\nThere are exceptions. Some animals produce green, yellow, violet, or even red light. But in the marine world, blue is the classic color of bioluminescence because water itself favors it.",
+          "url": "https://koriscience.com/bioluminescence-explained-en",
+          "title": "Bioluminescence Explained: Why Deep-Sea Creatures Glow and How Their Light Works - Kori Science",
+          "text_kind": "extracted_excerpt",
+          "quote_start": 3570,
+          "quote_end": 4189
+        },
+        {
+          "source_id": "src-22a379aea3e341da",
+          "passage_id": "p5",
+          "quote": "The basic principle of bioluminescence comes down to chemistry.\nMost bioluminescent reactions involve a light-producing molecule called luciferin. When luciferin reacts with oxygen, energy is released in the form of light. In many organisms, this reaction is helped by an enzyme called luciferase.\nA simple way to think about it is this:\nLuciferin is the material that can glow.  \nLuciferase is the helper that makes the glowing reaction happen efficiently.  \nOxygen is one of the key ingredients that allows the reaction to release light.\nThis is why bioluminescence is often called cold light.",
+          "url": "https://koriscience.com/bioluminescence-explained-en",
+          "title": "Bioluminescence Explained: Why Deep-Sea Creatures Glow and How Their Light Works - Kori Science",
+          "text_kind": "extracted_excerpt",
+          "quote_start": 2342,
+          "quote_end": 2937
+        },
+        {
+          "source_id": "src-22a379aea3e341da",
+          "passage_id": "p8",
+          "quote": "Why Do Deep-Sea Animals Glow?\nDeep-sea animals do not glow just to look beautiful. Their light usually serves a survival purpose.\nPurpose of Bioluminescence,How It Helps,Example\nHunting,Attracts prey toward the predator,Deep-sea anglerfish\nDefense,Startles or confuses predators,Vampire squid, glowing jellyfish\nCamouflage,Hides the animal’s shadow from below,Lanternfish, hatchetfish\nCommunication,Sends signals to mates or group members,Some squid and crustaceans\nEscape,Creates a glowing distraction,Vampire squid\n\nIn the deep ocean, darkness changes the rules of survival. A flash of light can be a trap, a warning, a disguise, or a message.",
+          "url": "https://koriscience.com/bioluminescence-explained-en",
+          "title": "Bioluminescence Explained: Why Deep-Sea Creatures Glow and How Their Light Works - Kori Science",
+          "text_kind": "extracted_excerpt",
+          "quote_start": 4190,
+          "quote_end": 4835
+        }
+      ],
+      "learning_card": {
+        "evidence_quote": "This is not random.\nBlue light travels better through seawater than many other colors. Red light is absorbed quickly underwater, while blue light can travel farther. That makes blue light especially useful in the ocean.\nFor deep-sea creatures, this means blue or blue-green light can be seen from a greater distance. It is useful for signaling, attracting prey, confusing predators, or blending into the dim light coming from above.\nThere are exceptions. Some animals produce green, yellow, violet, or even red light. But in the marine world, blue is the classic color of bioluminescence because water itself favors it.",
+        "quote_start": 3570,
+        "quote_end": 4189,
+        "discovery": null,
+        "takeaway": "深海生物发光多为蓝绿色，主要是海水的物理特性造成的选择压力：在海水中，红光等长波长被迅速吸收，而蓝绿光传播距离更远，因此发出的信号能被更远的同类、猎物或捕食者看到。对依赖视觉的深海生物来说，蓝绿光在求偶通讯、诱捕猎物、惊吓或迷惑天敌、以及向下抵消自身剪影（伪装）等用途上效率最高，所以演化上更常见。化学层面，发光是荧光素（luciferin）在氧参与下经荧光素酶（luciferase）或类似光蛋白催化的反应，释放几乎不发热的“冷光”。不过这只是主流趋势而非规律：确实存在绿、黄、紫甚至红光的例外（例如某些动物能产生或转换出红光）。",
+        "interest_relevance": "属于用户“自然”类兴趣中的海洋/深海方向；本次未检索星屿已有兴趣档案，故 star_ids 为空，仅依据公开网页资料作答。",
+        "follow_up_question": "既然蓝绿光在水中传得最远，为什么少数深海物种反而进化出红色或黄色发光？它们是靠荧光蛋白把蓝光转换成红光，还是完全不同的化学反应？",
+        "uncertainties": [
+          "来源为科普类网站摘要与节选，未独立核对原始科研文献、光谱数据或具体吸收系数量值。",
+          "文中把“蓝绿光波长较短所以传播更远”作为解释，但对水的光学窗口（约470–490 nm 蓝绿段衰减最小）的描述较为简化，未区分纯水和含浮游生物/溶解有机物的海水差异。",
+          "关于红光发光的例外只提到存在，未给出确证机制与具体物种案例细节。",
+          "文章未提供深海生物发光峰值波长的统计比例数据，“常见蓝绿”这一说法的定量证据范围未知。"
+        ],
+        "source_kind": "external_retrieved_unverified",
+        "source_label": "Bioluminescence Explained: Why Deep-Sea Creatures Glow and How Their Light Works - Kori Science",
+        "source_url": "https://koriscience.com/bioluminescence-explained-en"
+      },
+      "search_usage": {
+        "searches": 1,
+        "extracts": 0,
+        "credits": 1
+      }
+    },
+    "elapsed_ms": 13438,
+    "error_type": null,
+    "summary": "completed",
+    "decisions": {}
+  },
+  "limitations": [
+    "引用与实际读取文本匹配，不代表科学事实独立核实",
+    "来源可能是摘要或截断节选；无Embedding/语义检索",
+    "本批多次技术失败真实保留，样例不代表长期质量基线"
+  ],
+  "real_quota_check": {
+    "first_http": 201,
+    "second_http": 429,
+    "second_error": "budget_exhausted",
+    "new_real_requests": 1
+  },
+  "deterministic_steps": {
+    "collect-decision": {
+      "approved": true,
+      "fingerprint": "12c06ad1f074fd9bb0d0ec2fbdf7ec4ee827d58195a0b8664904a05a8988b799",
+      "decided_at": "2026-12-01T12:11:13.345501+00:00",
+      "star_id": "72d00701-62ac-43f5-bab6-4e54a2f6a26c"
+    },
+    "quest-decision": {
+      "approved": true,
+      "fingerprint": "72e05d15a0b8781b274ee77673b9fc71c0d49e654218ace99990b76818cb8b84",
+      "decided_at": "2026-12-01T12:18:57.952824+00:00",
+      "quest_id": "2e222eb3-d3b0-4360-968a-71962506751b"
+    },
+    "feedback": {
+      "run_id": "0b892f66-c4b7-41c7-8147-e641cdbd3e0e",
+      "request_key": "d4018a8420a6464b94a3814ba206b1a0",
+      "request_hash": "a4855123ccaf89c6ce92988192a73f94dc2d0a7936864b78695e5c045ac9e84e",
+      "request_type": "reflection",
+      "status": "succeeded",
+      "started_at": "2026-12-01T12:19:55.471719+00:00",
+      "ended_at": "2026-12-01T12:19:55.487185+00:00",
+      "model_name": "deterministic-tools-v1",
+      "mode": "rules",
+      "events": [
+        {
+          "kind": "tool",
+          "name": "record_reflection",
+          "status": "succeeded",
+          "elapsed_ms": 6
+        },
+        {
+          "kind": "node",
+          "name": "process_reflection",
+          "status": "succeeded",
+          "elapsed_ms": 6
+        }
+      ],
+      "state": {
+        "request": {
+          "quest_id": "2e222eb3-d3b0-4360-968a-71962506751b",
+          "outcome": "completed",
+          "user_feedback": "公开合成联调反馈：喜欢低精力的海洋想象活动。",
+          "liked_aspects": [
+            "自然"
+          ],
+          "disliked_aspects": []
+        },
+        "result": {
+          "reflection_id": "ac7f6711-778d-4b3a-946f-afc58ac1ab2d",
+          "quest_id": "2e222eb3-d3b0-4360-968a-71962506751b"
+        }
+      },
+      "elapsed_ms": 9,
+      "error_type": null,
+      "summary": "用户反馈已保存；候选偏好等待用户确认",
+      "decisions": {}
+    },
+    "preferences-confirmed": {
+      "explicit": {
+        "categories": [
+          "自然"
+        ],
+        "min_minutes": 1,
+        "max_minutes": 30,
+        "max_budget": null,
+        "energy_level": null,
+        "constraints": []
+      },
+      "candidates": []
+    }
+  },
+  "confirmed_preference_context": {
+    "categories": [
+      "自然"
+    ],
+    "min_minutes": 1,
+    "max_minutes": 30,
+    "max_budget": null,
+    "energy_level": null,
+    "constraints": []
+  },
+  "live_action_result": {
+    "request": {
+      "exploration_direction": "hands_on",
+      "request_type": "explore",
+      "text": "海洋",
+      "available_minutes": 10,
+      "budget": 0.0,
+      "energy_level": "low",
+      "source_type": "paste",
+      "source_reference": null
+    },
+    "related_stars": [
+      {
+        "star_id": "72d00701-62ac-43f5-bab6-4e54a2f6a26c",
+        "title": "海洋与深海生物光信号",
+        "text": "用户对海洋产生兴趣，源于小时候观看海洋纪录片的经历。希望了解深海生物如何通过光传递信号。",
+        "tags": [
+          "海洋",
+          "深海生物",
+          "生物发光",
+          "纪录片"
+        ],
+        "category": "海洋/自然科学",
+        "score": 1,
+        "match_basis": [
+          "海洋"
+        ]
+      },
+      {
+        "star_id": "demo-museum",
+        "title": "周末看看海洋主题展",
+        "text": "合成用户希望探索：周末看看海洋主题展",
+        "tags": [
+          "自然"
+        ],
+        "category": "自然",
+        "score": 1,
+        "match_basis": [
+          "海洋"
+        ]
+      },
+      {
+        "star_id": "demo-ocean",
+        "title": "海洋微光：想知道发光的用途",
+        "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+        "tags": [
+          "自然"
+        ],
+        "category": "自然",
+        "score": 1,
+        "match_basis": [
+          "海洋"
+        ]
+      }
+    ],
+    "star_details": [
+      {
+        "id": "72d00701-62ac-43f5-bab6-4e54a2f6a26c",
+        "title": "海洋与深海生物光信号",
+        "original_text": "我喜欢海洋，因为小时候看过海洋纪录片。我想了解深海生物如何用光传递信号。",
+        "description": "用户对海洋产生兴趣，源于小时候观看海洋纪录片的经历。希望了解深海生物如何通过光传递信号。",
+        "category": "海洋/自然科学",
+        "tags": [
+          "海洋",
+          "深海生物",
+          "生物发光",
+          "纪录片"
+        ],
+        "interest_reason": "小时候看过海洋纪录片",
+        "source_type": "paste",
+        "source_reference": null,
+        "estimated_minutes": 10,
+        "estimated_budget": 0.0,
+        "energy_level": "low",
+        "status": "collected"
+      },
+      {
+        "id": "demo-museum",
+        "title": "周末看看海洋主题展",
+        "original_text": "公开合成演示兴趣：周末看看海洋主题展，不是科学资料。",
+        "description": "合成用户希望探索：周末看看海洋主题展",
+        "category": "自然",
+        "tags": [
+          "自然"
+        ],
+        "interest_reason": null,
+        "source_type": "manual",
+        "source_reference": null,
+        "estimated_minutes": 120,
+        "estimated_budget": 80.0,
+        "energy_level": null,
+        "status": "collected"
+      },
+      {
+        "id": "demo-ocean",
+        "title": "海洋微光：想知道发光的用途",
+        "original_text": "公开合成演示兴趣：海洋微光：想知道发光的用途，不是科学资料。",
+        "description": "合成用户希望探索：海洋微光：想知道发光的用途",
+        "category": "自然",
+        "tags": [
+          "自然"
+        ],
+        "interest_reason": null,
+        "source_type": "manual",
+        "source_reference": null,
+        "estimated_minutes": 10,
+        "estimated_budget": 0.0,
+        "energy_level": null,
+        "status": "collected"
+      }
+    ],
+    "preferences": {
+      "categories": [],
+      "min_minutes": 1,
+      "max_minutes": 30,
+      "max_budget": null,
+      "energy_level": null,
+      "constraints": []
+    },
+    "model_requests": 1,
+    "request_limit": 5,
+    "usage": {
+      "input_tokens": 1303,
+      "output_tokens": 853,
+      "total_tokens": 2156
+    },
+    "learning_card": null,
+    "proposals": [
+      {
+        "title": "深海信号灯：一句话假设练习",
+        "description": "围绕星星中已记录的『深海生物如何通过光传递信号』与『发光的用途』，做一次纸笔/文字记录小体验：先写下你已知或好奇的 3 个发光场景（求偶、诱饵、警戒、照明猎物等），再为每个场景各写一句『如果我是这条鱼，我会怎么用这束光』的一句话假设。全程只用已有文字，不需要联网或任何设备。",
+        "estimated_minutes": 8,
+        "estimated_budget": 0.0,
+        "energy_level": "low",
+        "steps": [
+          "用 1 分钟抄下星星里的原始问题：深海生物如何通过光传递信号？",
+          "用 3 分钟列出 3 个可能的发光用途关键词（不查资料，凭印象）",
+          "用 3 分钟为每个关键词写一句『如果我是这条鱼』的第一人称假设",
+          "用 1 分钟标出其中最不确定的一条，留作下次追问"
+        ],
+        "based_on_star_ids": [
+          "72d00701-62ac-43f5-bab6-4e54a2f6a26c",
+          "demo-ocean"
+        ],
+        "rationale": "用户明确想动手尝试且方向是 hands_on，但有效限制只有 10 分钟、预算 0、低精力，且当前仅支持基于已有文字的室内思考/记录。所选两颗星都直接包含『生物发光 / 光的用途』这一明确兴趣点，原文也给出了兴趣来源（纪录片），因此可以只靠转写与假设生成完成一个有明确产出的动作，不需要外部资料。",
+        "uncertainties": [
+          "用户是否已经知道常见生物发光功能，会影响假设的新颖度",
+          "『第一人称假设』这种形式是否符合用户期待的动手方式，还是更想要整理笔记类产出",
+          "星星文本未说明偏好的海洋子类（深海 vs 浅海），可能偏离兴趣焦点"
+        ]
+      },
+      {
+        "title": "把一次纪录片记忆改写成一段灵感便签",
+        "description": "从『小时候看海洋纪录片』这条线索出发，做一段短记忆写作：回忆并写下当时最清晰的一个画面（什么生物、什么光线、什么声音），再用一句话解释为什么这个画面对『光传递信号』产生了好奇。产出是一段 5-8 行的文字片段。",
+        "estimated_minutes": 7,
+        "estimated_budget": 0.0,
+        "energy_level": "low",
+        "steps": [
+          "写下纪录片里记得最清楚的一个画面（1-2 句）",
+          "补一句当时的感受或疑问",
+          "再用一句话把该画面与『生物如何用光传信号』联系起来",
+          "保留这段文字作为后续提问的种子"
+        ],
+        "based_on_star_ids": [
+          "72d00701-62ac-43f5-bab6-4e54a2f6a26c"
+        ],
+        "rationale": "星星原文明确记录了兴趣来源是童年纪录片经历，这是唯一可直接使用的个人素材，无需外部事实即可动手书写。低精力、零预算条件下，回忆式写作比知识整理门槛更低，且能把兴趣原因与后续探索方向连起来。",
+        "uncertainties": [
+          "用户能回忆起的具体画面内容未知，可能素材稀薄导致写作时间不足或过长",
+          "用户是否愿意书写私人记忆，还是只想做客观知识类小任务",
+          "原文未指明是哪部纪录片，不能假设片名或细节"
+        ]
+      }
+    ],
+    "questions": [
+      "“hands_on”对你来说更偏向哪种：写字/记录类的小任务，还是希望有实体材料的手工？后者目前无法在零预算、无设备条件下满足。",
+      "关于海洋，你现在更想深入“深海生物发光”这一条线，还是 broader 的海洋主题（如展览、生态、地理）？",
+      "输出偏好：你希望产出是可保存的文字片段，还是只要能帮你想清楚的要点清单？"
+    ],
+    "validation": [
+      {
+        "valid": true,
+        "errors": []
+      },
+      {
+        "valid": true,
+        "errors": []
+      }
+    ]
+  },
+  "post_feedback_result": {
+    "request": {
+      "text": "只看已有兴趣档案，不联网：依据我已确认的自然类别偏好，找一项与海洋有关的探索方向。不要知识卡片，只用finish_exploration返回兴趣方向和实际Star ID。",
+      "available_minutes": 15,
+      "budget": 0.0
+    },
+    "model_requests": 4,
+    "request_limit": 5,
+    "usage": {
+      "input_tokens": 9662,
+      "output_tokens": 385,
+      "total_tokens": 10047
+    },
+    "autonomous": {
+      "goal": {
+        "text": "只看已有兴趣档案，不联网：依据我已确认的自然类别偏好，找一项与海洋有关的探索方向。不要知识卡片，只用finish_exploration返回兴趣方向和实际Star ID。",
+        "available_minutes": 15,
+        "budget": 0.0
+      },
+      "constraints": {
+        "available_minutes": 15,
+        "min_minutes": 1,
+        "energy_level": null,
+        "unverified_constraints": [],
+        "budget": 0.0
+      },
+      "evidence": [
+        {
+          "star_id": "72d00701-62ac-43f5-bab6-4e54a2f6a26c",
+          "title": "海洋与深海生物光信号",
+          "category": "海洋/自然科学",
+          "tags": [
+            "海洋",
+            "深海生物",
+            "生物发光",
+            "纪录片"
+          ],
+          "text": "用户对海洋产生兴趣，源于小时候观看海洋纪录片的经历。希望了解深海生物如何通过光传递信号。",
+          "estimated_minutes": 10,
+          "estimated_budget": 0.0,
+          "status": "collected",
+          "source_kind": "interest_archive_unverified"
+        },
+        {
+          "star_id": "demo-ocean",
+          "title": "海洋微光：想知道发光的用途",
+          "category": "自然",
+          "tags": [
+            "自然"
+          ],
+          "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+          "estimated_minutes": 10,
+          "estimated_budget": 0.0,
+          "status": "collected",
+          "source_kind": "interest_archive_unverified"
+        }
+      ],
+      "model_requests": 4,
+      "tool_executions": 3,
+      "tool_results": [
+        {
+          "name": "search_stars",
+          "rows": [
+            {
+              "star_id": "72d00701-62ac-43f5-bab6-4e54a2f6a26c",
+              "title": "海洋与深海生物光信号",
+              "category": "海洋/自然科学",
+              "tags": [
+                "海洋",
+                "深海生物",
+                "生物发光",
+                "纪录片"
+              ],
+              "text": "用户对海洋产生兴趣，源于小时候观看海洋纪录片的经历。希望了解深海生物如何通过光传递信号。",
+              "estimated_minutes": 10,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            },
+            {
+              "star_id": "demo-ocean",
+              "title": "海洋微光：想知道发光的用途",
+              "category": "自然",
+              "tags": [
+                "自然"
+              ],
+              "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+              "estimated_minutes": 10,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            }
+          ]
+        },
+        {
+          "name": "get_star_details",
+          "rows": [
+            {
+              "star_id": "72d00701-62ac-43f5-bab6-4e54a2f6a26c",
+              "title": "海洋与深海生物光信号",
+              "category": "海洋/自然科学",
+              "tags": [
+                "海洋",
+                "深海生物",
+                "生物发光",
+                "纪录片"
+              ],
+              "text": "用户对海洋产生兴趣，源于小时候观看海洋纪录片的经历。希望了解深海生物如何通过光传递信号。",
+              "estimated_minutes": 10,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            }
+          ]
+        },
+        {
+          "name": "get_star_details",
+          "rows": [
+            {
+              "star_id": "demo-ocean",
+              "title": "海洋微光：想知道发光的用途",
+              "category": "自然",
+              "tags": [
+                "自然"
+              ],
+              "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+              "estimated_minutes": 10,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            }
+          ]
+        }
+      ],
+      "next_action": "finalize",
+      "final": {
+        "direction": "沿着你已确认的「自然」类别，聚焦一条低门槛、零预算的海洋探索方向：深海生物发光与光信号。两个档案条目都指向同一线索——童年海洋纪录片留下的好奇（72d00701…），以及明确想弄清\"发光的用途\"（demo-ocean）。建议以10分钟为单位推进：先围绕\"深海生物如何用光传递信号\"这一具体问题，看一段海洋纪录片的对应片段并记下三种发光场景（诱捕猎物、躲避天敌、同类识别/求偶）；再顺着这些场景延伸去比较不同类群（如水母、鮟鱇、萤火鱿）的发光方式差异。方向保持兴趣导向即可，不需要系统学习科学知识；若后续想深入，可把提问从\"它们怎么发光\"转向\"在完全黑暗的海水里，视觉交流为什么比化学或声音信号更划算\"，让好奇心继续生长。",
+        "star_ids": [
+          "72d00701-62ac-43f5-bab6-4e54a2f6a26c",
+          "demo-ocean"
+        ]
+      },
+      "safe_error": null,
+      "stop_reason": "completed",
+      "usage": {
+        "input_tokens": 9662,
+        "output_tokens": 385,
+        "total_tokens": 10047
+      },
+      "mode": "live",
+      "explicit_preferences": {
+        "categories": [
+          "自然"
+        ],
+        "min_minutes": 1,
+        "max_minutes": 30,
+        "max_budget": null,
+        "energy_level": null,
+        "constraints": []
+      },
+      "request_limit": 5
+    },
+    "external_sources": [],
+    "citations": [],
+    "learning_card": null,
+    "search_usage": {
+      "searches": 0,
+      "extracts": 0,
+      "credits": 0
+    }
+  },
+  "material_path_results": {
+    "material": {
+      "request": {
+        "learning_source": {
+          "text": "深海中的许多动物能产生生物光。发光反应由荧光素与氧发生化学反应，荧光素酶帮助反应进行，能量以光的形式释放。有些动物自身制造发光物质，有些与发光细菌共生。光可以用于吸引猎物、躲避捕食者或传递信号。",
+          "label": "公开合成机制材料（仅联调，非科学证据）",
+          "url": "https://example.org/public-ocean"
+        },
+        "exploration_direction": "knowledge",
+        "request_type": "explore",
+        "text": "海洋生物的光是怎样产生的？",
+        "available_minutes": 15,
+        "budget": 0.0,
+        "energy_level": null,
+        "source_type": "paste",
+        "source_reference": null
+      },
+      "related_stars": [
+        {
+          "star_id": "72d00701-62ac-43f5-bab6-4e54a2f6a26c",
+          "title": "海洋与深海生物光信号",
+          "text": "用户对海洋产生兴趣，源于小时候观看海洋纪录片的经历。希望了解深海生物如何通过光传递信号。",
+          "tags": [
+            "海洋",
+            "深海生物",
+            "生物发光",
+            "纪录片"
+          ],
+          "category": "海洋/自然科学",
+          "score": 3,
+          "match_basis": [
+            "产生",
+            "海洋",
+            "生物"
+          ]
+        },
+        {
+          "star_id": "demo-museum",
+          "title": "周末看看海洋主题展",
+          "text": "合成用户希望探索：周末看看海洋主题展",
+          "tags": [
+            "自然"
+          ],
+          "category": "自然",
+          "score": 1,
+          "match_basis": [
+            "海洋"
+          ]
+        },
+        {
+          "star_id": "demo-ocean",
+          "title": "海洋微光：想知道发光的用途",
+          "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+          "tags": [
+            "自然"
+          ],
+          "category": "自然",
+          "score": 1,
+          "match_basis": [
+            "海洋"
+          ]
+        }
+      ],
+      "star_details": [
+        {
+          "id": "72d00701-62ac-43f5-bab6-4e54a2f6a26c",
+          "title": "海洋与深海生物光信号",
+          "original_text": "我喜欢海洋，因为小时候看过海洋纪录片。我想了解深海生物如何用光传递信号。",
+          "description": "用户对海洋产生兴趣，源于小时候观看海洋纪录片的经历。希望了解深海生物如何通过光传递信号。",
+          "category": "海洋/自然科学",
+          "tags": [
+            "海洋",
+            "深海生物",
+            "生物发光",
+            "纪录片"
+          ],
+          "interest_reason": "小时候看过海洋纪录片",
+          "source_type": "paste",
+          "source_reference": null,
+          "estimated_minutes": 10,
+          "estimated_budget": 0.0,
+          "energy_level": "low",
+          "status": "collected"
+        },
+        {
+          "id": "demo-museum",
+          "title": "周末看看海洋主题展",
+          "original_text": "公开合成演示兴趣：周末看看海洋主题展，不是科学资料。",
+          "description": "合成用户希望探索：周末看看海洋主题展",
+          "category": "自然",
+          "tags": [
+            "自然"
+          ],
+          "interest_reason": null,
+          "source_type": "manual",
+          "source_reference": null,
+          "estimated_minutes": 120,
+          "estimated_budget": 80.0,
+          "energy_level": null,
+          "status": "collected"
+        },
+        {
+          "id": "demo-ocean",
+          "title": "海洋微光：想知道发光的用途",
+          "original_text": "公开合成演示兴趣：海洋微光：想知道发光的用途，不是科学资料。",
+          "description": "合成用户希望探索：海洋微光：想知道发光的用途",
+          "category": "自然",
+          "tags": [
+            "自然"
+          ],
+          "interest_reason": null,
+          "source_type": "manual",
+          "source_reference": null,
+          "estimated_minutes": 10,
+          "estimated_budget": 0.0,
+          "energy_level": null,
+          "status": "collected"
+        }
+      ],
+      "preferences": {
+        "categories": [],
+        "min_minutes": 1,
+        "max_minutes": 30,
+        "max_budget": null,
+        "energy_level": null,
+        "constraints": []
+      },
+      "model_requests": 1,
+      "request_limit": 5,
+      "usage": {
+        "input_tokens": 2722,
+        "output_tokens": 1291,
+        "total_tokens": 4013
+      },
+      "learning_card": {
+        "evidence_quote": "发光反应由荧光素与氧发生化学反应，荧光素酶帮助反应进行，能量以光的形式释放",
+        "quote_start": 15,
+        "quote_end": 52,
+        "discovery": {
+          "question": "如果一种深海动物完全没有荧光素酶，但体内带着大量荧光素和氧，它能发出光吗？",
+          "reveal": "按材料的分工，不能指望它自发亮起来：荧光素与氧的反应是靠“荧光素酶帮助”才能有效进行的。少了这个帮手，同样的原料也难以变成可用的光。这也解释了为什么共生策略有意义——动物可以直接养一批自带全套工具的细菌，而不必自己合成每一个成分。"
+        },
+        "takeaway": "光是化学反应的副产品，不是“电”也不是储存起来再放出的东西。按这份材料的说法，链条是这样的：荧光素和氧发生化学反应，荧光素酶“帮助反应进行”，反应释放的能量直接以光的形式跑出来。关键词是“帮助”——酶在这里更像促成反应的助手，而不是被烧掉的燃料；燃料是荧光素与氧。另外材料区分了两个层次：一是这套化学反应本身，二是发光物质从哪里来——有些动物自己制造，有些靠与共生的发光细菌合作。也就是说“怎么发光”和“谁来发光”是两个问题，回答第一个不需要假设每个物种都自己合成试剂。",
+        "interest_relevance": "正好接上你关心的深海生物光信号：先有这套化学发光机制，才谈得上用它吸引猎物、躲避捕食者或向同类传递信号。",
+        "follow_up_question": "那些与发光细菌共生的动物，是怎么控制细菌发光的时机和位置的？",
+        "uncertainties": [
+          "材料没有说明荧光素酶在反应后是否被消耗或可重复使用",
+          "没有给出任何具体物种名称，无法判断哪些是自产、哪些是共生",
+          "该材料自带标签称其仅为联调用途、非科学证据，所以以上机制描述未经独立核实"
+        ],
+        "source_kind": "user_supplied_unverified",
+        "source_label": "公开合成机制材料（仅联调，非科学证据）",
+        "source_url": "https://example.org/public-ocean"
+      },
+      "proposals": [],
+      "questions": [
+        "候选未通过约束验证，请调整约束或重试。"
+      ],
+      "validation": [
+        {
+          "valid": false,
+          "errors": [
+            "预算未知或超过上限"
+          ]
+        },
+        {
+          "valid": false,
+          "errors": [
+            "预算未知或超过上限"
+          ]
+        }
+      ]
+    },
+    "material-J": {
+      "request": {
+        "parent_run_id": "6f34f979-a3f7-49b5-bf26-983fce7fba13",
+        "learning_source": {
+          "text": "深海中的许多动物能产生生物光。发光反应由荧光素与氧发生化学反应，荧光素酶帮助反应进行，能量以光的形式释放。有些动物自身制造发光物质，有些与发光细菌共生。光可以用于吸引猎物、躲避捕食者或传递信号。",
+          "label": "公开合成机制材料（仅联调，非科学证据）",
+          "url": "https://example.org/public-ocean"
+        },
+        "exploration_direction": "knowledge",
+        "request_type": "explore",
+        "text": "荧光素酶和氧分别有什么作用？原材料未说明的内容请明确保留未知。",
+        "available_minutes": 15,
+        "budget": 0.0,
+        "energy_level": null,
+        "source_type": "paste",
+        "source_reference": null
+      },
+      "related_stars": [
+        {
+          "star_id": "72d00701-62ac-43f5-bab6-4e54a2f6a26c",
+          "title": "海洋与深海生物光信号",
+          "text": "用户对海洋产生兴趣，源于小时候观看海洋纪录片的经历。希望了解深海生物如何通过光传递信号。",
+          "tags": [
+            "海洋",
+            "深海生物",
+            "生物发光",
+            "纪录片"
+          ],
+          "category": "海洋/自然科学",
+          "score": 3,
+          "match_basis": [
+            "产生",
+            "海洋",
+            "生物"
+          ]
+        },
+        {
+          "star_id": "demo-museum",
+          "title": "周末看看海洋主题展",
+          "text": "合成用户希望探索：周末看看海洋主题展",
+          "tags": [
+            "自然"
+          ],
+          "category": "自然",
+          "score": 1,
+          "match_basis": [
+            "海洋"
+          ]
+        },
+        {
+          "star_id": "demo-ocean",
+          "title": "海洋微光：想知道发光的用途",
+          "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+          "tags": [
+            "自然"
+          ],
+          "category": "自然",
+          "score": 1,
+          "match_basis": [
+            "海洋"
+          ]
+        }
+      ],
+      "star_details": [
+        {
+          "id": "72d00701-62ac-43f5-bab6-4e54a2f6a26c",
+          "title": "海洋与深海生物光信号",
+          "original_text": "我喜欢海洋，因为小时候看过海洋纪录片。我想了解深海生物如何用光传递信号。",
+          "description": "用户对海洋产生兴趣，源于小时候观看海洋纪录片的经历。希望了解深海生物如何通过光传递信号。",
+          "category": "海洋/自然科学",
+          "tags": [
+            "海洋",
+            "深海生物",
+            "生物发光",
+            "纪录片"
+          ],
+          "interest_reason": "小时候看过海洋纪录片",
+          "source_type": "paste",
+          "source_reference": null,
+          "estimated_minutes": 10,
+          "estimated_budget": 0.0,
+          "energy_level": "low",
+          "status": "collected"
+        },
+        {
+          "id": "demo-museum",
+          "title": "周末看看海洋主题展",
+          "original_text": "公开合成演示兴趣：周末看看海洋主题展，不是科学资料。",
+          "description": "合成用户希望探索：周末看看海洋主题展",
+          "category": "自然",
+          "tags": [
+            "自然"
+          ],
+          "interest_reason": null,
+          "source_type": "manual",
+          "source_reference": null,
+          "estimated_minutes": 120,
+          "estimated_budget": 80.0,
+          "energy_level": null,
+          "status": "collected"
+        },
+        {
+          "id": "demo-ocean",
+          "title": "海洋微光：想知道发光的用途",
+          "original_text": "公开合成演示兴趣：海洋微光：想知道发光的用途，不是科学资料。",
+          "description": "合成用户希望探索：海洋微光：想知道发光的用途",
+          "category": "自然",
+          "tags": [
+            "自然"
+          ],
+          "interest_reason": null,
+          "source_type": "manual",
+          "source_reference": null,
+          "estimated_minutes": 10,
+          "estimated_budget": 0.0,
+          "energy_level": null,
+          "status": "collected"
+        }
+      ],
+      "preferences": {
+        "categories": [],
+        "min_minutes": 1,
+        "max_minutes": 30,
+        "max_budget": null,
+        "energy_level": null,
+        "constraints": []
+      },
+      "model_requests": 1,
+      "request_limit": 5,
+      "usage": {
+        "input_tokens": 2831,
+        "output_tokens": 370,
+        "total_tokens": 3201
+      },
+      "learning_card": {
+        "evidence_quote": "发光反应由荧光素与氧发生化学反应，荧光素酶帮助反应进行，能量以光的形式释放。",
+        "quote_start": 15,
+        "quote_end": 53,
+        "discovery": null,
+        "takeaway": "按这份材料的说法，两者分工不同：氧是参与反应的原料之一，和荧光素发生化学反应；荧光素酶本身不是被消耗的燃料，而是“帮助反应进行”的角色，让荧光素与氧的反应得以发生并把能量以光的形式释放出来。可以粗略理解为：荧光素+氧是反应物，荧光素酶是推动反应的那一环，产物表现是光。材料没有说明荧光素酶是否被消耗、反应的具体条件或效率，这些保留未知。",
+        "interest_relevance": "你关注深海生物如何用光传递信号，而信号的前提正是这套发光反应能发生，弄清各成分分工有助于理解后续“吸引猎物、躲避捕食者、传递信号”的用途差异。",
+        "follow_up_question": "材料提到有些动物自身制造发光物质、有些与发光细菌共生，这两类在发光控制上会有什么差别？",
+        "uncertainties": [
+          "材料未说明荧光素酶是否被消耗或可重复使用",
+          "未给出反应发生的温度、深度等具体条件",
+          "未说明发光颜色、亮度与这些成分的关系"
+        ],
+        "source_kind": "user_supplied_unverified",
+        "source_label": "公开合成机制材料（仅联调，非科学证据）",
+        "source_url": "https://example.org/public-ocean"
+      },
+      "proposals": [],
+      "questions": [],
+      "validation": []
+    },
+    "material-K": {
+      "request": {
+        "learning_source": {
+          "text": "深海中的许多动物能产生生物光。发光反应由荧光素与氧发生化学反应，荧光素酶帮助反应进行，能量以光的形式释放。有些动物自身制造发光物质，有些与发光细菌共生。光可以用于吸引猎物、躲避捕食者或传递信号。",
+          "label": "公开合成机制材料（仅联调，非科学证据）",
+          "url": "https://example.org/public-ocean"
+        },
+        "exploration_direction": "knowledge",
+        "request_type": "explore",
+        "text": "海洋动物为什么发光？补充材料再探索。",
+        "available_minutes": 10,
+        "budget": 0.0,
+        "energy_level": null,
+        "source_type": "paste",
+        "source_reference": null
+      },
+      "related_stars": [
+        {
+          "star_id": "demo-ocean",
+          "title": "海洋微光：想知道发光的用途",
+          "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+          "tags": [
+            "自然"
+          ],
+          "category": "自然",
+          "score": 3,
+          "match_basis": [
+            "发光",
+            "探索",
+            "海洋"
+          ]
+        },
+        {
+          "star_id": "72d00701-62ac-43f5-bab6-4e54a2f6a26c",
+          "title": "海洋与深海生物光信号",
+          "text": "用户对海洋产生兴趣，源于小时候观看海洋纪录片的经历。希望了解深海生物如何通过光传递信号。",
+          "tags": [
+            "海洋",
+            "深海生物",
+            "生物发光",
+            "纪录片"
+          ],
+          "category": "海洋/自然科学",
+          "score": 2,
+          "match_basis": [
+            "发光",
+            "海洋"
+          ]
+        },
+        {
+          "star_id": "demo-museum",
+          "title": "周末看看海洋主题展",
+          "text": "合成用户希望探索：周末看看海洋主题展",
+          "tags": [
+            "自然"
+          ],
+          "category": "自然",
+          "score": 2,
+          "match_basis": [
+            "探索",
+            "海洋"
+          ]
+        },
+        {
+          "star_id": "demo-coffee",
+          "title": "去街角尝一杯手冲咖啡",
+          "text": "合成用户希望探索：去街角尝一杯手冲咖啡",
+          "tags": [
+            "生活"
+          ],
+          "category": "生活",
+          "score": 1,
+          "match_basis": [
+            "探索"
+          ]
+        },
+        {
+          "star_id": "demo-drawing",
+          "title": "画一张窗边的云",
+          "text": "合成用户希望探索：画一张窗边的云",
+          "tags": [
+            "创作"
+          ],
+          "category": "创作",
+          "score": 1,
+          "match_basis": [
+            "探索"
+          ]
+        },
+        {
+          "star_id": "demo-music",
+          "title": "听一首陌生风格的器乐曲",
+          "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+          "tags": [
+            "音乐"
+          ],
+          "category": "音乐",
+          "score": 1,
+          "match_basis": [
+            "探索"
+          ]
+        },
+        {
+          "star_id": "demo-unknown",
+          "title": "尚未估算的陶艺念头",
+          "text": "合成用户希望探索：尚未估算的陶艺念头",
+          "tags": [
+            "创作"
+          ],
+          "category": "创作",
+          "score": 1,
+          "match_basis": [
+            "探索"
+          ]
+        }
+      ],
+      "star_details": [
+        {
+          "id": "demo-ocean",
+          "title": "海洋微光：想知道发光的用途",
+          "original_text": "公开合成演示兴趣：海洋微光：想知道发光的用途，不是科学资料。",
+          "description": "合成用户希望探索：海洋微光：想知道发光的用途",
+          "category": "自然",
+          "tags": [
+            "自然"
+          ],
+          "interest_reason": null,
+          "source_type": "manual",
+          "source_reference": null,
+          "estimated_minutes": 10,
+          "estimated_budget": 0.0,
+          "energy_level": null,
+          "status": "collected"
+        },
+        {
+          "id": "72d00701-62ac-43f5-bab6-4e54a2f6a26c",
+          "title": "海洋与深海生物光信号",
+          "original_text": "我喜欢海洋，因为小时候看过海洋纪录片。我想了解深海生物如何用光传递信号。",
+          "description": "用户对海洋产生兴趣，源于小时候观看海洋纪录片的经历。希望了解深海生物如何通过光传递信号。",
+          "category": "海洋/自然科学",
+          "tags": [
+            "海洋",
+            "深海生物",
+            "生物发光",
+            "纪录片"
+          ],
+          "interest_reason": "小时候看过海洋纪录片",
+          "source_type": "paste",
+          "source_reference": null,
+          "estimated_minutes": 10,
+          "estimated_budget": 0.0,
+          "energy_level": "low",
+          "status": "collected"
+        },
+        {
+          "id": "demo-museum",
+          "title": "周末看看海洋主题展",
+          "original_text": "公开合成演示兴趣：周末看看海洋主题展，不是科学资料。",
+          "description": "合成用户希望探索：周末看看海洋主题展",
+          "category": "自然",
+          "tags": [
+            "自然"
+          ],
+          "interest_reason": null,
+          "source_type": "manual",
+          "source_reference": null,
+          "estimated_minutes": 120,
+          "estimated_budget": 80.0,
+          "energy_level": null,
+          "status": "collected"
+        }
+      ],
+      "preferences": {
+        "categories": [],
+        "min_minutes": 1,
+        "max_minutes": 30,
+        "max_budget": null,
+        "energy_level": null,
+        "constraints": []
+      },
+      "model_requests": 1,
+      "request_limit": 5,
+      "usage": {
+        "input_tokens": 2982,
+        "output_tokens": 464,
+        "total_tokens": 3446
+      },
+      "learning_card": {
+        "evidence_quote": "发光反应由荧光素与氧发生化学反应，荧光素酶帮助反应进行，能量以光的形式释放。",
+        "quote_start": 15,
+        "quote_end": 53,
+        "discovery": {
+          "question": "如果一只深海动物想「关掉」身上的光，它最可能需要动的是哪一环？",
+          "reveal": "材料只说反应需要荧光素和氧参与，所以从这条链条推，能控制的环节大概是供氧或反应物接触——但这份材料并没有真的描述任何动物怎么开关光，这一点仍是未知。"
+        },
+        "takeaway": "按这份材料的说法，海洋动物发光的直接原因是体内的一场化学反应：荧光素和氧结合，荧光素酶像帮手一样让反应顺利进行，反应中的能量没有变成热，而是以光的形式放出来。所以「为什么发光」可以拆成两层——机制上是这套荧光素/荧光素酶反应，用途上材料提到吸引猎物、躲避捕食者、传递信号三种；而且不是所有动物都自己造发光物质，有些是靠与发光细菌共生来借光。",
+        "interest_relevance": "你一直好奇海洋微光和深海生物怎么用光传递信号，这段正好给出化学机制和几种用途的区分。",
+        "follow_up_question": "那些自己不发光、靠共生细菌发光的动物，是怎么控制亮和灭的？",
+        "uncertainties": [
+          "材料没说明哪些具体物种用哪种方式发光",
+          "没解释生物发光为何几乎不产热",
+          "来源标注为公开合成机制材料，仅用于联调，不是经核实的科学证据"
+        ],
+        "source_kind": "user_supplied_unverified",
+        "source_label": "公开合成机制材料（仅联调，非科学证据）",
+        "source_url": "https://example.org/public-ocean"
+      },
+      "proposals": [],
+      "questions": [
+        "如果你更想知道某类具体动物（比如鮟鱇、乌贼、水母）各自怎么用光，可以再贴一段针对性材料，我按同一套机制帮你对比。"
+      ],
+      "validation": []
+    }
+  }
+}
