@@ -79,7 +79,7 @@ class LearningCard(StrictModel):
     quote_start: int = Field(ge=0, strict=True)
     quote_end: int = Field(ge=1, strict=True)
     discovery: Discovery | None = None
-    takeaway: str = Field(min_length=1, max_length=1000)
+    takeaway: str = Field(min_length=1, max_length=2400)
     interest_relevance: str = Field(min_length=1, max_length=500)
     follow_up_question: str = Field(min_length=1, max_length=500)
     uncertainties: list[Step] = Field(min_length=1, max_length=10)
@@ -146,6 +146,11 @@ class Proposal(StrictModel):
 
 class ProposalResult(StrictModel):
     learning_card: LearningCard | None = None
+    proposals: list[Proposal] = Field(max_length=3)
+    questions: list[str] = Field(default_factory=list)
+
+
+class ActionProposalResult(StrictModel):
     proposals: list[Proposal] = Field(max_length=3)
     questions: list[str] = Field(default_factory=list)
 

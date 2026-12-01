@@ -4,6 +4,11 @@ import os
 
 os.environ["DATABASE_URL"] = "sqlite:///./.cache/test-import.db"
 os.environ["MOCK_MODE"] = "true"
+os.environ["LIVE_MODE"] = "false"
+os.environ["AUTONOMOUS_LIVE"] = "false"
+os.environ["LIVE_DEVELOPMENT_BATCH"] = "false"
+os.environ["WEB_SEARCH_ENABLED"] = "false"
+os.environ["TAVILY_API_KEY"] = ""
 os.environ["MODEL_API_KEY"] = ""
 os.environ["LANGSMITH_TRACING"] = "false"
 os.environ["LANGCHAIN_TRACING_V2"] = "false"
@@ -18,6 +23,17 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import sessionmaker
 from app.db import Base, get_session, make_engine
 from app.main import app
+
+
+@pytest.fixture(autouse=True)
+def isolated_model_budgets(monkeypatch, tmp_path):
+    from app import live_budget, web_search
+
+    monkeypatch.setattr(live_budget, "BATCH_PATH", tmp_path / "development-budget.sqlite3")
+    monkeypatch.setattr(web_search, "SEARCH_BUDGET", tmp_path / "tavily-budget.sqlite3")
+    live_budget.session_budget.cache_clear()
+    yield
+    live_budget.session_budget.cache_clear()
 
 
 @pytest.fixture

@@ -1,3 +1,5 @@
+from contextlib import asynccontextmanager
+from threading import Lock
 import hashlib
 import json
 from time import perf_counter
@@ -17,8 +19,22 @@ from .retrieval import record_dict, relations, search, star_dict
 from .schemas import AgentRequest, Decision, Preferences, Proposal, ReflectionInput, StarInput
 from .workflow import Workflow, finish_run
 from .autonomous import AutonomousExplorer, ExploreGoal, decision_client
+from .web_search import TavilyProvider, SearchBudget
 
-app = FastAPI(title="WonderOrbit · 星屿", version="0.1.0")
+from .live_demo import BudgetClient, BudgetExhausted, SessionBudget, validate_live_config
+
+live_budget = SessionBudget()
+autonomous_lock = Lock()
+
+
+@asynccontextmanager
+async def lifespan(app):
+    if settings().autonomous_live or settings().live_mode:
+        validate_live_config(settings())
+    yield
+
+
+app = FastAPI(lifespan=lifespan, title="WonderOrbit · 星屿", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings().cors_origins.split(","),
@@ -79,8 +95,14 @@ def begin_run(session, kind, payload, key):
         mode="mock" if config.effective_mock else "live",
         events=[],
         decisions={},
-        state={"request": payload},
+        state={
+            "request": payload,
+            **({"model_requests": 0, "request_limit": 5, "usage": None} if config.live_mode else {}),
+        },
     )
+    if kind == "reflection":
+        run.mode = "rules"
+        run.model_name = "deterministic-tools-v1"
     session.add(run)
     try:
         session.commit()
@@ -96,44 +118,140 @@ def adapter():
 
 @app.post("/api/agent/autonomous", status_code=201)
 def autonomous_explore(goal: ExploreGoal, session: DB, key: Key = None):
+    return run_autonomous(goal, session, key)
+
+
+def run_autonomous(goal, session, key, payload=None):
+    config = settings()
+    live = config.live_mode or config.autonomous_live
     try:
-        client = decision_client(settings())
+        client = decision_client(config)
     except ValueError as exc:
-        raise HTTPException(409, "自主探索 Live 尚未授权，请使用隔离 Mock 演示环境") from exc
-    run, fresh = begin_run(session, "autonomous", goal.model_dump(), key)
-    if fresh:
-        run.model_name = "mock-decision-simulation-v1"
+        raise HTTPException(
+            409, "Live 配置缺失或未启用，请使用 scripts/demo.ps1 -Live；不会回退模拟"
+        ) from exc
+    context_sources = None
+    if goal.parent_run_id:
+        parent = require(session, AgentRun, goal.parent_run_id)
+        if (
+            parent.request_type != "autonomous"
+            or parent.status != "succeeded"
+            or parent.state.get("request", {}).get("parent_run_id")
+            or not parent.state.get("learning_card")
+            or not parent.state.get("external_sources")
+        ):
+            raise HTTPException(409, "只能从有实际来源的原始知识结果接续一次")
+        context_sources = parent.state["external_sources"]
+    with autonomous_lock:
+        run, fresh = begin_run(session, "autonomous", payload or goal.model_dump(), key)
+        if not fresh:
+            return run_dict(run)
+        run.mode = "live" if live else "mock"
+        run.model_name = config.model_name if live else "mock-decision-simulation-v1"
         start = perf_counter()
-        AutonomousExplorer(session, run, client).execute(goal)
+        try:
+            request_limit = 3
+            if config.live_mode:
+                from .live_budget import ProductClient, available_product_requests
+
+                request_limit = available_product_requests(config)
+                if request_limit < (2 if context_sources else 3):
+                    raise BudgetExhausted("insufficient_request_budget")
+                run.state = {**run.state, "request_limit": request_limit}
+
+                client = ProductClient(client, config, run)
+            elif live:
+                live_budget.reserve_run()
+                from .live_budget import ProductClient
+
+                client = ProductClient(BudgetClient(client, live_budget), config, run)
+            AutonomousExplorer(
+                session,
+                run,
+                client,
+                mode=run.mode,
+                max_requests=request_limit,
+                product=config.live_mode,
+                provider=TavilyProvider(config) if config.live_mode else None,
+                context_sources=context_sources,
+            ).execute(goal)
+            if payload is not None:
+                run.state = {**run.state, "request": payload}
+        except Exception as exc:
+            run.status = "failed"
+            run.error_type = (
+                "session_budget_exhausted" if isinstance(exc, BudgetExhausted) else "execution_failure"
+            )
+            run.summary = (
+                "本次剩余额度不足以完成检索、阅读和回答，已提前停止，没有发起模型请求。"
+                if isinstance(exc, BudgetExhausted)
+                else "探索执行失败，已停止；请查看记录"
+            )
         finish_run(run, start)
         session.commit()
-    return run_dict(run)
+        return run_dict(run)
 
 
 def execute_run(session, run, request):
     start = perf_counter()
     try:
-        Workflow(session, adapter(), run).execute(request)
+        model = adapter()
+        model.run = run
+        Workflow(session, model, run).execute(request)
     except Exception as exc:
         session.rollback()
         run = require(session, AgentRun, run.run_id)
         run.status = "failed"
         run.error_type = exc.kind if isinstance(exc, ModelFailure) else type(exc).__name__
-        run.summary = "本次生成失败，未创建正式星星或探索。可以重试。"
+        run.summary = (
+            "本次可用调用额度不足，未新增模型请求。"
+            if run.error_type == "budget_exhausted"
+            else "本次生成失败，未创建正式星星或探索。可以重试。"
+        )
         finish_run(run, start)
         session.commit()
         raise HTTPException(
-            502, {"message": run.summary, "error_type": run.error_type, "run_id": run.run_id}
+            429 if run.error_type == "budget_exhausted" else 502,
+            {"message": run.summary, "error_type": run.error_type, "run_id": run.run_id},
         ) from exc
     finish_run(run, start)
     session.commit()
     return run_dict(run)
 
 
+def product_budget_snapshot():
+    config = settings()
+    if config.live_mode:
+        from .live_budget import session_budget, development_budget
+
+        value = session_budget(config.live_session_runs, config.live_session_requests).snapshot()
+        ledger = development_budget(config)
+        if ledger:
+            value["development_batch"] = ledger.snapshot()
+        return value
+    return live_budget.snapshot() if config.autonomous_live else None
+
+
 @app.get("/api/health")
 def health(session: DB):
     session.execute(text("SELECT 1"))
-    return {"status": "ok", "mock_mode": settings().effective_mock, "version": "0.1.0"}
+    search_budget = (
+        SearchBudget.for_config(settings()).snapshot()
+        if settings().web_search_enabled and settings().tavily_api_key
+        else None
+    )
+    return {
+        "status": "ok",
+        "mock_mode": settings().effective_mock,
+        "version": "0.1.0",
+        "autonomous_mode": "live" if settings().live_mode or settings().autonomous_live else "mock",
+        "unified_live": settings().live_mode,
+        "request_limit": 5 if settings().live_mode else 3,
+        "tavily_budget": search_budget,
+        "web_search_available": bool(search_budget and not search_budget["stopped"]),
+        "historical_evidence": settings().database_url == "sqlite:///./.cache/agent007-live/viewer.db",
+        "live_budget": product_budget_snapshot(),
+    }
 
 
 @app.get("/api/stats")
@@ -236,6 +354,26 @@ def resolve_continuation(session, request):
 
 @app.post("/api/agent/runs", status_code=201)
 def create_run(request: AgentRequest, session: DB, key: Key = None):
+    if (
+        settings().live_mode
+        and request.request_type == "explore"
+        and request.exploration_direction == "knowledge"
+        and request.learning_source is None
+        and request.parent_run_id is None
+    ):
+        if len(request.text) > 2000:
+            raise HTTPException(422, "联网探索目标最多2000字符；长文本请放入材料栏")
+        return run_autonomous(
+            ExploreGoal(
+                text=request.text,
+                available_minutes=request.available_minutes,
+                budget=request.budget,
+                energy_level=request.energy_level,
+            ),
+            session,
+            key,
+            payload=request.model_dump(mode="json"),
+        )
     request = resolve_continuation(session, request)
     run, fresh = begin_run(session, request.request_type, request.model_dump(mode="json"), key)
     return execute_run(session, run, request) if fresh else run_dict(run)

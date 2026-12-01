@@ -7,6 +7,16 @@ from pydantic import Field
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
     database_url: str = "postgresql+psycopg://wonder:wonder@localhost:5432/wonder"
+    live_mode: bool = False
+    live_development_batch: bool = False
+    live_batch_id: str = Field(default="", pattern=r"^[a-zA-Z0-9_-]{0,64}$")
+    search_batch_requests: int = Field(default=20, ge=1, le=20)
+    search_batch_credits: int = Field(default=40, ge=2, le=40)
+    live_session_runs: int = Field(default=20, ge=1, le=1000)
+    live_session_requests: int = Field(default=60, ge=1, le=10000)
+    tavily_api_key: str = ""
+    web_search_enabled: bool = False
+    autonomous_live: bool = False
     mock_mode: bool = True
     model_provider: Literal["openai-compatible", "bailian"] = "openai-compatible"
     model_api_base_url: str = "https://api.openai.com/v1"
@@ -19,7 +29,7 @@ class Settings(BaseSettings):
 
     @property
     def effective_mock(self) -> bool:
-        return self.mock_mode or not self.model_api_key
+        return False if self.live_mode else self.mock_mode or not self.model_api_key
 
 
 @lru_cache

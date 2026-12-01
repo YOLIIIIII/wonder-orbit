@@ -1,4 +1,5 @@
 """Idempotent public synthetic seed; refuses every database except the demo path."""
+
 from pathlib import Path
 from sqlalchemy.orm import Session
 from app.config import Settings
@@ -9,9 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def seed():
-    config = Settings(_env_file=None)
+    config = Settings()
     expected = "sqlite:///./.cache/intern-demo/demo.db"
-    if config.database_url != expected or not config.effective_mock:
+    if config.autonomous_live:
+        from app.live_demo import validate_live_config
+
+        validate_live_config(config)
+        expected = config.database_url
+    if config.database_url != expected or (not config.effective_mock and not config.live_mode):
         raise RuntimeError("dedicated_mock_demo_database_required")
     engine = make_engine(expected)
     with Session(engine) as session:
@@ -26,10 +32,20 @@ def seed():
         ]:
             if session.get(Star, sid):
                 continue
-            session.add(Star(id=sid, title=title, original_text=f"公开合成演示兴趣：{title}，不是科学资料。",
-                             description=f"合成用户希望探索：{title}", category=category, tags=[category],
-                             source_type="manual", estimated_minutes=minutes, estimated_budget=budget,
-                             status=status))
+            session.add(
+                Star(
+                    id=sid,
+                    title=title,
+                    original_text=f"公开合成演示兴趣：{title}，不是科学资料。",
+                    description=f"合成用户希望探索：{title}",
+                    category=category,
+                    tags=[category],
+                    source_type="manual",
+                    estimated_minutes=minutes,
+                    estimated_budget=budget,
+                    status=status,
+                )
+            )
         session.commit()
     engine.dispose()
     print("Public synthetic demo data ready; personal database not accessed")
