@@ -47,7 +47,9 @@ import type {
 } from "./types";
 
 const autonomousStopNames: Record<string, string> = {
-  completed: "已找到一个探索方向",
+  completed: "探索完成",
+  search_budget_exhausted: "本次搜索额度不足，已停止检索。",
+  insufficient_sources: "检索资料不足以支持可靠回答，可以换个问法或补充材料。",
   clarification_required: "需要你补充一点信息",
   model_request_limit: "已达到本次决策上限，没有继续执行工具或生成最终建议",
   tool_execution_limit: "已达到本次工具执行上限",
@@ -58,6 +60,10 @@ const autonomousStopNames: Record<string, string> = {
   unknown_tool: "模型请求了未授权工具，已拒绝",
   repeated_call: "检测到重复工具请求，已停止循环",
   tool_error: "工具执行失败，本次已停止",
+  session_budget_exhausted: "本次剩余额度不足，已停止真实请求。",
+  web_search_unavailable:
+    "联网搜索不可用或已停止，本次未伪造资料。可稍后重试或使用材料探索。",
+  invalid_external_evidence: "外部引用未通过实际来源校验，本次未保留知识解释。",
   invalid_evidence: "最终依据未通过校验，没有保留建议",
 };
 const directionOptions = [
@@ -216,6 +222,20 @@ export default function App() {
   const [savedStarId, setSavedStarId] = useState<string | null>(null);
   const [exploreRun, updateExploreRun] = useState<Run | null>(null);
   const [selectedRun, updateSelectedRun] = useState<Run | null>(null);
+  const [autonomousRun, setAutonomousRun] = useState<Run | null>(null);
+  const [historicalEvidence, setHistoricalEvidence] = useState(false);
+  const [unifiedLive, setUnifiedLive] = useState(false);
+  const [requestLimit, setRequestLimit] = useState(3);
+  const [webAvailable, setWebAvailable] = useState(false);
+  const [autonomousMode, setAutonomousMode] = useState("mock");
+  const [liveBudget, setLiveBudget] = useState<{
+    runs: number;
+    requests: number;
+    max_runs: number;
+    max_requests: number;
+    development_batch?: { requests: number; remaining: number; limit: number };
+  } | null>(null);
+  const autonomousKey = useRef<string | null>(null);
   const [autonomousGoal, setAutonomousGoal] = useState(
     "今天只有十分钟，不想花钱，帮我找点有意思的东西。",
   );
@@ -302,7 +322,25 @@ export default function App() {
       api<Relation[]>("/relations"),
       api<Stats>("/stats"),
       api<PreferenceData>("/preferences"),
-      api<{ mock_mode: boolean }>("/health"),
+      api<{
+        mock_mode: boolean;
+        unified_live?: boolean;
+        request_limit?: number;
+        web_search_available?: boolean;
+        historical_evidence?: boolean;
+        autonomous_mode?: string;
+        live_budget?: {
+          runs: number;
+          requests: number;
+          max_runs: number;
+          max_requests: number;
+          development_batch?: {
+            requests: number;
+            remaining: number;
+            limit: number;
+          };
+        } | null;
+      }>("/health"),
     ]);
     // 列表最多 50 项；较旧但仍在查看的运行也要读取真实服务器状态。
     const missingIds = [
@@ -338,6 +376,12 @@ export default function App() {
     setStats(counts);
     setPreferences(pref);
     setMock(health.mock_mode);
+    setAutonomousMode(health.autonomous_mode || "mock");
+    setUnifiedLive(health.unified_live || false);
+    setRequestLimit(health.request_limit || 3);
+    setWebAvailable(health.web_search_available || false);
+    setHistoricalEvidence(health.historical_evidence || false);
+    setLiveBudget(health.live_budget || null);
   }, []);
   useEffect(() => {
     refresh().catch((e) => setError(e.message));
@@ -636,7 +680,17 @@ export default function App() {
           </span>
           <div className="topbar-actions">
             <span className="mode-label">
-              {mock === null ? "未连接" : mock ? "Mock" : "Live"}
+              {mock === null
+                ? "未连接"
+                : historicalEvidence
+                  ? "历史 Live 证据"
+                  : autonomousMode === "live"
+                    ? unifiedLive
+                      ? "全功能 Live"
+                      : "实时 Live · 其他生成 Mock"
+                    : mock
+                      ? "Mock"
+                      : "Live"}
             </span>
             <button
               className="quiet guide-button"
@@ -765,7 +819,7 @@ export default function App() {
                       aria-labelledby="home-inspire-title"
                       aria-describedby="home-inspire-description"
                       aria-expanded={homeHelpOpen}
-                      aria-controls="home-help"
+                      aria-controls="inspiration-agent home-help"
                       onClick={() => setHomeHelpOpen((open) => !open)}
                     >
                       <Sparkles
@@ -791,12 +845,11 @@ export default function App() {
               </section>
               {homeHelpOpen && (
                 <section
-                  className="panel home-help"
-                  id="home-help"
-                  aria-label="一点小建议"
+                  className="panel autonomous-home"
+                  id="inspiration-agent"
+                  aria-label="自主探索"
                 >
-                  <h2>一点小建议</h2>
-                  {connected && hasStars && (
+                  {connected && (
                     <form
                       className="autonomous-form"
                       aria-busy={busy}
@@ -817,19 +870,68 @@ export default function App() {
                                   ? null
                                   : Number(autonomousBudget),
                             },
-                            crypto.randomUUID(),
+                            (autonomousKey.current ??= crypto.randomUUID()),
                           );
-                          setSelectedRun(run);
-                          setPage("runs");
+                          setAutonomousRun(run);
+                          autonomousKey.current = null;
                         });
                       }}
                     >
-                      <h3>让星屿翻翻兴趣档案</h3>
-                      <p>
-                        从你留下的好奇出发，找一个今天愿意靠近的方向。
-                        这里只读档案，不创建正式探索；Mock 是模拟决策，Live
-                        实验结果请看 Agent 足迹。
+                      <h2>从一个好奇，开始自主探索</h2>
+                      <strong>
+                        {autonomousMode === "live"
+                          ? "实时 Live · Qwen"
+                          : "Mock 模拟 · 非真实模型"}
+                      </strong>
+                      <p className="field-hint">
+                        {webAvailable
+                          ? "可自主搜索公开资料；来源仍需核实。"
+                          : "联网搜索不可用：需要Tavily Key及启动时启用；不会伪造搜索结果。"}
                       </p>
+                      <details>
+                        <summary>额度与技术说明</summary>
+                        {liveBudget?.development_batch && (
+                          <p className="field-hint">
+                            开发批次：已用
+                            {liveBudget.development_batch.requests}/
+                            {liveBudget.development_batch.limit}次Qwen，剩余
+                            {liveBudget.development_batch.remaining}
+                            次；重启不恢复。
+                          </p>
+                        )}
+                        {liveBudget && (
+                          <p>
+                            本次启动：已用 {liveBudget.runs}/
+                            {liveBudget.max_runs} 个 Run，{liveBudget.requests}/
+                            {liveBudget.max_requests}{" "}
+                            次模型请求。可能产生费用；重启服务会重置额度。
+                            {(liveBudget.runs >= liveBudget.max_runs ||
+                              liveBudget.requests >= liveBudget.max_requests) &&
+                              "本次启动额度已用完，已停止真实模型调用。"}
+                          </p>
+                        )}
+                      </details>
+                      <div className="button-row">
+                        {[
+                          "想从音乐兴趣找一个放松的方向",
+                          "想了解海洋发光，档案里有什么线索？",
+                          "没想好主题，帮我发现一个创作方向",
+                        ].map((example) => (
+                          <button
+                            type="button"
+                            className="secondary"
+                            disabled={busy}
+                            key={example}
+                            onClick={() => {
+                              setAutonomousGoal(example);
+                              autonomousKey.current = null;
+                            }}
+                          >
+                            {example}
+                          </button>
+                        ))}
+                      </div>
+
                       <label>
                         本次开放目标
                         <textarea
@@ -837,52 +939,133 @@ export default function App() {
                           required
                           maxLength={2000}
                           value={autonomousGoal}
-                          onChange={(e) => setAutonomousGoal(e.target.value)}
+                          onChange={(e) => {
+                            setAutonomousGoal(e.target.value);
+                            autonomousKey.current = null;
+                          }}
                         />
                       </label>
-                      <div className="autonomous-constraints">
-                        <label>
-                          可用分钟
-                          <input
-                            aria-label="可用分钟"
-                            type="number"
-                            min="1"
-                            max="1440"
-                            value={autonomousMinutes}
-                            onChange={(e) =>
-                              setAutonomousMinutes(e.target.value)
-                            }
-                          />
-                        </label>
-                        <label>
-                          预算上限
-                          <input
-                            aria-label="预算上限"
-                            type="number"
-                            min="0"
-                            max="100000"
-                            step="0.01"
-                            value={autonomousBudget}
-                            onChange={(e) =>
-                              setAutonomousBudget(e.target.value)
-                            }
-                          />
-                        </label>
-                      </div>
-                      <p>
-                        约束以这两个明确字段为准；修改目标里的时间或预算时，请同步修改字段。
-                      </p>
+                      <details>
+                        <summary>时间与预算设置</summary>
+                        <div className="autonomous-constraints">
+                          <label>
+                            可用分钟
+                            <input
+                              aria-label="可用分钟"
+                              type="number"
+                              min="1"
+                              max="1440"
+                              value={autonomousMinutes}
+                              onChange={(e) => (
+                                setAutonomousMinutes(e.target.value),
+                                (autonomousKey.current = null)
+                              )}
+                            />
+                          </label>
+                          <label>
+                            预算上限
+                            <input
+                              aria-label="预算上限"
+                              type="number"
+                              min="0"
+                              max="100000"
+                              step="0.01"
+                              value={autonomousBudget}
+                              onChange={(e) => (
+                                setAutonomousBudget(e.target.value),
+                                (autonomousKey.current = null)
+                              )}
+                            />
+                          </label>
+                        </div>
+                        <p>
+                          约束以这两个明确字段为准；修改目标里的时间或预算时，请同步修改字段。
+                        </p>
+                      </details>
                       <button
                         className="primary"
-                        disabled={busy}
+                        disabled={
+                          busy ||
+                          !!(
+                            liveBudget &&
+                            (liveBudget.runs >= liveBudget.max_runs ||
+                              liveBudget.requests >= liveBudget.max_requests)
+                          )
+                        }
                         type="submit"
                         aria-busy={busy}
                       >
                         <Compass size={17} aria-hidden="true" />
                         {busy ? "正在寻找灵感…" : "帮我找点灵感"}
                       </button>
+                      {busy && (
+                        <p role="status">
+                          正在等待本次执行结果，最多{requestLimit}
+                          次模型请求；尚未提供实时步骤推送。
+                        </p>
+                      )}
                     </form>
                   )}
+                  {autonomousRun && (
+                    <section
+                      className="panel"
+                      aria-label="本次自主探索结果"
+                      aria-live="polite"
+                    >
+                      <h3>
+                        {autonomousRun.mode === "live"
+                          ? "实时 Live 结果"
+                          : "Mock 模拟结果"}
+                      </h3>
+                      <p>
+                        {!autonomousRun.state.learning_card &&
+                          (autonomousRun.state.autonomous?.final?.direction ||
+                            autonomousRun.state.autonomous?.question ||
+                            (autonomousRun.status === "failed"
+                              ? "本次探索已停止，请查看执行记录。"
+                              : "暂时没有足够资料回答这个问题。"))}
+                      </p>
+                      <p>
+                        {autonomousStopNames[
+                          autonomousRun.state.autonomous?.stop_reason || ""
+                        ] ||
+                          autonomousStopNames[autonomousRun.error_type || ""] ||
+                          "本次探索已结束"}
+                      </p>
+                      <details>
+                        <summary>本次运行信息</summary>{" "}
+                        <p>
+                          模型：{autonomousRun.model_name} · 请求{" "}
+                          {autonomousRun.state.autonomous?.model_requests ?? 0}/
+                          {autonomousRun.state.autonomous?.request_limit ?? 3} ·
+                          Token{" "}
+                          {autonomousRun.state.autonomous?.usage
+                            ?.total_tokens ?? "未返回"}{" "}
+                          · 耗时 {autonomousRun.elapsed_ms ?? "未知"} ms
+                        </p>
+                      </details>
+                      <button
+                        className="secondary"
+                        onClick={() => openRun(autonomousRun)}
+                      >
+                        查看本次执行过程
+                      </button>
+                      <LearningResult
+                        run={autonomousRun}
+                        onContinue={startContinuation}
+                      />
+                    </section>
+                  )}
+                </section>
+              )}
+              {homeHelpOpen && (
+                <section
+                  className="panel home-help"
+                  id="home-help"
+                  aria-label="一点小建议"
+                >
+                  <h2>一点小建议</h2>
+
                   <p className="field-hint">
                     这里只按保存时间回看已有星星，没有分析你此刻的状态。
                   </p>
@@ -927,7 +1110,7 @@ export default function App() {
                       setHomeHelpOpen(false);
                       document
                         .querySelector<HTMLButtonElement>(
-                          '[aria-controls="home-help"]',
+                          '[aria-controls~="home-help"]',
                         )
                         ?.focus();
                     }}
@@ -1475,7 +1658,9 @@ export default function App() {
                       </div>
                       {direction === "knowledge" && (
                         <p className="field-hint" id="knowledge-boundary">
-                          目前星屿不联网，也不自动检索外部事实；可以帮你整理可验证的学习问题和路径，但不能保证直接给出经过核验的科学答案。
+                          {unifiedLive && webAvailable
+                            ? "可以直接提问，由 Agent 搜索公开资料；也可以提供材料。来源与结论仍需核实。"
+                            : "当前未启用联网知识检索；可以提供材料一起探索，来源与结论仍需核实。"}
                         </p>
                       )}
                     </fieldset>
@@ -1892,13 +2077,30 @@ export default function App() {
                           )?.title ?? "还没想好"}
                         </p>
                       )}
+                      <p>
+                        模型请求：
+                        {selectedRun.state.model_requests ??
+                          selectedRun.state.autonomous?.model_requests ??
+                          "未记录"}{" "}
+                        /{" "}
+                        {selectedRun.state.request_limit ??
+                          selectedRun.state.autonomous?.request_limit ??
+                          3}{" "}
+                        · Token：
+                        {selectedRun.state.usage?.total_tokens ??
+                          selectedRun.state.autonomous?.usage?.total_tokens ??
+                          "未返回"}
+                      </p>
                       {selectedRun.state.autonomous && (
                         <section className="panel" aria-label="自主探索结果">
                           <h3>
                             自主探索 ·{" "}
                             {selectedRun.mode === "mock"
                               ? "Mock 模拟决策"
-                              : "Live"}
+                              : historicalEvidence ||
+                                  selectedRun.state.evidence_source
+                                ? "历史 Live 证据 · 非本次实时调用"
+                                : "实时 Live"}
                           </h3>
                           <p>{selectedRun.state.autonomous.goal.text}</p>
                           <p>
@@ -1913,9 +2115,11 @@ export default function App() {
                           </p>
                           <p>
                             决策请求{" "}
-                            {selectedRun.state.autonomous.model_requests} / 3 ·
+                            {selectedRun.state.autonomous.model_requests} /{" "}
+                            {selectedRun.state.autonomous.request_limit ?? 3} ·
                             工具执行{" "}
-                            {selectedRun.state.autonomous.tool_executions} / 3
+                            {selectedRun.state.autonomous.tool_executions} /{" "}
+                            {selectedRun.state.autonomous.request_limit ?? 3}
                           </p>
                           <p>
                             Token usage：
@@ -1969,11 +2173,19 @@ export default function App() {
                               <small>
                                 {event.kind === "tool"
                                   ? "工具"
-                                  : event.kind === "decision"
-                                    ? "决策"
-                                    : "节点"}
+                                  : event.kind === "model"
+                                    ? "模型请求"
+                                    : event.kind === "decision"
+                                      ? "决策"
+                                      : "节点"}
                               </small>
                               <strong>{event.name}</strong>
+                              {event.model_tool_name && (
+                                <p className="field-hint">
+                                  模型提交协议：{event.model_tool_name}
+                                  ；执行操作：{event.name}
+                                </p>
+                              )}
                               {event.arguments !== undefined && (
                                 <small>
                                   参数：{JSON.stringify(event.arguments)}
@@ -2383,6 +2595,24 @@ export default function App() {
             ) : (
               <>
                 <StarDetails star={selectedStar} />
+                {selectedStar.status !== "archived" && (
+                  <button
+                    className="secondary"
+                    disabled={busy}
+                    onClick={() => {
+                      setAutonomousGoal(
+                        `想从「${selectedStar.title}」这颗星星出发，找一个今天可以靠近的方向。请先查阅这颗实际星星。`,
+                      );
+                      autonomousKey.current = null;
+                      setSelectedStar(null);
+                      setPage("home");
+                      setHomeHelpOpen(true);
+                    }}
+                  >
+                    从这颗星星探索
+                  </button>
+                )}
+
                 <button
                   className="primary"
                   data-edit-star
@@ -2436,13 +2666,33 @@ export default function App() {
           error={error}
         >
           <p className="field-hint">
-            来自运行 {continuation.run_id}。沿用原始用户材料，不会将上次 AI
-            的解释作为事实，也不会自动寻找新来源。
+            来自运行 {continuation.run_id}。
+            {continuation.request_type === "autonomous"
+              ? "沿用实际来源，可按需搜索新资料；不会将上次AI解释作为事实。"
+              : "沿用原始用户材料，不会将上次AI的解释作为事实，也不会自动寻找新来源。"}
           </p>
           <form
             onSubmit={(e) => {
               e.preventDefault();
               act(async () => {
+                if (continuation.request_type === "autonomous") {
+                  const next = await api<Run>(
+                    "/agent/autonomous",
+                    "POST",
+                    {
+                      text: continuationQuestion.trim(),
+                      parent_run_id: continuation.run_id,
+                      available_minutes:
+                        continuation.state.request.available_minutes,
+                      budget: continuation.state.request.budget,
+                    },
+                    crypto.randomUUID(),
+                  );
+                  setAutonomousRun(next);
+                  setContinuation(null);
+                  setPage("home");
+                  return;
+                }
                 await generate({
                   request_type: "explore",
                   exploration_direction: "knowledge",
@@ -2772,12 +3022,39 @@ export function LearningResult({
       </button>
     ) : null;
   }
-  if (card.source_kind !== "user_supplied_unverified") return null;
+  if (
+    !["user_supplied_unverified", "external_retrieved_unverified"].includes(
+      card.source_kind,
+    )
+  )
+    return null;
   return (
     <section className="panel learning-card" aria-label="基于材料的知识微探索">
-      <h3>从材料中发现</h3>
-      <p className="learning-takeaway">{card.takeaway}</p>
-      <p className="learning-relevance">{card.interest_relevance}</p>
+      <h3>
+        {card.source_kind === "external_retrieved_unverified"
+          ? "从公开资料中发现"
+          : "从材料中发现"}
+      </h3>
+      <div className="learning-takeaway">
+        {card.takeaway
+          .split(/\n\s*\n|\n(?=## )/)
+          .filter(Boolean)
+          .map((part, i) =>
+            part.startsWith("## ") ? (
+              <div key={i}>
+                <h4>{part.slice(3).split("\n")[0]}</h4>
+                {part.includes("\n") && (
+                  <p>{part.split("\n").slice(1).join("\n")}</p>
+                )}
+              </div>
+            ) : (
+              <p key={i}>{part}</p>
+            ),
+          )}
+      </div>
+      {run.state.autonomous?.final?.star_ids.length ? (
+        <p className="learning-relevance">{card.interest_relevance}</p>
+      ) : null}
       {card.discovery && (
         <div className="learning-discovery">
           <p>{card.discovery.question}</p>
@@ -2811,12 +3088,62 @@ export function LearningResult({
         )}
       </div>
       <p className="field-hint learning-source">
-        来源：{card.source_label || "本次粘贴材料"} · 用户提供，未经独立核实
+        来源：{card.source_label || "本次粘贴材料"} ·{" "}
+        {card.source_kind === "external_retrieved_unverified"
+          ? "联网检索，未经独立核实"
+          : "用户提供，未经独立核实"}
       </p>
+      {!!run.state.citations?.length && (
+        <ul className="learning-source">
+          {[...new Set(run.state.citations.map((ref) => ref.source_id))].map(
+            (id) => {
+              const ref = run.state.citations!.find(
+                (ref) => ref.source_id === id,
+              )!;
+              return (
+                <li key={id}>
+                  <a href={ref.url} target="_blank" rel="noreferrer">
+                    {ref.title}
+                  </a>
+                  {ref.source_note && <p>{ref.source_note}</p>}
+                </li>
+              );
+            },
+          )}
+        </ul>
+      )}
       <details className="learning-details">
         <summary>查看原文与说明</summary>
-        <h4>原文依据</h4>
-        <blockquote>{card.evidence_quote}</blockquote>
+        {run.state.citations?.length ? (
+          [...new Set(run.state.citations.map((ref) => ref.source_id))].map(
+            (id) => {
+              const refs = run.state.citations!.filter(
+                (ref) => ref.source_id === id,
+              );
+              return (
+                <div key={id}>
+                  <h4>{refs[0].title}</h4>
+                  <p>
+                    {refs[0].text_kind === "search_summary"
+                      ? "搜索摘要"
+                      : "来源原文节选"}
+                    ，与中文解释分开保留。
+                  </p>
+                  {[...new Set(refs.map((ref) => ref.quote))].map(
+                    (quote, i) => (
+                      <blockquote key={i}>{quote}</blockquote>
+                    ),
+                  )}
+                </div>
+              );
+            },
+          )
+        ) : (
+          <>
+            <h4>原文依据</h4>
+            <blockquote>{card.evidence_quote}</blockquote>
+          </>
+        )}
         <h4>关键未知与限制</h4>
         <ul>
           {card.uncertainties.map((item, i) => (
@@ -2824,8 +3151,9 @@ export function LearningResult({
           ))}
         </ul>
         <p className="field-hint">
-          仅校验引用与所贴原文匹配；不证明解释正确或材料真实。来源名称与 URL
-          均为用户填写，产品未自动访问或验证粘贴内容。
+          {card.source_kind === "external_retrieved_unverified"
+            ? "来源由搜索服务实际返回，引用与已读文本逐字匹配；可能仅为摘要或节选，不等于全文，也不证明解释或科学事实已核实。"
+            : "仅校验引用与所贴原文匹配；不证明解释正确或材料真实。来源名称与URL均为用户填写，产品未自动访问或验证粘贴内容。"}
         </p>
         <p className="field-hint">
           卡片仅随本次运行保存。批准体验不会将卡片存入体验手记。

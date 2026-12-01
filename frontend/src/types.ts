@@ -57,7 +57,7 @@ export interface LearningCard {
   interest_relevance: string;
   follow_up_question: string;
   uncertainties: string[];
-  source_kind: "user_supplied_unverified";
+  source_kind: "user_supplied_unverified" | "external_retrieved_unverified";
   source_label: string | null;
   source_url: string | null;
 }
@@ -88,11 +88,29 @@ export interface Run {
     name: string;
     status: string;
     elapsed_ms: number;
+    model_tool_name?: string;
     arguments?: unknown;
     result?: unknown;
     usage?: unknown;
   }[];
   state: {
+    evidence_source?: string;
+    model_requests?: number;
+    request_limit?: number;
+    usage?: {
+      input_tokens: number;
+      output_tokens: number;
+      total_tokens: number;
+    } | null;
+    citations?: {
+      source_note?: string | null;
+      source_id: string;
+      quote: string;
+      url: string;
+      title: string;
+      text_kind: string;
+    }[];
+    search_usage?: { searches: number; extracts: number; credits: number };
     autonomous?: {
       goal: { text: string };
       constraints: {
@@ -103,9 +121,14 @@ export interface Run {
         unverified_constraints?: string[];
       };
       evidence: { star_id: string; title: string }[];
+      request_limit?: number;
       model_requests: number;
       tool_executions: number;
-      usage: unknown;
+      usage: {
+        input_tokens: number;
+        output_tokens: number;
+        total_tokens: number;
+      } | null;
       final: { direction: string; star_ids: string[] } | null;
       question?: string;
       stop_reason: string;

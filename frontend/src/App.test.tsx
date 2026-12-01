@@ -178,7 +178,11 @@ describe("后端数据与操作边界", () => {
     expect(
       screen.getByRole("region", { name: "一点小建议" }),
     ).toHaveTextContent("还没有正式保存的星星");
-    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(
+      within(screen.getByRole("region", { name: "一点小建议" })).queryByRole(
+        "textbox",
+      ),
+    ).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "先放一放" }));
     expect(help).toHaveFocus();
     expect(help).toHaveAttribute("aria-expanded", "false");
@@ -786,9 +790,7 @@ describe("AGENT-004-A 期望收获契约", () => {
     fireEvent.click(screen.getByRole("radio", { name: new RegExp(label) }));
     expect(mockedApi.mock.calls.length).toBe(before);
     if (direction === "knowledge")
-      expect(
-        screen.getByText(/不能保证直接给出经过核验的科学答案/),
-      ).toBeInTheDocument();
+      expect(screen.getByText(/当前未启用联网知识检索/)).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("今天想靠近哪份好奇？"), {
       target: { value: "海洋" },
     });
@@ -979,3 +981,72 @@ it.each(["succeeded", "awaiting_decision", "failed", "decided"])(
     }
   },
 );
+
+it("实时Live额度用完给出明确提示并禁用提交，其他生成仍Mock", async () => {
+  backend();
+  const original = mockedApi.getMockImplementation()!;
+  mockedApi.mockImplementation(async (...args) =>
+    args[0] === "/health"
+      ? {
+          mock_mode: true,
+          autonomous_mode: "live",
+          live_budget: { runs: 3, max_runs: 3, requests: 9, max_requests: 9 },
+        }
+      : original(...args),
+  );
+  render(<App />);
+  await screen.findByRole("button", { name: "今天想找点灵感" });
+  fireEvent.click(screen.getByRole("button", { name: "今天想找点灵感" }));
+  fireEvent.click(screen.getByText("额度与技术说明"));
+  await screen.findByText("实时 Live · Qwen");
+  expect(
+    screen.getByText(/本次启动额度已用完，已停止真实模型调用/),
+  ).toBeVisible();
+  expect(screen.getByRole("button", { name: "帮我找点灵感" })).toBeDisabled();
+  expect(screen.getByText("Mock 模式 · 规则生成")).toBeVisible();
+  expect(
+    mockedApi.mock.calls.every(([, method]) => !method || method === "GET"),
+  ).toBe(true);
+});
+
+it("外部知识卡片展示真实来源与节选说明，保留接续入口", () => {
+  const next = vi.fn();
+  const run = {
+    run_id: "rag-ui",
+    request_type: "autonomous",
+    state: {
+      request: { text: "公开问题" },
+      learning_card: {
+        takeaway: "公开资料解释。",
+        interest_relevance: "兴趣联系属于推断。",
+        follow_up_question: "还想了解什么？",
+        evidence_quote: "Actual excerpt.",
+        uncertainties: ["未独立核实"],
+        source_kind: "external_retrieved_unverified",
+        source_label: "Public source",
+        source_url: "https://example.org/source",
+      },
+      citations: [
+        {
+          source_id: "src-actual",
+          quote: "Actual excerpt.",
+          url: "https://example.org/source",
+          title: "Public source",
+          text_kind: "search_summary",
+        },
+      ],
+    },
+  } as Run;
+  const { container } = render(<LearningResult run={run} onContinue={next} />);
+  expect(screen.getByText("从公开资料中发现")).toBeVisible();
+  expect(screen.getByText("公开资料解释。")).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "接着探索" }));
+  expect(next).toHaveBeenCalledWith(run);
+  container.querySelector("details")!.open = true;
+  expect(screen.getByRole("link", { name: "Public source" })).toHaveAttribute(
+    "href",
+    "https://example.org/source",
+  );
+  expect(screen.getByText(/搜索摘要/)).toBeVisible();
+  expect(screen.getByText(/不等于全文/)).toBeVisible();
+});

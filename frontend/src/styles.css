@@ -1774,3 +1774,13 @@ nav button {
   padding: 0.5rem 0;
   line-height: 1.8;
 }
+
+/* Long Live usage metadata stays readable in the existing mobile trace. */
+.timeline li > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.timeline small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

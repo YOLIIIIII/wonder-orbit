@@ -549,7 +549,7 @@ describe("UX-002 真实结果衔接", () => {
         name: type === "collect" ? "本次收集结果" : "本次探索结果",
       });
       expect(result).toHaveAttribute("id", type + "-result-pending-run");
-      expect(result).toHaveFocus();
+      await waitFor(() => expect(result).toHaveFocus());
       expect(
         mockedApi.mock.calls.filter(([, method]) => method === "POST"),
       ).toHaveLength(0);
