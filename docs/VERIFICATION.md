@@ -2491,3 +2491,16 @@ Playwright项目已有浏览器，无安装。独立前端5174→API8010，未�
 仍未完成：修复后全部新联网场景完整验收、长期知识质量、Embedding/语义检索、完整PG/Compose环境验收。独立PG CI即使通过，也不代表完整数据库运行环境或Compose验收。M3继续，现有P1 UX-003/INFRA-001/002/EVAL-001与其他未完成/deferred维持；本轮完成后停止，不开启新开发或实验。
 
 为什么用户需要：把已认可的可运行本地版本转成可追溯、可拉取的开发基线，并提供准确的模式与启动说明。Agent系统价值：交付既有自主决策、受控检索/来源/预算/足迹链路，不新增模型能力。学到：技术成功、引用匹配、用户阶段认可和长期知识质量是不同证据；交付还需配置/依赖/验证脚本与公开证据完整，不能靠本机缓存或历史测试替代远程验收。
+
+
+### 远程真实结果与阶段交付提交
+
+正常分组提交并推送origin/main（无force）：
+
+- d2f4fd55926879966b466eae4f1886d5855da34d：后端/工具/RAG/预算、启动器、配置示例及测试；httpx现有版本提升为运行时直接依赖。
+- 78f1af212855ffa866b4413f60d268fe843aaa34：前端现有首页与知识呈现、类型、回归及浏览器验证入口。
+- 8c3d46cdcd71070efd064d0e368c5aa2008592f2：阶段认可、当前README、导航/待办/真实公开证据与全部成功/失败截图。
+
+[GitHub Actions 46671354036](https://github.com/YOLIIIIII/wonder-orbit/actions/runs/46671354036) 对head 8c3d46cdcd71070efd064d0e368c5aa2008592f2的push执行，backend/frontend均success。经GitHub连接器读取job步骤及日志，实际后端605 passed/1 skipped/1 warning（10.65s）；随后单独配置TEST_POSTGRES_URL执行 `uv run pytest backend/tests/test_postgres.py --override-ini addopts=`：**1 passed**，不是skip。PostgreSQL16服务、迁移、alembic check、Ruff均通过；frontend npm ci、format/lint/typecheck、98 tests与build均通过。连接器没有按push分支列运行入口，所以仅发现run ID使用GitHub只读REST API，job步骤/日志用连接器核实；没有调用Qwen/Tavily。
+
+首推后git status --porcelain为空，HEAD与origin/main差异0/0；历史evals、开发账本与原证据哈希不变。.env、数据库、.cache与其他运行缓存未提交。仅停止本轮8012/5176临时Mock检查服务，用户既有服务未动。本追加只归档已完成CI结果，不修改业务代码；最终文档提交的远程检查以交付报告所列最新CI为准，不再为了自引用反复追加提交。
