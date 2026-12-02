@@ -130,6 +130,14 @@ def run_autonomous(goal, session, key, payload=None):
         raise HTTPException(
             409, "Live 配置缺失或未启用，请使用 scripts/demo.ps1 -Live；不会回退模拟"
         ) from exc
+    if goal.exploration_mode == "star" and not goal.selected_star_id:
+        raise HTTPException(422, "从星星探索需要选择真实Star")
+    if goal.exploration_mode in {"free", "inspiration"} and goal.selected_star_id:
+        raise HTTPException(422, "探索方式与选星不一致")
+    if goal.selected_star_id:
+        selected = require(session, Star, goal.selected_star_id)
+        if selected.status == "archived":
+            raise HTTPException(422, "归档星星不能用于探索")
     context_sources = None
     if goal.parent_run_id:
         parent = require(session, AgentRun, goal.parent_run_id)
@@ -141,6 +149,14 @@ def run_autonomous(goal, session, key, payload=None):
             or not parent.state.get("external_sources")
         ):
             raise HTTPException(409, "只能从有实际来源的原始知识结果接续一次")
+        previous = parent.state["request"]
+        if goal.selected_star_id and goal.selected_star_id != previous.get("selected_star_id"):
+            raise HTTPException(422, "接续不能替换原Star")
+        goal = goal.model_copy(
+            update={
+                k: previous.get(k) for k in ("selected_star_id", "exploration_mode", "exploration_direction")
+            }
+        )
         context_sources = parent.state["external_sources"]
     with autonomous_lock:
         run, fresh = begin_run(session, "autonomous", payload or goal.model_dump(), key)
@@ -154,7 +170,7 @@ def run_autonomous(goal, session, key, payload=None):
             if config.live_mode:
                 from .live_budget import ProductClient, available_product_requests
 
-                request_limit = available_product_requests(config)
+                request_limit = min(config.agent_max_requests, available_product_requests(config))
                 if request_limit < (2 if context_sources else 3):
                     raise BudgetExhausted("insufficient_request_budget")
                 run.state = {**run.state, "request_limit": request_limit}
@@ -343,21 +359,33 @@ def resolve_continuation(session, request):
         raise HTTPException(409, "仅支持从原始知识结果接续一次")
     if request.learning_source is not None and request.learning_source != previous.learning_source:
         raise HTTPException(422, "接续材料必须来自原始运行，不能替换")
+    if request.selected_star_id and request.selected_star_id != previous.selected_star_id:
+        raise HTTPException(422, "接续不能替换原Star")
     # Only original user material crosses the boundary; never the model's card.
     return AgentRequest.model_validate(
         {
             **request.model_dump(mode="json"),
             "learning_source": previous.learning_source.model_dump(mode="json"),
+            "selected_star_id": previous.selected_star_id,
+            "exploration_mode": previous.exploration_mode,
         }
     )
 
 
 @app.post("/api/agent/runs", status_code=201)
 def create_run(request: AgentRequest, session: DB, key: Key = None):
+    if request.selected_star_id:
+        selected = require(session, Star, request.selected_star_id)
+        if selected.status == "archived":
+            raise HTTPException(422, "归档星星不能用于探索")
+    if request.exploration_mode == "star" and not request.selected_star_id:
+        raise HTTPException(422, "请选择真实Star")
+    if request.exploration_mode in {"free", "inspiration"} and request.selected_star_id:
+        raise HTTPException(422, "探索方式与选星不一致")
     if (
         settings().live_mode
         and request.request_type == "explore"
-        and request.exploration_direction == "knowledge"
+        and (request.exploration_direction == "knowledge" or request.exploration_mode == "inspiration")
         and request.learning_source is None
         and request.parent_run_id is None
     ):
@@ -366,6 +394,9 @@ def create_run(request: AgentRequest, session: DB, key: Key = None):
         return run_autonomous(
             ExploreGoal(
                 text=request.text,
+                selected_star_id=request.selected_star_id,
+                exploration_mode=request.exploration_mode,
+                exploration_direction=request.exploration_direction,
                 available_minutes=request.available_minutes,
                 budget=request.budget,
                 energy_level=request.energy_level,

@@ -10,7 +10,8 @@ BATCH_PATH = Path(__file__).resolve().parents[2] / ".cache/live-development-2026
 
 
 class DevelopmentBudget:
-    def __init__(self, path=None):
+    def __init__(self, path=None, request_limit=60, token_limit=50000):
+        self.request_limit, self.token_limit = request_limit, token_limit
         self.path = Path(path or BATCH_PATH)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
@@ -26,7 +27,8 @@ class DevelopmentBudget:
             db.execute("BEGIN IMMEDIATE")
             count = db.execute("SELECT COUNT(*) FROM attempts").fetchone()[0]
             per_run = db.execute("SELECT COUNT(*) FROM attempts WHERE run_id=?", (run_id,)).fetchone()[0]
-            if count >= 60 or per_run >= 5:
+            tokens = db.execute("SELECT COALESCE(SUM(total_tokens),0) FROM attempts").fetchone()[0]
+            if count >= self.request_limit or per_run >= 5 or tokens >= self.token_limit:
                 raise BudgetExhausted("development_batch_or_run_limit")
             return db.execute(
                 "INSERT INTO attempts(run_id,status) VALUES (?, 'unknown')", (run_id,)
@@ -49,9 +51,10 @@ class DevelopmentBudget:
                 "SELECT COUNT(*),SUM(input_tokens),SUM(output_tokens),SUM(total_tokens),SUM(CASE WHEN total_tokens IS NULL THEN 1 ELSE 0 END) FROM attempts"
             ).fetchone()
         return dict(
-            limit=60,
+            limit=self.request_limit,
+            token_limit=self.token_limit,
             requests=row[0],
-            remaining=60 - row[0],
+            remaining=max(0, self.request_limit - row[0]) if (row[3] or 0) < self.token_limit else 0,
             input_tokens=row[1] or 0,
             output_tokens=row[2] or 0,
             total_tokens=row[3] or 0,
@@ -69,7 +72,11 @@ def development_budget(config):
     if not getattr(config, "live_development_batch", False):
         return None
     batch = getattr(config, "live_batch_id", None)
-    return DevelopmentBudget(BATCH_PATH.parent.parent / batch / "budget.sqlite3" if batch else None)
+    return DevelopmentBudget(
+        BATCH_PATH.parent.parent / batch / "budget.sqlite3" if batch else None,
+        getattr(config, "live_batch_request_limit", 60),
+        getattr(config, "live_batch_token_limit", 50000),
+    )
 
 
 def available_product_requests(config):

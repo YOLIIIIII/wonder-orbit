@@ -10,6 +10,7 @@ class AgentState(TypedDict, total=False):
     request: dict
     related_stars: list[dict]
     star_details: list[dict]
+    selected_context: list[dict]
     preferences: dict
     draft: dict
     proposals: list[dict]
@@ -107,6 +108,12 @@ class Workflow:
             # The API validated this relationship before reserving a new Run.
             parent = self.session.get(AgentRun, parent_id)
             query = parent.state["request"]["text"]
+        if sid := state["request"].get("selected_star_id"):
+            detail = self.tools.call("get_star_details", {"star_id": sid})
+            star = {**detail, "star_id": sid, "score": 1, "match_basis": ["用户选择"]}
+            return {"related_stars": [star], "star_details": [detail], "selected_context": [detail]}
+        if state["request"].get("exploration_mode") == "free":
+            return {"related_stars": [], "star_details": []}
         stars = self.tools.call("search_stars", {"query": query})
         details = [self.tools.call("get_star_details", {"star_id": star["star_id"]}) for star in stars[:3]]
         return {"related_stars": stars, "star_details": details}

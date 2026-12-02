@@ -89,6 +89,8 @@ class LearningCard(StrictModel):
 
 
 class AgentRequest(StrictModel):
+    selected_star_id: str | None = Field(default=None, min_length=1, max_length=36)
+    exploration_mode: Literal["star", "inspiration", "free"] | None = None
     parent_run_id: str | None = Field(default=None, min_length=1, max_length=100)
     learning_source: LearningSource | None = None
     exploration_direction: ExplorationDirection | None = None
@@ -102,6 +104,8 @@ class AgentRequest(StrictModel):
 
     @model_validator(mode="after")
     def explore_only(self):
+        if self.request_type != "explore" and (self.selected_star_id or self.exploration_mode):
+            raise ValueError("选星与探索方式仅适用于Explore")
         if self.parent_run_id is not None and (
             self.request_type != "explore" or self.exploration_direction != "knowledge"
         ):
@@ -118,6 +122,9 @@ class AgentRequest(StrictModel):
     def compatible_payload(self, handler):
         # 仅省略新增的空方向，保留旧字段默认值、历史 payload 与幂等哈希语义。
         data = handler(self)
+        for key in ("selected_star_id", "exploration_mode"):
+            if getattr(self, key) is None:
+                data.pop(key, None)
         if self.parent_run_id is None:
             data.pop("parent_run_id", None)
         if self.learning_source is None:
