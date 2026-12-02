@@ -47,6 +47,8 @@ class ToolRegistry:
                 raise HTTPException(403, "正式写入需要用户明确批准")
             result = handler(parsed)
             event["status"] = "succeeded"
+            if name == "search_stars":
+                event["retrieval"] = self.last_retrieval
             return result
         except Exception:
             event["status"] = "failed"
@@ -56,7 +58,10 @@ class ToolRegistry:
             self.run.events = [*self.run.events, event]
 
     def search_stars(self, args):
-        return search(self.session, args.query, args.category, args.include_archived)
+        self.last_retrieval = {}
+        return search(
+            self.session, args.query, args.category, args.include_archived, diagnostics=self.last_retrieval
+        )
 
     def get_star_details(self, args):
         star = self.session.get(Star, args.star_id)
@@ -82,7 +87,10 @@ class ToolRegistry:
         errors = []
         if not set(proposal.based_on_star_ids).issubset(args.allowed_ids):
             errors.append("引用了未检索到的星星")
-        if any(not self.session.get(Star, sid) for sid in proposal.based_on_star_ids):
+        if any(
+            not (star := self.session.get(Star, sid)) or star.status == "archived"
+            for sid in proposal.based_on_star_ids
+        ):
             errors.append("引用的星星已不存在")
         errors.extend(quest_constraint_errors(proposal, request, pref))
         return {"valid": not errors, "errors": errors}

@@ -7,12 +7,15 @@ from pydantic import Field
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
     database_url: str = "postgresql+psycopg://wonder:wonder@localhost:5432/wonder"
+    semantic_enabled: bool = True
+    embedding_model_dir: str = ".cache/embedding/multilingual-e5-small"
     agent_max_requests: int = Field(default=5, ge=2, le=5)
     agent_context_max_chars: int = Field(default=26000, ge=4000, le=100000)
     live_batch_request_limit: int = Field(default=60, ge=1, le=60)
     live_batch_token_limit: int = Field(default=50000, ge=1)
     live_mode: bool = False
     live_development_batch: bool = False
+    live_product_ledger: bool = False
     live_batch_id: str = Field(default="", pattern=r"^[a-zA-Z0-9_-]{0,64}$")
     search_batch_requests: int = Field(default=20, ge=1, le=20)
     search_batch_credits: int = Field(default=40, ge=2, le=40)

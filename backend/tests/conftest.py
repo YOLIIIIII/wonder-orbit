@@ -4,6 +4,7 @@ import os
 
 os.environ["DATABASE_URL"] = "sqlite:///./.cache/test-import.db"
 os.environ["MOCK_MODE"] = "true"
+os.environ["SEMANTIC_ENABLED"] = "false"
 os.environ["LIVE_MODE"] = "false"
 os.environ["AUTONOMOUS_LIVE"] = "false"
 os.environ["LIVE_DEVELOPMENT_BATCH"] = "false"
