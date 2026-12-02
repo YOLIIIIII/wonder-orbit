@@ -774,8 +774,31 @@ foreach ($scriptFile in @('scripts/dev.ps1', 'scripts/web.ps1')) {
 
 接续沿用一次父Run边界：服务端继承原Star/方式/方向与原用户材料或原外部来源，拒绝替换Star；不把旧模型解释当新证据、不改父Run。Workflow自由方式不强制检索个人Star、不自动收藏；模型仍可在自主知识链按需查相关兴趣，不能凭相似标题替换选星。
 
-PhaseDecisionClient按RUN_CONTROL绑定必要工具：初始无来源不发送知识生成Schema、无观察不提供详情工具，灵感任务只提供兴趣工具与兴趣终态；具体Star和工具顺序仍由模型决定。搜索工作摘要≤500字符，已读片段仅取正文前3000字符生成定位；完整原文/工具结果保持审计，AIMessage与ToolMessage配对保留。可配置AGENT_CONTEXT_MAX_CHARS（默认26000，含消息与契约字符，非精确Token计数）、AGENT_MAX_REQUESTS（默认5，上限5）；持久开发账本支持LIVE_BATCH_REQUEST_LIMIT及LIVE_BATCH_TOKEN_LIMIT（默认50000，实际usage达到后停止新预扣；在途可越阈值）。SDK仍零自动重试。
+PhaseDecisionClient按RUN_CONTROL绑定必要工具：初始无来源不发送知识生成Schema、无观察不提供详情工具，灵感任务只提供兴趣工具与兴趣终态；具体Star和工具顺序仍由模型决定。搜索工作摘要≤500字符，已读片段按可选focus选择原文段落，文本总长≤3000字符并保留原始定位；完整原文/工具结果保持审计，AIMessage与ToolMessage配对保留。可配置AGENT_CONTEXT_MAX_CHARS（默认26000，含消息与契约字符，非精确Token计数）、AGENT_MAX_REQUESTS（默认5，上限5）；持久开发账本支持LIVE_BATCH_REQUEST_LIMIT及LIVE_BATCH_TOKEN_LIMIT（默认50000，实际usage达到后停止新预扣；在途可越阈值）。SDK仍零自动重试。
 
 本轮运行使用独立corefix-20261202账本，Live隔离库.cache/live-demo/session-corefix-20261202.db；本地会话启动脚本.cache/corefix-20261202/serve2.py（8015）及preview.config.mjs（5178）只用于本轮。剩余1请求不足新知识链，不能重置账本。零调用Mock体验使用独立.cache/corefix-20261202/mock.db、mock.py（8016）和mock.config.mjs（5179）。现有README标准启动命令保留；这些缓存会话不是新生产部署入口。
 
 回归：backend/tests/test_core_exploration.py覆盖三方式、选星上下文/零伪检索、拒绝归档/无效/冲突、读取与活动约束区分、接续不替换及父Run不变、Token阈值；frontend/src/coreExploration.test.ts与App.test.tsx覆盖新旧澄清、选星免主题和明确新Run提交。真实与离线边界见[本轮实证](VERIFICATION.md#corefix-20261202)。
+
+
+## 2026-12-02 本地Embedding与证据选择（RETR-001 / AGENT-010）
+
+- [semantic.py](../backend/app/semantic.py)：固定版本E5 INT8/ONNX CPU/本地SHA256校验、tokenizer、attention-mask mean pooling、384维归一化、长字段450字符/400步长分块；按SQLAlchemy Engine隔离的内容哈希内存索引，锁内完整刷新后发布，无数据库写入。首次检索即完成当前已有Star初始化，重启重建。
+- [retrieval.py](../backend/app/retrieval.py)：先查当前真实Star/类别/归档→编码/内容哈希复用→关键词与向量混排→显式类别与QuestStar关联的实际Reflection小幅调整；异常降级关键词。所有结果ID来自本次数据库查询。`/api/search`保持列表，新字段retrieval_mode/semantic_score/fallback_reason兼容旧UI。ToolRegistry与自主图search_stars复用；product ToolMessage用matches/retrieval保留零结果降级原因，旧非product观察数组保持兼容；browse_stars/get_star_details与显式selected_context链保持。
+- [rag.py](../backend/app/rag.py)：ReadSource可选focus，以原文词匹配选取总长≤3000字符段落，保留原source/passages ID与偏移；无focus按原文顺序。搜索摘要需真正extract后才能read，空正文拒绝。不是语义事实核查器；Prompt要求关键事实贴实际已读引文，证据不足缩小内容。
+- [prepare_embedding.py](../scripts/prepare_embedding.py)：唯一显式模型下载入口（官方或显式镜像、固定revision/字节/hash、临时文件校验后替换），无自动下载、无第三方推理API。`uv sync --extra semantic --frozen`安装可选ONNX/tokenizers/numpy依赖。
+- [verify_semantic.py](../scripts/verify_semantic.py)只用内存合成库输出关键词/同义/英文/无关查询对照；[test_semantic.py](../backend/tests/test_semantic.py)验证真实本地编码、缓存/新增/编辑/回滚/删除/归档、降级、偏好与精确段落。没有模型素材的环境明确skip真实编码集成检查，普通回归保持禁用Embedding以隔离网络/素材依赖。
+- 本轮隔离Live：`.cache/closing-20261202/serve.py`（8020）、`preview.config.mjs`（5180），专用`.cache/live-demo/session-closing-20261202.db`和持久预算。新窗口Qwen12/Run5/50000Token、Tavily3/6Credits，不能通过重启恢复额度；体验与实际调用结果见VERIFICATION。
+
+## 2026-12-03 核心探索整合调用链
+
+- `App.tsx`的统一`beginExploration`清理旧表单并携带真实选星；灵感卡片仅预填、明确提交才Run，确认/反馈后通过Quest真实关联回到选星。
+- 新[StarHistory.tsx](../frontend/src/StarHistory.tsx)读取`GET /api/stars/{id}/history`；新[exploration_history.py](../backend/app/exploration_history.py)从最近200条AgentRun真实ID及QuestStar/Reflection读取最多4条讨论+3条体验，供UI与模型短上下文；旧AI解释不作外部证据。不改数据库结构。
+- `main.py`将有mode的现代无材料Explore路由自主图（可一次直接完成），旧无mode活动/自带材料/旧接续保留Workflow。`rag.py`分知识、待审批activity与无Star纯creative_response；`autonomous.py`按阶段裁剪Schema、实际来源校验；活动持久化仍走用户decision与规则二次校验。
+- 新[core_demo.py](../scripts/core_demo.py)固定公开库与integration-20261203持久预算，8030；前端本机5190配置/源码导航及全部局限见[交付](CORE_EXPLORATION_DELIVERY.md)。新[e2e/core-integration.mjs](../frontend/e2e/core-integration.mjs)显式Live opt-in；默认拒绝重复运行已消耗批次，恢复开关只继续原账本，不能获取新额度。
+
+## 2026-12-03 Live收尾入口与契约
+
+[explore_demo.py](../scripts/explore_demo.py)是常规本地启动入口：live8000/5173、mock8041/5193、development或evidence8040/5194；--web使用vite.config.ts的WONDER_API_TARGET代理。只初始化隔离合成库，启动不请求模型。seed_demo.py仅额外允许精确Mock路径。live_budget.py对live_product_ledger使用session-product独立持久账本（20请求/50000Token），main健康响应放product_session，与开发development_batch分开；Tavily按同合成库名独立持久计量。开发closure-20261203额度已停。
+
+自主图原生arguments anyOf包含各动作契约及根$defs，仍由实际action的Pydantic与阶段白名单验证；知识已读/灵感观察后缩权限，最终请求按允许结果类型缩Schema。original_text/interest_reason与结构化描述分开；送模历史仅少量标题/反馈，原审计保留，不传旧长回答。StarHistory使用真实时间与短标题。只读[e2e/closure-view.mjs](../frontend/e2e/closure-view.mjs)拦截非GET，复核3入口/双尺寸，不发起生成。最新契约Live缺口见[交付](CORE_EXPLORATION_DELIVERY.md)，没有新表或迁移。

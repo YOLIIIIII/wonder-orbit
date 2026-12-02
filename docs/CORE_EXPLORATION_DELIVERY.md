@@ -1,0 +1,148 @@
+# Live MVP 收尾阶段交付 · 2026-12-03
+
+仍为M3穿插M2，**本轮不是完整MVP验收通过**。保留原未提交Embedding与整合成果；旧记录在下方，不修改失败历史。任务状态只看[Backlog](PRODUCT_BACKLOG.md)。
+
+## 现在可体验
+
+- [普通Live](http://127.0.0.1:5173)：API8000，公开合成`session-product.db`。独立持久20请求/50000Token停止线，单Run最多5，零重试；搜索5请求/10Credits。仅用户主动生成消耗额度。本轮开发从未用此会话采样，初始0请求。重启不补模型/搜索额度，不修改.env。
+- [零费用Mock](http://127.0.0.1:5193)：API8041，独立`session-mock.db`，不调用供应商。
+- [开发结果与足迹](http://127.0.0.1:5194)：API8040，`session-closure-20261203.db`。本批模型额度已停止；仅查看历史不收费。不可重开或借用普通Live做开发采样。
+
+项目根目录启动，后端和前端各一个终端；本机已启动，重开前停止对应端口旧进程：
+
+```powershell
+Set-Location D:\Projects\wonder-orbit
+.venv/Scripts/python.exe scripts/explore_demo.py --mode live
+# 另一终端
+.venv/Scripts/python.exe scripts/explore_demo.py --mode live --web
+```
+
+Mock将两处`live`换成`mock`；开发结果两处换成`evidence`。`development`是本批开发入口，沿用同一已耗尽账本，不会重置。常规源代码入口不依赖.cache专用脚本；需现有本地凭据及已安装依赖，前端使用项目Node22。
+
+## 实际改动
+
+卡片主入口、关键词/混合搜索保留；移除重复方式下拉，三种入口只保留一套，名称选择折叠作无障碍备选。选星后明确选填问题、保留四方向及折叠条件，卡片区域限高；默认灰色工具按钮统一配色。历史改短标题、真实时间、摘要和详情入口，区分知识与讨论/体验反馈，不以旧AI内容作为科学证据。
+
+Agent先理解original_text、interest_reason、明确目标与条件，不按主题类别路由；短提示替换冗长知识指令，少量历史只送类别/标题/反馈，灵感观察后不再重复详情。多动作工具参数从描述文字转成原生Schema；已读知识小契约仍要求citations。零预算活动契约显式要求0费用；服务端仍严校验，未知费用不能自动补0。最后只剩一次请求时按可用结果收缩终态，不再给活动暴露知识字段。最后这两项契约修订仅离线验过，不能宣称Live稳定。
+
+## 真实结果与消耗
+
+[本批完整公开结果](evidence/closure-20261203.json)，包含所有失败。合计Qwen **20请求，43782输入+6729输出=50511Token**；Tavily **2 Search/2Credits，0 Extract**。最后在途响应越过50000停止线；0未知usage，零自动重试。未估算货币费用。
+
+| 场景 | 实际结果 | 模型请求 / Token |
+| --- | --- | --- |
+| Collect → 用户确认保存 | 合成窗边聆听输入，真实草稿和Star保存成功 | 1 / 1404 |
+| 从该Star默认探索 | 首轮未知费用不满足零预算、后续漏rationale，均拒收 | 1/2690；1/2825；1/2711 |
+| 无Star自由创作 | 直接给旧唱片店与星星的故事，无Quest | 1 / 2269 |
+| 档案灵感 | 初轮3请求6477；缩工具后2请求3783，后者185字，仍略超目标且含比较/推断 | 3/6477；2/3783 |
+| 灵感接续 | 首轮漏活动字段失败；后续直接给创意脚本，仍偏活动说明且含未验证泛化 | 1/2927；1/2773 |
+| 新雨后气味知识 | 两次均搜索→读取→终态多出knowledge.take字段，拒收，无知识交付 | 3/8271；3/8042 |
+| 绘画Star默认探索 | 单次速写体验候选，无搜索；已批准Quest→合成skipped反馈→真实历史→确认偏好 | 1 / 2708 |
+| 最后一槽聆听/偏好 | 剩余1请求进入宽终态，错误知识形状被拒收；后已离线缩契约 | 1 / 3631 |
+
+反馈明确“公开合成、未执行”，不是用户实际活动或满意度。绘画结果仍假设纸笔，虽然uncertainties提及替代，不能称材料边界/自然表达全通过。偏好候选确认与明确字段保存已验证，后续影响因最后Run失败未获Live证明。没有把结构成功等同科学可靠或用户满意。
+
+## 验证与截图
+
+最终后端638 passed/1 skipped（本机未配PG）/既有warning，96.02s；Ruff通过。前端与最后静态核查见[本轮验证](VERIFICATION.md#closure-20261203)。双尺寸只读浏览器10张截图，0页面错误、0横向溢出、0POST；截图展示实际历史，不补造Live输出。
+
+- [探索桌面](assets/closure/explore-1440.png) · [移动](assets/closure/explore-390.png)
+- [关联历史桌面](assets/closure/history-1440.png) · [移动](assets/closure/history-390.png)
+- [体验与合成反馈桌面](assets/closure/experience-1440.png) · [移动](assets/closure/experience-390.png)
+- [普通Live桌面](assets/closure/product-live-1440.png) · [移动](assets/closure/product-live-390.png)
+- [Mock桌面](assets/closure/mock-1440.png) · [移动](assets/closure/mock-390.png)
+
+## MVP剩余阻断与复盘
+
+AGENT-010/AGENT-004仍缺可靠聆听完整链、短灵感语义、最新知识终态及原生参数/最后一槽契约Live复验；预算已停止，不继续采样。RETR-001保留原真实向量/混合检索证据，未重复历史实验；阶段成果获认可不等于所有质量完成。其余P1 UX-003、INFRA-001/002、EVAL-001保留，无新增已证实P0。
+
+为什么用户需要：减少收藏到探索的重复选择，看见真实反馈和接续；这些属于UI/UX工程。Agent解决什么：减少错误知识路由、重复读取与宽Schema，把意图、依据、候选和正式审批分开。学到什么：原生参数契约比描述中的JSON更可校验；短路径可省成本，但小Schema仍可能漂移，成功样例不代表稳定，最后剩一槽也必须按意图裁剪。下一项推荐是新授权后只验证这些实际失败，不能借普通Live补开发额度。
+
+---
+
+## 上一批阶段记录（2026-12-03，历史快照）
+
+# 核心探索整合交付 · 2026-12-03
+
+本轮基于0fe4af4与已有未提交RETR-001增量实现；仍为M3穿插M2。本地整合可审阅，**本批真实全场景验收未完成**。任务状态只见[Backlog](PRODUCT_BACKLOG.md)，不把离线夹具或有引用当作产品质量通过。
+
+## 可体验版本
+
+当前 [5190](http://127.0.0.1:5190) → API8030，公开合成库 `.cache/live-demo/session-integration-20261203.db`。从档案查看真实Star历史，足迹保留本批全部成功/失败。Qwen累计SDK Token已达停止线，新生成会停止；查看历史不请求模型。已有本机配置/素材即可恢复：
+
+```powershell
+Set-Location D:\Projects\wonder-orbit
+.venv/Scripts/python.exe scripts/core_demo.py
+```
+
+前端另一窗口（先停止相同端口旧进程）：
+
+```powershell
+Set-Location D:\Projects\wonder-orbit
+.tools/node/node_modules/node/bin/node.exe frontend/node_modules/vite/bin/vite.js preview --config .cache/integration-20261203/preview.config.mjs --configLoader native
+```
+
+`core_demo.py`固定本批数据库、模型及持久双账本，重启不补额度；不改.env。日常Mock仍用README的`demo.ps1`与`demo.ps1 -Web`；构建用前端npm scripts及项目Node22。缓存预览配置是本机验收入口，不是部署产物。
+
+## 本地实现
+
+- 八页面/首页欢迎区与配色保留。探索首屏展示最多8个未归档Star卡片，关键词/混合搜索复用`/api/search`；卡片区可滚动，明确选中。默认交给星屿，选星后问题选填，材料/时间预算精力折叠。预算未知仍null，零预算仍0。
+- 保存草稿/手动星星、Star详情、灵感卡片、体验手记都以真实ID进入探索。统一入口清空旧问题、方向、材料和结果。灵感卡片可查看/探索/放下，点击仅预填，提交才建Run。知识接续仍保留父Run/原材料规则。
+- 明确选星已由服务端读入，后续不暴露重复档案检索/详情工具；已读知识使用专用小契约。其他现代无自带材料请求可自主搜索、阅读或一次直接产出体验/纯创作；旧无mode调用与自带材料保留Workflow。未强制每次多轮。
+- 新`activity`、`creative_response`与`knowledge`分开；知识方向拒绝用兴趣终态绕过来源，实际引文仍必须来自已读原文。自由创作无Star不建Quest、不虚构关联。体验生成先规则校验，确认API再次检查约束/真实Star与归档状态后才写Quest；反馈不自动写明确偏好。
+- Star详情直接关联少量原始Run/已确认Quest/真实Reflection；模型仅取得短摘要。Run扫描最近200条、返回最多4条讨论及3条体验，超出窗口的旧关联可能暂不展示，这是最小切片边界。旧AI回答明确标为此前讨论，不能作为科学依据。未加表或迁移。
+- SDK仍零重试、有界LangGraph、AIMessage/ToolMessage观察配对。新增白名单参数类型/长度、JSON解析分类/错误位置、截断标记；不存响应正文、密钥、隐藏推理。最终版本还记录工具Schema数、允许动作数和上下文字符。
+
+## 本轮最终离线检查
+
+后端634 passed/1 skipped（本机PG环境未配置）及Ruff通过；前端102项、lint/typecheck/build/格式通过；隔离Alembic upgrade/check无需新迁移；1440/390真实与离线浏览器、最终0POST只读复核通过。证据命令、耗时、初轮失败与原因见[验证记录](VERIFICATION.md#core-integration-20261203)。
+
+## 真实UI结果与费用证据
+
+[公开全部Run/每轮Token/耗时/来源/预算](evidence/core-integration-20261203.json)。仅合成库；无Mock补写Live结果。
+
+| 场景 | 实际链路与结果 | Qwen | SDK input/output/total | 耗时 |
+| --- | --- | ---: | --- | ---: |
+| 绘画Star、不填问题 | web_search→read_source→finish_knowledge；云分类与绘画联想知识卡 | 3 | 13389/1074/14463 | 18.341s |
+| 海洋知识问题 | web_search→read_source→finish_knowledge；腹面发光抹去剪影、匹配背景光 | 3 | 8042/1263/9305 | 20.899s |
+| 从档案找灵感 | browse_stars→finish_exploration；关联真实demo-ocean卡片 | 2 | 5394/405/5799 | 8.741s |
+| 灵感卡进入探索 | web_search→read_source→read_source→finish_knowledge；缺少knowledge.citations，拒收 | 4 | 21205/1053/22258 | 24.035s |
+| 音乐轻体验 | 累计Token已达停止线；0次SDK、failed/session_budget_exhausted | 0 | 未调用 | 0.004s |
+| 新好奇纯创作 | 同一账本停止；0次SDK，不造关联 | 0 | 未调用 | 0.005s |
+
+合计**12次Qwen、48030 input+3795 output=51825 Token**；Tavily **3次Search/3Credits/0 Extract**。50,000是停止发起阈值，最后在途响应将累计量推过阈值；余8请求不能继续使用。本轮重启后账本仍停止。账号实际货币账单不可由SDK得到，不估算金额。
+
+首段浏览器脚本写错首页按钮名称，已中断并从剩余场景接续，前两例没有重跑；所有请求共用一个账本。知识/灵感截图是实际Live时捕获；探索与Star海洋历史在最终构建后以只读UI重新捕获，不修改历史结果。
+
+## 质量审阅与仍未解决
+
+- closing旧失败只能证实SDK invalid_tool_calls/no_valid_tool_call，没有原始参数，不能断言是JSON截断。Fake SDK覆盖非法JSON/截断诊断；本批海洋路径专用知识契约成功一次，不能推导旧故障根因或稳定性已解决。
+- 本批灵感接续失败是另一种已证实问题：合法工具调用缺少citations，后端正确拒收。最终离线修订将默认探索在读到来源后也改用小知识契约、移除Schema title冗余；未新增Live复验，不声称该失败已真实修复。
+- 海洋核心解释与所选p4/p5有直接对应，来源为PMC实际论文正文；额外物种中文名称与用途推断未独立核验，不能把完整回答视为全部科学准确。绘画来源是转载科普，云高度/组成的绝对表述及绘画推论不能当成可靠通用规律。
+- 灵感结果仍长、列了多项动作并贬低其他兴趣，不满足理想产品表达；最终Prompt收紧到80–180字的一条切入点、无作业/无兴趣评判，效果仅离线检查，尚未Live证明。
+- 音乐确认/反馈/历史和无Star自由创作已有离线保护，但本批**Live质量未验证**。独立离线UI夹具验证确认→记录未执行→真实Star关联历史，标明Mock，不能替代Live结果。
+
+## 实际截图
+
+每项都有1440与390版本，均无页面脚本错误/横向溢出。
+
+- [微型探索桌面](assets/core-integration/explore-1440.png) · [手机](assets/core-integration/explore-390.png)
+- [首页灵感桌面](assets/core-integration/inspiration-1440.png) · [手机](assets/core-integration/inspiration-390.png)
+- [真实知识桌面](assets/core-integration/knowledge-1440.png) · [手机](assets/core-integration/knowledge-390.png)
+- [Star详情](assets/core-integration/star-history-1440.png) · [手机](assets/core-integration/star-history-390.png)
+- [体验Live停止状态](assets/core-integration/experience-1440.png) · [离线候选确认流程桌面](assets/core-integration/experience-offline-1440.png) · [手机](assets/core-integration/experience-offline-390.png)
+- [离线体验反馈关联历史](assets/core-integration/star-history-offline-1440.png) · [手机](assets/core-integration/star-history-offline-390.png)
+
+## Git与建议提交分组
+
+`git status --short`仍有已修改及未跟踪文件（含原有RETR-001增量、新历史模块/组件、测试、联调入口与证据），未commit/push/部署，.env未改，保留旧工作区与所有旧证据。建议验收后分为：①已有Embedding/混排与安装脚本；②探索上下文/契约/历史/诊断及后端测试；③探索UI/入口/卡片与前端测试；④真实证据、截图和文档。共享文件应按hunk分组，不机械整文件拆提交。本轮不触发CI。
+
+## 复盘
+
+为什么用户需要：收藏能直接成为下一次探索起点，减少重复输入，并能看见真实探索与反馈的连续性。UI卡片/折叠属于普通交互改进。
+
+Agent解决什么：减少已知档案的重复读取，区分兴趣、旧AI讨论、实际来源和待审批活动；用阶段契约与确定性审批限制自由文本和写入。没有增加长期记忆或事实核查模型。
+
+学到什么：有引用、工具成功、事实正确与用户获得帮助是不同层面的验收；同样3次调用的输入量可相差很大，默认任务也需要按实际读取阶段缩小Schema。Token阈值先于请求数耗尽是保护生效，不是场景验收完成。
+
+下一项推荐：先用户审阅现有真实内容与本地UI，再在新明确额度下优先验音乐/自由创作和修订后的短灵感；不重复海洋题或重置本批账本。剩余P1仍AGENT-010、RETR-001、UX-003、INFRA-001/002、EVAL-001；无新增已证实P0。

@@ -1,13 +1,17 @@
 # WonderOrbit · 星屿
 **A Personal Curiosity Agent · 个人好奇心档案馆与微型体验 Agent**
 
+## 当前本地探索整合（2026-12-03）
+
+Star卡片、选星上下文、灵感接续与直接关联历史已接入。本地离线检查与真实成功/失败见[本轮交付](docs/CORE_EXPLORATION_DELIVERY.md)和[验证记录](docs/VERIFICATION.md#core-integration-20261203)。本批12次Qwen累计51825 Token后停止，音乐/自由创作Live尚未验收；不将离线夹具当作真实成功。保留上一轮Embedding本地成果，未提交推送。
+
 ## Live + RAG 阶段性基线（2026-12-01）
 
 用户已完成人工体验，认可 AGENT-008、AGENT-009 与产品体验修复作为阶段性开发基线。[交付源码 CI](https://github.com/YOLIIIIII/wonder-orbit/actions/runs/46671354036) 已通过后端、前端与独立 PostgreSQL 检查。这是本地单用户版本的阶段性交付，仍有未验收与未实现能力，不代表全部产品功能最终完成。
 
 - **全功能真实 Qwen**：Collect 整理、Explore 知识/微型体验、自主探索及主动接续共用百炼配置。CRUD、审批、反馈与偏好规则不调用模型；正式 Star/Quest 仍由用户确认 API 授权写入。
 - **LangGraph 自主工具决策**：模型在白名单中选择浏览/搜索兴趣、读取 Star 详情、搜索公开资料或读取来源；真实工具结果以 ToolMessage 回流，再决定下一步。程序控制参数、权限、预算与停止条件，不给模型任意 SQL、命令或写入权限。
-- **Tavily 联网检索与 Agentic RAG**：用户可直接提出知识问题，无须先粘贴材料。Agent 按需搜索并读取真实来源，再生成知识结果；用户材料路径继续保留。没有 Embedding、向量索引或语义检索。
+- **Tavily 联网检索与 Agentic RAG**：用户可直接提出知识问题，无须先粘贴材料。Agent 按需搜索并读取真实来源，再生成知识结果；用户材料路径继续保留。现已增加可选本地E5 Embedding与混合检索，安装/降级边界见本页后文。
 - **来源、预算与足迹**：引文只接受实际已读来源；服务器按片段 ID 取原文并校验精确定位，拒绝未知/未读来源。原文默认折叠、按来源归组；兴趣关联只引用实际存在的 Star。足迹保存执行事件、结果、SDK 实际 usage 和脱敏错误，不保存密钥或隐藏推理。引用匹配不等于事实已经核实。
 
 首页保留欢迎区、星球、三个原入口、统计与最近星星。“今天想找点灵感”按需展开现有探索组件；既可自由提问，也可从 Star 详情预填目标，再由用户明确提交。详细设置与技术信息默认折叠。
@@ -53,7 +57,7 @@ Live 启动器每次创建并迁移新的 `.cache/live-demo/session-<ID>.db`，�
 
 - 修复后的全部新联网场景尚未完成完整验收；已有真实缓存原文生成的成功复验，不能冒充全部新检索链路成功。
 - 长期知识质量、稳定性与事实准确性仍需持续评估，来源门控不能取代语义判断。
-- Embedding、语义检索尚未实现。
+- 本地Embedding/混合检索已实现并有真实检索证据，整体RETR-001仍待最终验收。
 - 独立 PostgreSQL CI 只验证当前测试覆盖的数据库行为；完整 PostgreSQL/Compose 环境验收仍未完成。
 - 单用户本机 MVP，没有登录、多用户隔离或公网部署防护。本次没有部署公网。
 
@@ -125,7 +129,7 @@ flowchart LR
 
 当前是个人、单用户、本地运行的 MVP。已实现 Star 档案、Quest 候选与确认、Reflection 反馈、显式审批和首页透明规则建议；单一 Qwen 服务的既定真实 collect→explore→模拟审批闭环已有验证证据，见 [验证记录](docs/VERIFICATION.md#agent-001-live-recheck-20261101)。这不代表已有正式固定集真实质量基线。
 
-同一颗 Star 的渐进式多次探索、根据历史经历引导方向、个性化接续与融入小绿藻的正式 mascot 仍是候选愿景，见 [IDEA-016](docs/IDEA_LOG.md#idea-016) 和 [UI-002](docs/PRODUCT_BACKLOG.md#ui-002)。用户的星星是体验重心，小星球是陪伴者；本轮保留现有插画和占位形象，没有实现长期陪伴 Agent。
+同一颗 Star 的直接关联探索/反馈历史已有最小切片；复杂渐进引导、长期个性化与融入小绿藻的正式 mascot 仍是候选愿景，见 [IDEA-016](docs/IDEA_LOG.md#idea-016) 和 [UI-002](docs/PRODUCT_BACKLOG.md#ui-002)。用户的星星是体验重心，小星球是陪伴者；本轮保留现有插画和占位形象，没有实现长期陪伴 Agent。
 
 ## 已实现的闭环
 
@@ -330,3 +334,18 @@ knowledge 且有效预算为0时，提示允许仅阅读/分析/比较/记录现
 本轮正在运行的本机地址：[零模型费用Mock交互](http://127.0.0.1:5179)、[真实A/B结果与足迹](http://127.0.0.1:5178)（进入Agent足迹，最新两条completed）。真实会话累计11次Qwen/27859Token、Tavily2次/2Credits；余1次不足完成新知识链，已停止采样，不重置额度。Mock不代表真实模型语义质量。进程退出后地址失效，标准启动命令仍见前文；本轮缓存会话启动位置见[导航](docs/PROJECT_GUIDE.md#2026-12-02-核心探索链路agent-010)。
 
 [公开全部尝试](docs/evidence/corefix-20261202.json) · [验证与语义缺口](docs/VERIFICATION.md#corefix-20261202)。B有实际已读引用，但部分机制解释超出所选引文的直接支持，不能把结构成功称为科学质量通过。
+
+
+### 本地语义检索（2026-12-02 待最终验收增量）
+
+可选安装：`uv sync --extra semantic --frozen`，然后运行 `python scripts/prepare_embedding.py`；官方站不可达时显式加 `--mirror`。模型固定为 intfloat/multilingual-e5-small 的 INT8 ONNX，权重118346824字节、tokenizer17082730字节；脚本和运行时均校验固定SHA256。无需GPU/Embedding API/向量数据库，无按次Embedding费用；Star文本仅在本机CPU处理。
+
+正常启动仍用原README命令。无需修改.env；默认检查 `.cache/embedding/multilingual-e5-small`，可通过进程环境 `EMBEDDING_MODEL_DIR` 设置本地目录，`SEMANTIC_ENABLED=false`显式禁用。应用不会自动下载模型。缺包、缺文件、校验失败或编码失败时明确返回keyword/fallback_reason，不冒充语义成功。
+
+首次有目标检索初始化当前库Star的内存索引；后续检索按内容哈希刷新编辑/新增，删除内容不再参与，归档/类别先过滤。重启重建，无新表/迁移/个人向量文件。长原文分块，title/description/original_text/tags/category参与；E5 query/passage前缀、mask mean pooling及384维L2归一化。关键词与余弦分数混排，明确类别偏好与实际体验喜欢/不喜欢仅作小幅排序调整，候选偏好不参与。
+
+检索分数不是正确率。中文背景余弦可能很高，当前采用0.78最低分、0.015首两项差距或0.86强匹配、距最高0.02内候选的保守启发式；近似并列、多主题/单条档案及其他语言可能漏召回。公开四例只是烟雾验证，阈值需要后续真实反馈复评。离线重现：`PYTHONPATH=backend python scripts/verify_semantic.py`（只创建内存合成库、覆盖本轮检索证据JSON，不连接配置中的个人库）。
+
+### 2026-12-03 常规Live / Mock / 开发足迹
+
+根目录`.venv/Scripts/python.exe scripts/explore_demo.py --mode live`启动API8000，另一终端同命令加`--web`启动[5173](http://127.0.0.1:5173)。将live换mock得到[5193](http://127.0.0.1:5193)零模型费用；换evidence得到[5194](http://127.0.0.1:5194)本批真实成功/失败足迹。需先停止同端口旧服务。现有本地凭据无需修改.env；仅公开合成库。普通Live独立持久20请求/50000Token停止线、每Run5/零重试，Tavily5请求10Credits；用户主动生成才收费，重启不补额度，不能用于继续开发采样。完整结果、启动与未通过事项见[最新交付](docs/CORE_EXPLORATION_DELIVERY.md)。

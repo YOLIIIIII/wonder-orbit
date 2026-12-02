@@ -2565,3 +2565,99 @@ Agent系统解决什么：真实选星上下文、工具观察、最终兴趣引
 
 ## 2026-12-02 核心修复阶段提交前复核
 用户认可AGENT-010当前实现为继续开发基线并授权分组commit/push；科学依据充分性仍未验收。本轮新跑pytest：614 passed/1 skipped(PG环境缺失)/1既有warning，47.06s；Ruff及64文件format通过。前端首次误用宿主旧Node导致lint/test/build失败；改用项目Node22后lint/typecheck、101 tests与build通过。未新增模型或Tavily请求。fetch确认origin/main仍为c6fd710。更正完整State JSON/question记录，不改历史模型输出。
+
+
+<a id="closing-20261202"></a>
+## 2026-12-02 · RETR-001 / AGENT-010 核心智能收尾（待最终验收）
+
+### 阶段基线与范围
+
+用户认可AGENT-010当前实现为继续开发阶段基线，授权正常分组commit/push。三组提交为2d4a60f（后端）、7f0a1da（前端）、0fe4af4（文档/公开证据），已正常push origin/main，无force。前两次直连重置/超时、默认代理127.0.0.1:7897不可用；最终单次命令指定schannel和github.com:443:140.82.112.3完成正常push，无持久网络配置修改。[Actions 46900809779](https://github.com/YOLIIIIII/wonder-orbit/actions/runs/46900809779)对应0fe4af4258ff128144720ddd7ee2d08b4ea56e0d，backend/frontend及独立TEST_POSTGRES_URL pytest步骤均success，迁移/schema/Ruff与前端各检查均success。连接器本次transport失败，实际通过只读GitHub REST jobs核实全部步骤，不把旧CI当本轮CI；未因CI成功宣称科学语义通过。之后新增增量未commit/push，等待最终验收。
+
+### Embedding选择、部署与检索
+
+评估E5-small（多语言384维）、BGE-small-zh（中文优先，512维）及FastEmbed支持列表；选择[intfloat/multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small)官方仓库已有INT8 ONNX，避免PyTorch/GPU与独立向量数据库。版本614241f622f53c4eeff9890bdc4f31cfecc418b3。ONNX118346824字节、tokenizer17082730字节，合计135429554字节；MIT，CPUExecutionProvider两线程，Windows Python3.12实际运行。原站直连被重置，显式hf-mirror固定revision下载，SHA256分别dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88、0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39，与官方仓库LFS记录相符。运行时再次校验，不自动下载；没有Embedding API、付费开通或Star上传。模型参考：[官方模型卡](https://huggingface.co/intfloat/multilingual-e5-small)、[FastEmbed模型列表](https://qdrant.github.io/fastembed/examples/Supported_Models/)。
+
+命令：项目uv lock/sync --extra semantic --frozen，缓存仅项目.cache/uv；可选新增onnxruntime/tokenizers/numpy及其锁定传递依赖。运行时只读项目.cache/embedding。prepare_embedding.py提供显式可重复下载，verify_semantic.py只用内存合成SQLite。Star原文/描述/标题/标签/类别分块；query/passage前缀、attention-mask mean pooling、384维L2向量，按块最大相似度。首次查询初始化既有Star索引；按当前事务查询和内容哈希同步新增/编辑，删除/归档不参与，回滚后重新校验，Engine隔离/锁/成功后发布/重启重建，无新表与迁移。
+
+混排为0.4关键词覆盖+0.6归一化余弦+0.15完整短语，小幅显式类别0.02、真实Quest反馈±0.015且反馈累计限±0.03；候选偏好完全不读取。纯向量候选最低0.78，并要求首两项差距≥0.015或最高≥0.86，距最高≤0.02。首轮固定0.80误拒英文且无关中文误召回，已据实际失败调整；这些是小样本启发式，不是概率校准，不能保证近似并列/单条档案/其他语言的召回。缺素材/缺包/错误向量等降级keyword并带fallback_reason，零结果product ToolMessage也带诊断；非product保留旧观察数组。
+
+[公开对照JSON](evidence/retrieval-20261202.json)：四个公开合成Star、四个查询（属于开发烟雾集，不是独立统计测试集）。精确“生物发光”：关键词和混排均ocean第一；同义“漆黑水底的动物为什么能亮起来”：关键词空、混排ocean；英文“How do marine animals produce light?”：关键词空、混排ocean；无关房贷查询：两者空。实际耗时见JSON（首次编码含加载与索引耗时单列，后续warm查询另列），不虚构提升率或推广准确率。
+
+### B2离线依据审阅与小范围修正
+
+只读corefix-20261202公开JSON，未重跑任何历史模型/搜索请求，未修改其字节；未引用新网页来替旧输出补证据。
+
+| B2关键表述 | 实际所选引文/已读正文 | 审阅与处理 |
+| --- | --- | --- |
+| 发光用于反照明、诱饵、交流 | p4直接支持用途概述 | 可保留用途层级，不能推导完整生理机制 |
+| 调整背部发光消除下方剪影、反照明为被动隐身 | B2所选p4只列类别，无该机制细节 | 依据不足且部位/主动调节用语需核对，不能当合格机制解释 |
+| 防盗警报、Atolla水母行为及同亲缘受益 | 未获所选引用支持；原模型uncertainties也承认Atolla仅搜索摘要 | 应删除这些具体断言，不能靠末尾不确定性弥补 |
+| 荧光素氧化与激发态放光 | p2对核心反应有直接描述 | 可限于已读、实际选用片段所支持范围 |
+| 钙/镁/ATP、11动物门与食物获取 | p3有文字但B2未选为引用；其中精确统计未独立核对 | 不是凭空捏造，但关键事实与所选引文脱节，不应顺手扩写 |
+| 确定用途大全与具体原始综述归属 | 所选引文不支持完整列表/逐条归属 | 缩到一两个有支撑的有趣发现 |
+
+生产Prompt现在要求先围绕已读片段选发现，关键事实贴自然来源/相应引用，不凭记忆补数字/机制/物种，不以通用uncertainties掩盖正文过断言；可靠性看机构/作者/方法与本题相关性，不固定网站或语言。ReadSource可选focus从最多5000字符原文选≤3000字符段落，仍保留原ID和精确偏移；搜索摘要必须实际extract才算正文，空正文失败。保留原来源门控、上下文字符/SDK Token预算；无第二模型核查。以上是证据与生成策略改进，不代表已证明模型事实忠实度提高。
+
+### 新窗口真实联调（零重试，全部尝试保留）
+
+[公开完整结果](evidence/closing-20261202.json)。只连接新建session-closing-20261202.db与本轮持久账本；公开合成demo-* Star，不访问个人库。模型qwen3.8-flash不切换；限Qwen12/Run5/实际累计50000Token停止新请求、Tavily3请求/6Credits。实际两Run后主动停止，不要求用完额度。
+
+| 路径 | 实际工具与结果 | Qwen请求 | 实际input/output/total |
+| --- | --- | ---: | --- |
+| 混合检索兴趣探索 | browse_stars→search_stars（hybrid、本地E5标记与真实候选、ToolMessage回流）→finish_exploration，成功 | 3 | 6825 / 307 / 7132 |
+| 新联网反照明知识 | web_search→read_source（focus选择相关原文）→SDK invalid_tool_calls/no_valid_tool_call，failed，无知识卡 | 3 | 9148 / 1285 / 10433 |
+
+合计6次、15973 input / 1592 output / **17565 total Token**；Tavily1 Search、1 Credit，无Extract付费请求（Search已返回正文）。没有自动重试、补跑、切换模型或重放历史。新联网确实执行搜索/阅读，但没有最终知识结果，不能记科学依据充分性或新知识闭环已验收；诊断只证明SDK一个无效调用，没有保存原始无效响应/隐藏推理，不臆测具体JSON错误根因。所选来源仍为Wikipedia Counter-illumination，而非一手研究，来源可信度改善未获真实证明。Tavily按现有免费套餐Credits记录，Qwen账号实际货币账单不可由SDK usage获取；不虚构费用，Embedding无服务调用费。
+
+
+### 本轮最终检查与可体验版本
+
+- `.venv/Scripts/python.exe -m pytest backend/tests -q --tb=short`（SQLite隔离，Fake SDK/HTTP，无真实调用）：最终 **626 passed / 1 skipped / 1 warning，42.40s**，日志`.cache/closing-20261202/pytest-final.txt`。PG因无本机TEST_POSTGRES_URL跳过；warning为既有非法quote_end夹具的Pydantic序列化提示。此前621通过为增加用例前，不冒充最终版本。product搜索观察改为含diagnostics对象时，首次完整回归3失败/621通过，旧非product测试依赖数组；已按兼容契约恢复非product数组，相关73项与最终全量通过。最终只重命名一测试函数后，语义10项再次通过（1.92s）。真实E5集成本机实际执行，未skip；无素材/可选依赖的CI会明确skip，不能用普通Mock测试代替真实向量证据。
+- 本轮前端用项目Node22.23.3直接执行与package scripts相同的eslint、tsc --noEmit、vitest run、tsc -b、vite build：全部通过，**101 tests / 5 files**，1581模块构建。新开发无前端源码改动，检查用于API兼容回归；不是引用阶段基线的旧测试。Ruff check/format backend、evals及两个新脚本均通过（67文件）。uv lock --check --offline（项目.cache/uv）通过，可选依赖锁一致；prepare_embedding.py --mirror在已安装模型上仅校验、0下载。
+- 新独立`.cache/closing-20261202/schema.db`执行alembic upgrade head与alembic check成功，No new upgrade operations detected。业务表没有变更，因此没有新增Alembic迁移；未连接个人库。完整本机PG/Compose验收未执行，远程PG成功仅属于阶段提交CI。
+- Playwright使用已有`.cache/browsers`，5180→8020实际GET读取合成Run，1440/390两尺寸混合探索足迹渲染，无pageerror/横向溢出，拦截所有POST且实际0POST。截图`.cache/closing-20261202/hybrid-{1440,390}.png`，报告browser.json。首次误设ms-playwright缓存路径找不到浏览器，未下载或产生请求；改为已有目录后通过。无需重做旧UI/协议验收。
+- git diff --check通过（仅既有LF/CRLF提示），7份相关文档689个本地链接目标存在，3份相关公开JSON解析通过；新增公开文本与实际本机凭据内存比对无匹配。公开结果不含SDK messages/headers/api_key/reasoning字段；.env未改，corefix原证据无diff，历史evals未改。没有新commit/push/Cloud连接/公网部署。
+
+当前实际体验：[本地5180](http://127.0.0.1:5180)，API8020，新合成库session-closing-20261202.db。首页或Agent足迹查看本轮混合成功/知识失败；当前Live健康200。已重启加载最终源码，持久账本仍6/12请求、17565/50000Token，Tavily1/3请求、1/6Credits，未重置开发授权。用户手动提交新的Live探索会继续消耗本窗口余额；只查看足迹不调用模型。服务关闭后用项目根目录`.venv/Scripts/python.exe .cache/closing-20261202/serve.py`和`.tools/node/node_modules/node/bin/node.exe frontend/node_modules/vite/bin/vite.js preview --config .cache/closing-20261202/preview.config.mjs --configLoader native`恢复相同会话，先关闭本轮8020/5180旧进程。可迁移的常规配置/模型安装说明在README；不把.cache脚本当生产入口。
+
+### 验收边界与复盘
+
+仍M3穿插M2；无新增已证实P0。RETR-001、AGENT-010本地增量交付但保持in_progress，等待最终用户体验与科学依据验收；其他P1 UX-003、INFRA-001/002、EVAL-001继续保留，不宣称整体完成。新联网最终知识失败，来源可靠性与生成忠实度提升未验证；下一项推荐先用户体验，再做无效调用的最小离线诊断，不自动补跑真实窗口。
+
+为什么用户需要：用同义或英文表达也能重新找到收藏，同时让收藏变化立即体现在下一次检索，而不是依赖用户猜精确关键词。Agent系统解决什么：增加真实本地Embedding的目标检索能力与真实ToolMessage观察/降级诊断，保持明确选星为核心上下文和用户确认写入边界；来源选读/Prompt改进收紧依据，不是增加第二个事实核查Agent，也不是UI改善冒充智能提升。学到什么：E5高余弦不自动等于相关，小样本阈值需要局限说明；精确引用与关键结论支持是两种检查；本次相关原文已读仍可能在工具输出协议失败，检索、生成结构、事实忠实和用户价值必须分开验收。混合结果中的手电筒类比/体验价值也没有因路径成功得到科学或用户认可。
+
+<a id="core-integration-20261203"></a>
+## 2026-12-03 · 核心探索整合（AGENT-010 / AGENT-004 / RETR-001）
+
+范围、所有真实场景/调用链/内容审阅/启动/截图与边界见[交付](CORE_EXPLORATION_DELIVERY.md)，公开原始结果见[JSON](evidence/core-integration-20261203.json)。本轮旧验证不是重新执行旧实验；保留closing/corefix原证据，未改.env/个人库，未提交推送部署。
+
+- 最终后端：`.venv/Scripts/python.exe -m pytest backend/tests -q --tb=short --basetemp=.cache/pytest-core-schema-final`，**634 passed / 1 skipped / 1 warning，106.45s**。跳过本机未配置TEST_POSTGRES_URL的PG；warning为既有非法quote_end夹具序列化提示。日志`.cache/integration-20261203/pytest-schema-final.txt`。新增Fake覆盖精简知识契约、JSON失败脱敏、真实链接历史/摘要限长、活动审批反馈/历史、知识不能绕来源、无Star创作零正式写入、灵感终态禁止夹带活动，以及Schema精简保留业务title。完整Ruff check backend/evals/scripts与变更文件format通过。
+- 前端用项目Node22.23.3直接运行package scripts等价命令：eslint .、tsc --noEmit、vitest run（**102 passed / 5 files，40.30s**）、tsc -b及vite build（1582模块）通过；日志`.cache/integration-20261203/vitest-release.txt`。新增选星清旧表单回归，旧按钮/默认值测试随真实交互更新。最初npm误用系统旧Node导致ESLint structuredClone/Vite fs.promises失败，切项目Node后通过，没有为兼容旧Node改依赖。
+- 初轮回归暴露旧测试预期阶段错误码、旧Prompt、旧15分钟/低精力、展开条件与新的默认行为冲突；更新精确预期后通过。新增活动测试还发现直接调用规则handler没有Pydantic转换，已改走ToolRegistry.call，审批闭环通过。一次并行pytest共享旧basetemp冲突导致5项setup错误；随后所有执行采用独立目录，最终全量通过，非产品数据库故障。
+- 隔离schema.db执行`alembic upgrade head`及`alembic check`通过，No new upgrade operations detected。没有业务表改动，不新增空迁移；未执行完整PG/Compose验收。
+- 真实浏览器：`CORE_LIVE_ALLOW=true`、PLAYWRIGHT_BROWSERS_PATH项目.cache/browsers，项目Node运行`frontend/e2e/core-integration.mjs`，明确恢复开关仅继续剩余场景/同一账本。真实UI选星/提交、搜索阅读知识、首页灵感→真实ID预填均实际执行。首页导航脚本名称误写后中断恢复，未重放前两例。1440/390截图18张（含独立离线夹具），无pageerror/横向溢出。Live音乐与自由创作被Token门控，未取得模型结果；不以离线图片冒充真实成功。
+- 离线浏览器：独立`.cache/integration-20261203/offline.db`、8031/5191，公开明确标记Mock的候选夹具，实际UI审批→记录skipped及“未执行”合成反馈→Star真实关联历史→携带ID/空问题再次探索，双尺寸通过。报告`.cache/integration-20261203/offline-browser.json`，不是Live质量证据。
+- 本批固定`.cache/live-demo/session-integration-20261203.db`与`.cache/integration-20261203/{budget,tavily}.sqlite3`；Qwen12次48030 input+3795 output=**51825Token**，Tavily3请求/3Credits，零重试/不切模型。50000停止阈值被最后在途响应越过，之后0新SDK调用；余8请求不再用。重启最终源码后保留同一停止账本，不新建窗口。最终去Schema title、默认已读转小知识契约、短灵感Prompt仅离线验过，未Live复验。
+- Git差异/本地链接/JSON/敏感信息检查详见本轮检查产物`.cache/integration-20261203/document-check.json`；截图来自真实渲染，未改历史输出制造成功。无新CI。
+
+为什么用户需要：收藏和探索之间无需反复填写，能重新拾起同一Star和真实反馈。Agent解决什么：服务端选星/小历史上下文与外部科学来源分离，按阶段提供工具，严格来源/活动审批；卡片折叠本身只是UI工程。学到什么：协议成功不等于科学可靠，长灵感不能因真实ID就算高价值；相同请求数的Token差距很大，预算停止必须优先于跑完全场景。M3仍穿插M2，整体不宣称完成；剩余P1与下一项见Backlog，本批不再调用。
+
+本轮最终补充：精简Schema只去元数据title，保留Proposal业务title与required契约；新增防回归通过。选中Star卡片置前/切换清理检索，最终构建后只读UI1440/390复核0POST、0pageerror、0横向溢出，并重新捕获探索/真实海洋历史截图（`.cache/integration-20261203/final-view.json`）。最终格式检查通过。718个本地链接、3份公开JSON与字段白名单检查通过，git diff --check通过；原有CRLF提示非失败。
+
+最终公开文本与本机现有模型/Tavily凭据内存比对0匹配；最终重启健康检查仍12次/51825Token/remaining=0，未新增SDK请求。
+
+<a id="closure-20261203"></a>
+## 2026-12-03 · Live MVP收尾阶段（AGENT-010 / AGENT-004 / RETR-001）
+
+完整成功/失败、输入输出Token、启动与截图见[最新交付](CORE_EXPLORATION_DELIVERY.md)及[本批JSON](evidence/closure-20261203.json)。用户已认可旧整合为阶段基线并授权正常commit/push；本轮保留旧证据，不把旧测试当新跑。仍M3穿插M2，任务不因阶段提交改done。
+
+- 最终`.venv/Scripts/python.exe -m pytest backend/tests -q --tb=short --basetemp=.cache/pytest-closure-release`：638 passed/1 skipped/1 warning，96.02s，日志`.cache/closure-20261203/pytest-release.txt`。PG因无本机TEST_POSTGRES_URL跳过；warning为旧非法quote_end夹具。新增原生参数必填、零预算费用、最后一槽不暴露知识及产品账本重建持久化检查。此前634/636属于中间版本，不替代最终结果。没有连接个人库。
+- 项目Node22直接运行package scripts等价eslint .、tsc --noEmit、vitest run、tsc -b、vite build：通过，102 tests/5 files、52.36s，1582模块构建。日志`.cache/closure-20261203/frontend-tests.txt`。首轮PATH拼错用了旧Node，lint/test失败后改用绝对Node路径通过；没有改依赖兼容旧Node。最终Prettier发现两文件格式问题，仅格式修正后全范围check通过，未重复业务测试；Ruff check backend/evals/scripts和format检查57文件通过。
+- 独立schema.db，DATABASE_URL指向`.cache/closure-20261203/schema.db`、PYTHONPATH=backend执行alembic upgrade head与alembic check，No new upgrade operations detected。无表改动，不新增空迁移。完整PG/Compose本机未执行，不用已有CI代替。
+- 项目Node/已有.cache/browsers运行`frontend/e2e/closure-view.mjs`，最终只读3入口、1440/390共10张截图，0pageerror/横向溢出/POST；browser.json记录实际检查。初次脚本相对工作目录错写截图路径，已移回项目并改为基于import.meta.url解析；一次标题定位错误中断，修正后重跑只读，均无模型请求。没有借此修改真实Run。
+- 静态检查737本地链接0失效、所有相关JSON可解析、本机实际凭据内存比对0匹配；记录`.cache/closure-20261203/static-check.json`。git diff --check通过（CRLF提示非失败），无删除旧源码/证据、.env未写入、未提交数据库/缓存/模型/密钥。尚未发布或连接Cloud。
+- 真实仅`session-closure-20261203.db`与`.cache/closure-20261203/{budget,tavily}.sqlite3`：20 Qwen，43782输入+6729输出=50511Token；2 Search/2Credits/0 Extract、0未知usage、零重试。停止后0请求。产品`session-product.db`另用product-budget.sqlite3，健康核对仍0模型/0搜索，不使用它继续开发采样。
+- 已取得Collect审批保存、无Star故事、绘画候选确认→合成未执行反馈→历史关联→候选偏好确认；聆听、多次知识额外字段与最后一槽仍失败，最新原生参数/终态缩契约仅离线验证。灵感185字且有价值判断，接续创意脚本偏任务化，纸笔前提仍不足，不能记质量通过。额度耗尽后不补跑、不估计货币费用。
+
+为什么用户需要：更少重复入口、看见兴趣历史，并能主动开始Live。UI精简属于普通UX工程。Agent解决什么：原意图上下文、按阶段原生参数、严格证据与审批及独立预算，减少把创作误当知识的路径；不新增记忆平台。学到什么：一次绘画短路径2708Token有价值，但不能据此承诺稳定；描述中的Schema与原生参数、末轮剩余权限必须一起校验。科学依据、语义价值和结构成功仍需分别验收。剩余P1与推荐仅见Backlog及交付，不宣称完整MVP完成。

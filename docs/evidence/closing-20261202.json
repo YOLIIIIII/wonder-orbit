@@ -1,0 +1,941 @@
+{
+  "date": "2026-12-02",
+  "baseline": "0fe4af4258ff128144720ddd7ee2d08b4ea56e0d",
+  "data": "public synthetic demo Stars only",
+  "model": "qwen3.8-flash",
+  "limits": {
+    "qwen_requests": 12,
+    "per_run": 5,
+    "stop_at_actual_tokens": 50000,
+    "tavily_requests": 3,
+    "tavily_credits": 6,
+    "retries": 0
+  },
+  "runs": [
+    {
+      "run_id": "387abfb4-409b-4f48-8edd-05029afd64b9",
+      "request_key": "closing-20261202-hybrid-1",
+      "request_hash": "491b10d2ad5fb2391ad85dd498afca78caf24950b8c7b9c2dc77b755431e50f0",
+      "request_type": "autonomous",
+      "status": "succeeded",
+      "started_at": "2026-12-02T14:41:31.931528+00:00",
+      "ended_at": "2026-12-02T14:41:41.092795+00:00",
+      "model_name": "qwen3.8-flash",
+      "mode": "live",
+      "events": [
+        {
+          "kind": "model",
+          "name": "qwen_request",
+          "status": "succeeded",
+          "usage": {
+            "input_tokens": 1890,
+            "output_tokens": 38,
+            "total_tokens": 1928
+          },
+          "elapsed_ms": 3178
+        },
+        {
+          "kind": "decision",
+          "name": "browse_stars",
+          "stage": "exploration",
+          "request_number": 1,
+          "context_characters": 5050,
+          "status": "succeeded",
+          "elapsed_ms": 3194,
+          "arguments": {
+            "limit": 8
+          },
+          "model_tool_name": "choose_next_action",
+          "usage": {
+            "input_tokens": 1890,
+            "output_tokens": 38,
+            "total_tokens": 1928
+          }
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 3196
+        },
+        {
+          "kind": "tool",
+          "name": "browse_stars",
+          "arguments": {
+            "limit": 8
+          },
+          "result": [
+            {
+              "star_id": "demo-drawing",
+              "title": "画一张窗边的云",
+              "category": "创作",
+              "tags": [
+                "创作"
+              ],
+              "text": "合成用户希望探索：画一张窗边的云",
+              "estimated_minutes": 5,
+              "estimated_budget": 0.0,
+              "status": "exploring",
+              "source_kind": "interest_archive_unverified"
+            },
+            {
+              "star_id": "demo-music",
+              "title": "听一首陌生风格的器乐曲",
+              "category": "音乐",
+              "tags": [
+                "音乐"
+              ],
+              "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+              "estimated_minutes": 8,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            },
+            {
+              "star_id": "demo-ocean",
+              "title": "海洋微光：想知道发光的用途",
+              "category": "自然",
+              "tags": [
+                "自然"
+              ],
+              "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+              "estimated_minutes": 10,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            }
+          ],
+          "status": "succeeded",
+          "elapsed_ms": 3
+        },
+        {
+          "kind": "node",
+          "name": "execute_tool",
+          "status": "succeeded",
+          "elapsed_ms": 3
+        },
+        {
+          "kind": "model",
+          "name": "qwen_request",
+          "status": "succeeded",
+          "usage": {
+            "input_tokens": 2320,
+            "output_tokens": 44,
+            "total_tokens": 2364
+          },
+          "elapsed_ms": 918
+        },
+        {
+          "kind": "decision",
+          "name": "search_stars",
+          "stage": "exploration",
+          "request_number": 2,
+          "context_characters": 6193,
+          "status": "succeeded",
+          "elapsed_ms": 936,
+          "arguments": {
+            "query": "海洋 发光 bioluminescence"
+          },
+          "model_tool_name": "choose_next_action",
+          "usage": {
+            "input_tokens": 2320,
+            "output_tokens": 44,
+            "total_tokens": 2364
+          }
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 939
+        },
+        {
+          "kind": "tool",
+          "name": "search_stars",
+          "arguments": {
+            "query": "海洋 发光 bioluminescence"
+          },
+          "retrieval": {
+            "mode": "hybrid",
+            "fallback_reason": null,
+            "embedding_model": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3/int8"
+          },
+          "result": [
+            {
+              "star_id": "demo-ocean",
+              "title": "海洋微光：想知道发光的用途",
+              "category": "自然",
+              "tags": [
+                "自然"
+              ],
+              "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+              "estimated_minutes": 10,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified",
+              "retrieval_mode": "hybrid",
+              "semantic_score": 0.8918831707873459,
+              "match_basis": [
+                "发光",
+                "海洋",
+                "本地多语言语义相似"
+              ],
+              "fallback_reason": null,
+              "personalization_adjustment": 0
+            }
+          ],
+          "status": "succeeded",
+          "elapsed_ms": 1100
+        },
+        {
+          "kind": "node",
+          "name": "execute_tool",
+          "status": "succeeded",
+          "elapsed_ms": 1100
+        },
+        {
+          "kind": "model",
+          "name": "qwen_request",
+          "status": "succeeded",
+          "usage": {
+            "input_tokens": 2615,
+            "output_tokens": 225,
+            "total_tokens": 2840
+          },
+          "elapsed_ms": 3884
+        },
+        {
+          "kind": "decision",
+          "name": "finish_exploration",
+          "stage": "exploration",
+          "request_number": 3,
+          "context_characters": 6769,
+          "status": "succeeded",
+          "elapsed_ms": 3895,
+          "arguments": {
+            "direction": "从你已收藏的『海洋微光：想知道发光的用途』出发，把“发光有什么用”拆成一个可玩的问题：如果海里的光是一种语言或工具，它更像用来照明、求救、伪装还是打招呼？可以用三条支线去观察和记录——①找一个夜晚海面/水缸/闪光灯搅动水的短视频，注意光出现在什么动作之后；②拿手电筒隔着水杯照水面，对比自己制造的“被扰动才亮”和生物自发光的差别，画一张小图或写三行笔记；③回看你收藏里另一颗『画一张窗边的云』，试试用同一支笔画“会发光的云/海”，比较透明感和光源位置。这个方向不要求先懂机制，只要求你收集几种“光出现的情境”，最后挑一个最让你好奇的情境作为下一颗星。",
+            "star_ids": [
+              "demo-ocean"
+            ]
+          },
+          "model_tool_name": "choose_next_action",
+          "usage": {
+            "input_tokens": 2615,
+            "output_tokens": 225,
+            "total_tokens": 2840
+          }
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 3897
+        },
+        {
+          "kind": "node",
+          "name": "finalize",
+          "status": "succeeded",
+          "elapsed_ms": 1
+        }
+      ],
+      "state": {
+        "request": {
+          "exploration_mode": "free",
+          "text": "在我已经收藏的兴趣里，找找与 ocean bioluminescence 含义相近的星星，给我一个有趣的探索方向。这次只根据档案，不需要联网知识。",
+          "available_minutes": 15,
+          "budget": 0.0
+        },
+        "model_requests": 3,
+        "request_limit": 5,
+        "usage": {
+          "input_tokens": 6825,
+          "output_tokens": 307,
+          "total_tokens": 7132
+        },
+        "autonomous": {
+          "goal": {
+            "exploration_mode": "free",
+            "text": "在我已经收藏的兴趣里，找找与 ocean bioluminescence 含义相近的星星，给我一个有趣的探索方向。这次只根据档案，不需要联网知识。",
+            "available_minutes": 15,
+            "budget": 0.0
+          },
+          "constraints": {
+            "available_minutes": 15,
+            "min_minutes": 1,
+            "energy_level": null,
+            "unverified_constraints": [],
+            "budget": 0.0
+          },
+          "evidence": [
+            {
+              "star_id": "demo-drawing",
+              "title": "画一张窗边的云",
+              "category": "创作",
+              "tags": [
+                "创作"
+              ],
+              "text": "合成用户希望探索：画一张窗边的云",
+              "estimated_minutes": 5,
+              "estimated_budget": 0.0,
+              "status": "exploring",
+              "source_kind": "interest_archive_unverified"
+            },
+            {
+              "star_id": "demo-music",
+              "title": "听一首陌生风格的器乐曲",
+              "category": "音乐",
+              "tags": [
+                "音乐"
+              ],
+              "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+              "estimated_minutes": 8,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            },
+            {
+              "star_id": "demo-ocean",
+              "title": "海洋微光：想知道发光的用途",
+              "category": "自然",
+              "tags": [
+                "自然"
+              ],
+              "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+              "estimated_minutes": 10,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified",
+              "retrieval_mode": "hybrid",
+              "semantic_score": 0.8918831707873459,
+              "match_basis": [
+                "发光",
+                "海洋",
+                "本地多语言语义相似"
+              ],
+              "fallback_reason": null,
+              "personalization_adjustment": 0
+            }
+          ],
+          "selected_context": [],
+          "model_requests": 3,
+          "tool_executions": 2,
+          "tool_results": [
+            {
+              "name": "browse_stars",
+              "rows": [
+                {
+                  "star_id": "demo-drawing",
+                  "title": "画一张窗边的云",
+                  "category": "创作",
+                  "tags": [
+                    "创作"
+                  ],
+                  "text": "合成用户希望探索：画一张窗边的云",
+                  "estimated_minutes": 5,
+                  "estimated_budget": 0.0,
+                  "status": "exploring",
+                  "source_kind": "interest_archive_unverified"
+                },
+                {
+                  "star_id": "demo-music",
+                  "title": "听一首陌生风格的器乐曲",
+                  "category": "音乐",
+                  "tags": [
+                    "音乐"
+                  ],
+                  "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+                  "estimated_minutes": 8,
+                  "estimated_budget": 0.0,
+                  "status": "collected",
+                  "source_kind": "interest_archive_unverified"
+                },
+                {
+                  "star_id": "demo-ocean",
+                  "title": "海洋微光：想知道发光的用途",
+                  "category": "自然",
+                  "tags": [
+                    "自然"
+                  ],
+                  "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+                  "estimated_minutes": 10,
+                  "estimated_budget": 0.0,
+                  "status": "collected",
+                  "source_kind": "interest_archive_unverified"
+                }
+              ]
+            },
+            {
+              "name": "search_stars",
+              "rows": [
+                {
+                  "star_id": "demo-ocean",
+                  "title": "海洋微光：想知道发光的用途",
+                  "category": "自然",
+                  "tags": [
+                    "自然"
+                  ],
+                  "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+                  "estimated_minutes": 10,
+                  "estimated_budget": 0.0,
+                  "status": "collected",
+                  "source_kind": "interest_archive_unverified",
+                  "retrieval_mode": "hybrid",
+                  "semantic_score": 0.8918831707873459,
+                  "match_basis": [
+                    "发光",
+                    "海洋",
+                    "本地多语言语义相似"
+                  ],
+                  "fallback_reason": null,
+                  "personalization_adjustment": 0
+                }
+              ]
+            }
+          ],
+          "next_action": "finalize",
+          "final": {
+            "direction": "从你已收藏的『海洋微光：想知道发光的用途』出发，把“发光有什么用”拆成一个可玩的问题：如果海里的光是一种语言或工具，它更像用来照明、求救、伪装还是打招呼？可以用三条支线去观察和记录——①找一个夜晚海面/水缸/闪光灯搅动水的短视频，注意光出现在什么动作之后；②拿手电筒隔着水杯照水面，对比自己制造的“被扰动才亮”和生物自发光的差别，画一张小图或写三行笔记；③回看你收藏里另一颗『画一张窗边的云』，试试用同一支笔画“会发光的云/海”，比较透明感和光源位置。这个方向不要求先懂机制，只要求你收集几种“光出现的情境”，最后挑一个最让你好奇的情境作为下一颗星。",
+            "star_ids": [
+              "demo-ocean"
+            ]
+          },
+          "safe_error": null,
+          "stop_reason": "completed",
+          "usage": {
+            "input_tokens": 6825,
+            "output_tokens": 307,
+            "total_tokens": 7132
+          },
+          "mode": "live",
+          "explicit_preferences": {
+            "categories": [],
+            "min_minutes": 1,
+            "max_minutes": 30,
+            "max_budget": null,
+            "energy_level": null,
+            "constraints": []
+          },
+          "request_limit": 5
+        },
+        "external_sources": [],
+        "citations": [],
+        "learning_card": null,
+        "search_usage": {
+          "searches": 0,
+          "extracts": 0,
+          "credits": 0
+        }
+      },
+      "elapsed_ms": 9156,
+      "error_type": null,
+      "summary": "completed",
+      "decisions": {}
+    },
+    {
+      "run_id": "f12c7eb1-be87-4b6b-b071-bf58623cc65f",
+      "request_key": "closing-20261202-knowledge-1",
+      "request_hash": "b3808dd9ba47cb84a0ae3da0485b0e80259d9a2891bae5bc8401b349039e0685",
+      "request_type": "autonomous",
+      "status": "failed",
+      "started_at": "2026-12-02T14:42:28.153748+00:00",
+      "ended_at": "2026-12-02T14:42:48.091304+00:00",
+      "model_name": "qwen3.8-flash",
+      "mode": "live",
+      "events": [
+        {
+          "kind": "model",
+          "name": "qwen_request",
+          "status": "succeeded",
+          "usage": {
+            "input_tokens": 1995,
+            "output_tokens": 54,
+            "total_tokens": 2049
+          },
+          "elapsed_ms": 2146
+        },
+        {
+          "kind": "decision",
+          "name": "web_search",
+          "stage": "exploration",
+          "request_number": 1,
+          "context_characters": 5355,
+          "status": "succeeded",
+          "elapsed_ms": 2163,
+          "arguments": {
+            "query": "counter-illumination camouflage mechanism marine organisms ventral photophores match downwelling light"
+          },
+          "model_tool_name": "choose_next_action",
+          "usage": {
+            "input_tokens": 1995,
+            "output_tokens": 54,
+            "total_tokens": 2049
+          }
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 2165
+        },
+        {
+          "kind": "tool",
+          "name": "web_search",
+          "arguments": {
+            "query": "counter-illumination camouflage mechanism marine organisms ventral photophores match downwelling light"
+          },
+          "result": [
+            {
+              "source_id": "src-33a708a82d7a457d",
+              "url": "https://grokipedia.com/page/Underwater_camouflage",
+              "title": "Underwater camouflage — Grokipedia",
+              "summary": "Counter-illumination is an active camouflage mechanism employed by certain marine organisms to counteract the visibility of their silhouettes against the brighter downwelling light from the surface. By emitting light from specialized ventral photophores, animals match the intensity, spectrum, and angular distribution of ambient illumination, effectively erasing shadows and blending seamlessly with the background when viewed from below.",
+              "text_kind": "extracted_excerpt",
+              "retrieved_at": "2026-12-02T14:42:34.222338+00:00"
+            },
+            {
+              "source_id": "src-3c4aed1891254340",
+              "url": "https://en.wikipedia.org/wiki/Counter-illumination",
+              "title": "Counter-illumination",
+              "summary": "In the sea, counter-illumination is one of three dominant methods of underwater camouflage, the other two being transparency and silvering. Among marine animals, especially crustaceans, cephalopods, and fish, counter-illumination camouflage occurs where bioluminescent light from photophores on an organism's ventral surface is matched to the light radiating from the environment. The bioluminescence is used to obscure the organism's silhouette produced by the down-welling light.",
+              "text_kind": "extracted_excerpt",
+              "retrieved_at": "2026-12-02T14:42:34.222338+00:00"
+            },
+            {
+              "source_id": "src-79b133d4e5ff4d00",
+              "url": "https://fiveable.me/lists/bioluminescent-organisms",
+              "title": "Bioluminescent Organisms to Know for Marine Biology",
+              "summary": "Some organisms use bioluminescence not to attract attention but to disappear. Counter-illumination works by matching the dim light filtering down from the surface, eliminating the organism's silhouette when viewed from below.\nLanternfish\nPhotophores on the ventral surface produce light that matches downwelling sunlight, erasing the fish's shadow from predators below",
+              "text_kind": "extracted_excerpt",
+              "retrieved_at": "2026-12-02T14:42:34.222338+00:00"
+            }
+          ],
+          "status": "succeeded",
+          "elapsed_ms": 3896
+        },
+        {
+          "kind": "node",
+          "name": "execute_tool",
+          "status": "succeeded",
+          "elapsed_ms": 3896
+        },
+        {
+          "kind": "model",
+          "name": "qwen_request",
+          "status": "succeeded",
+          "usage": {
+            "input_tokens": 2711,
+            "output_tokens": 76,
+            "total_tokens": 2787
+          },
+          "elapsed_ms": 1412
+        },
+        {
+          "kind": "decision",
+          "name": "read_source",
+          "stage": "exploration",
+          "request_number": 2,
+          "context_characters": 7863,
+          "status": "succeeded",
+          "elapsed_ms": 1428,
+          "arguments": {
+            "focus": "counter-illumination photophores match downwelling light detection regulation silhouette active illumination区别",
+            "source_id": "src-3c4aed1891254340"
+          },
+          "model_tool_name": "choose_next_action",
+          "usage": {
+            "input_tokens": 2711,
+            "output_tokens": 76,
+            "total_tokens": 2787
+          }
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 1435
+        },
+        {
+          "kind": "tool",
+          "name": "read_source",
+          "arguments": {
+            "focus": "counter-illumination photophores match downwelling light detection regulation silhouette active illumination区别",
+            "source_id": "src-3c4aed1891254340"
+          },
+          "result": [
+            {
+              "source_id": "src-3c4aed1891254340",
+              "url": "https://en.wikipedia.org/wiki/Counter-illumination",
+              "title": "Counter-illumination",
+              "summary": "In the sea, counter-illumination is one of three dominant methods of underwater camouflage, the other two being transparency and silvering. Among marine animals, especially crustaceans, cephalopods, and fish, counter-illumination camouflage occurs where bioluminescent light from photophores on an organism's ventral surface is matched to the light radiating from the environment. The bioluminescence is used to obscure the organism's silhouette produced by the down-welling light.",
+              "text_kind": "extracted_excerpt",
+              "read": true,
+              "retrieved_at": "2026-12-02T14:42:34.222338+00:00",
+              "passages": [
+                {
+                  "passage_id": "p1",
+                  "text": "Counter-illumination\nActive camouflage using light matched to the background\nPrinciple of the counter-illumination camouflage of the firefly squid, Watasenia scintillans. When seen from below by a predator, the animal's light helps to match its brightness and colour to the sea surface above.\nCounter-illumination is a method of active camouflage seen in marine animals such as firefly squid and midshipman fish, and in military prototypes, producing light to match their backgrounds in both brightness and wavelength.\nMarine animals of the mesopelagic (mid-water) zone tend to appear dark against the bright water surface when seen from below.",
+                  "start": 0,
+                  "end": 644
+                },
+                {
+                  "passage_id": "p2",
+                  "text": "They can camouflage themselves, often from predators but also from their prey, by producing light with bioluminescent photophores on their downward-facing surfaces, reducing the contrast of their silhouettes against the background. The light may be produced by the animals themselves, or by symbiotic bacteria, often Aliivibrio fischeri.\nCounter-illumination differs from countershading, which uses only pigments such as melanin to reduce the appearance of shadows. It is one of the dominant types of aquatic camouflage, along with transparency and silvering. All three methods make animals in open water resemble their environment.",
+                  "start": 645,
+                  "end": 1277
+                },
+                {
+                  "passage_id": "p3",
+                  "text": "Counter-illumination has not come into widespread military use, but during the Second World War it was trialled in ships in the Canadian diffused lighting camouflage project, and in aircraft in the American Yehudi lights project.\nIn marine animals\nMechanism\nCounter-illumination and countershading\nCounter-illuminating photophores illuminating the underside of the hatchetfish Argyropelecus olfersii\nIn the sea, counter-illumination is one of three dominant methods of underwater camouflage, the other two being transparency and silvering.",
+                  "start": 1278,
+                  "end": 1817
+                },
+                {
+                  "passage_id": "p4",
+                  "text": "Among marine animals, especially crustaceans, cephalopods, and fish, counter-illumination camouflage occurs where bioluminescent light from photophores on an organism's ventral surface is matched to the light radiating from the environment. The bioluminescence is used to obscure the organism's silhouette produced by the down-welling light. Counter-illumination differs from countershading, also used by many marine animals, which uses pigments to darken the upper side of the body while the underside is as light as possible with pigment, namely white.",
+                  "start": 1818,
+                  "end": 2372
+                },
+                {
+                  "passage_id": "p5",
+                  "text": "Countershading fails when the light falling on the animal's underside is too weak to make it appear roughly as bright as the background. This commonly occurs when the background is the relatively bright ocean surface, and the animal is swimming in the mesopelagic depths of the sea. Counter-illumination goes further than countershading, actually brightening the underside of the body.\nPhotophores\nPhotophores on a lanternfish, the most common deep sea fish worldwide\nCounter-illumination relies on organs that produce light, photophores.",
+                  "start": 2373,
+                  "end": 2911
+                }
+              ]
+            }
+          ],
+          "status": "succeeded",
+          "elapsed_ms": 1
+        },
+        {
+          "kind": "node",
+          "name": "execute_tool",
+          "status": "succeeded",
+          "elapsed_ms": 1
+        },
+        {
+          "kind": "model",
+          "name": "qwen_request",
+          "status": "succeeded",
+          "usage": {
+            "input_tokens": 4442,
+            "output_tokens": 1155,
+            "total_tokens": 5597
+          },
+          "elapsed_ms": 12405
+        },
+        {
+          "kind": "decision",
+          "name": "model_response",
+          "status": "failed",
+          "elapsed_ms": 12417,
+          "protocol": {
+            "expected_tool_name": "<redacted>",
+            "conditions": [
+              "sdk_invalid_tool_calls",
+              "no_valid_tool_call"
+            ],
+            "valid_tool_call_count": 0,
+            "invalid_tool_call_count": 1,
+            "calls": [
+              {
+                "group": "invalid",
+                "name": "<redacted>",
+                "arguments_present": true,
+                "arguments_type": "string"
+              }
+            ],
+            "finish_reason": "tool_calls",
+            "sdk_usage": {
+              "input_tokens": 4442,
+              "output_tokens": 1155,
+              "total_tokens": 5597
+            },
+            "sdk_versions": {
+              "langchain-openai": "1.7.0",
+              "langchain-core": "1.6.9",
+              "openai": "3.28.0",
+              "pydantic": "2.14.0"
+            }
+          }
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "failed",
+          "elapsed_ms": 12429
+        },
+        {
+          "kind": "node",
+          "name": "stop",
+          "status": "succeeded",
+          "elapsed_ms": 0
+        }
+      ],
+      "state": {
+        "request": {
+          "selected_star_id": "demo-ocean",
+          "exploration_mode": "star",
+          "exploration_direction": "knowledge",
+          "request_type": "explore",
+          "text": "海洋生物为什么用光隐藏自己？讲清反照明的一个关键机制，并说明它和主动照亮周围有什么区别。",
+          "available_minutes": 15,
+          "budget": 0.0,
+          "energy_level": "low",
+          "source_type": "paste",
+          "source_reference": null
+        },
+        "model_requests": 3,
+        "request_limit": 5,
+        "usage": {
+          "input_tokens": 9148,
+          "output_tokens": 1285,
+          "total_tokens": 10433
+        },
+        "autonomous": {
+          "goal": {
+            "selected_star_id": "demo-ocean",
+            "exploration_mode": "star",
+            "exploration_direction": "knowledge",
+            "energy_level": "low",
+            "text": "海洋生物为什么用光隐藏自己？讲清反照明的一个关键机制，并说明它和主动照亮周围有什么区别。",
+            "available_minutes": 15,
+            "budget": 0.0
+          },
+          "constraints": {
+            "available_minutes": 15,
+            "min_minutes": 1,
+            "energy_level": "low",
+            "unverified_constraints": [],
+            "budget": 0.0
+          },
+          "evidence": [],
+          "selected_context": [
+            {
+              "star_id": "demo-ocean",
+              "title": "海洋微光：想知道发光的用途",
+              "category": "自然",
+              "tags": [
+                "自然"
+              ],
+              "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+              "estimated_minutes": 10,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            }
+          ],
+          "model_requests": 3,
+          "tool_executions": 2,
+          "tool_results": [
+            {
+              "name": "web_search",
+              "rows": [
+                {
+                  "source_id": "src-33a708a82d7a457d",
+                  "url": "https://grokipedia.com/page/Underwater_camouflage",
+                  "title": "Underwater camouflage — Grokipedia",
+                  "summary": "Counter-illumination is an active camouflage mechanism employed by certain marine organisms to counteract the visibility of their silhouettes against the brighter downwelling light from the surface. By emitting light from specialized ventral photophores, animals match the intensity, spectrum, and angular distribution of ambient illumination, effectively erasing shadows and blending seamlessly with the background when viewed from below.",
+                  "text_kind": "extracted_excerpt",
+                  "retrieved_at": "2026-12-02T14:42:34.222338+00:00"
+                },
+                {
+                  "source_id": "src-3c4aed1891254340",
+                  "url": "https://en.wikipedia.org/wiki/Counter-illumination",
+                  "title": "Counter-illumination",
+                  "summary": "In the sea, counter-illumination is one of three dominant methods of underwater camouflage, the other two being transparency and silvering. Among marine animals, especially crustaceans, cephalopods, and fish, counter-illumination camouflage occurs where bioluminescent light from photophores on an organism's ventral surface is matched to the light radiating from the environment. The bioluminescence is used to obscure the organism's silhouette produced by the down-welling light.",
+                  "text_kind": "extracted_excerpt",
+                  "retrieved_at": "2026-12-02T14:42:34.222338+00:00"
+                },
+                {
+                  "source_id": "src-79b133d4e5ff4d00",
+                  "url": "https://fiveable.me/lists/bioluminescent-organisms",
+                  "title": "Bioluminescent Organisms to Know for Marine Biology",
+                  "summary": "Some organisms use bioluminescence not to attract attention but to disappear. Counter-illumination works by matching the dim light filtering down from the surface, eliminating the organism's silhouette when viewed from below.\nLanternfish\nPhotophores on the ventral surface produce light that matches downwelling sunlight, erasing the fish's shadow from predators below",
+                  "text_kind": "extracted_excerpt",
+                  "retrieved_at": "2026-12-02T14:42:34.222338+00:00"
+                }
+              ]
+            },
+            {
+              "name": "read_source",
+              "rows": [
+                {
+                  "source_id": "src-3c4aed1891254340",
+                  "url": "https://en.wikipedia.org/wiki/Counter-illumination",
+                  "title": "Counter-illumination",
+                  "summary": "In the sea, counter-illumination is one of three dominant methods of underwater camouflage, the other two being transparency and silvering. Among marine animals, especially crustaceans, cephalopods, and fish, counter-illumination camouflage occurs where bioluminescent light from photophores on an organism's ventral surface is matched to the light radiating from the environment. The bioluminescence is used to obscure the organism's silhouette produced by the down-welling light.",
+                  "text_kind": "extracted_excerpt",
+                  "read": true,
+                  "retrieved_at": "2026-12-02T14:42:34.222338+00:00",
+                  "passages": [
+                    {
+                      "passage_id": "p1",
+                      "text": "Counter-illumination\nActive camouflage using light matched to the background\nPrinciple of the counter-illumination camouflage of the firefly squid, Watasenia scintillans. When seen from below by a predator, the animal's light helps to match its brightness and colour to the sea surface above.\nCounter-illumination is a method of active camouflage seen in marine animals such as firefly squid and midshipman fish, and in military prototypes, producing light to match their backgrounds in both brightness and wavelength.\nMarine animals of the mesopelagic (mid-water) zone tend to appear dark against the bright water surface when seen from below.",
+                      "start": 0,
+                      "end": 644
+                    },
+                    {
+                      "passage_id": "p2",
+                      "text": "They can camouflage themselves, often from predators but also from their prey, by producing light with bioluminescent photophores on their downward-facing surfaces, reducing the contrast of their silhouettes against the background. The light may be produced by the animals themselves, or by symbiotic bacteria, often Aliivibrio fischeri.\nCounter-illumination differs from countershading, which uses only pigments such as melanin to reduce the appearance of shadows. It is one of the dominant types of aquatic camouflage, along with transparency and silvering. All three methods make animals in open water resemble their environment.",
+                      "start": 645,
+                      "end": 1277
+                    },
+                    {
+                      "passage_id": "p3",
+                      "text": "Counter-illumination has not come into widespread military use, but during the Second World War it was trialled in ships in the Canadian diffused lighting camouflage project, and in aircraft in the American Yehudi lights project.\nIn marine animals\nMechanism\nCounter-illumination and countershading\nCounter-illuminating photophores illuminating the underside of the hatchetfish Argyropelecus olfersii\nIn the sea, counter-illumination is one of three dominant methods of underwater camouflage, the other two being transparency and silvering.",
+                      "start": 1278,
+                      "end": 1817
+                    },
+                    {
+                      "passage_id": "p4",
+                      "text": "Among marine animals, especially crustaceans, cephalopods, and fish, counter-illumination camouflage occurs where bioluminescent light from photophores on an organism's ventral surface is matched to the light radiating from the environment. The bioluminescence is used to obscure the organism's silhouette produced by the down-welling light. Counter-illumination differs from countershading, also used by many marine animals, which uses pigments to darken the upper side of the body while the underside is as light as possible with pigment, namely white.",
+                      "start": 1818,
+                      "end": 2372
+                    },
+                    {
+                      "passage_id": "p5",
+                      "text": "Countershading fails when the light falling on the animal's underside is too weak to make it appear roughly as bright as the background. This commonly occurs when the background is the relatively bright ocean surface, and the animal is swimming in the mesopelagic depths of the sea. Counter-illumination goes further than countershading, actually brightening the underside of the body.\nPhotophores\nPhotophores on a lanternfish, the most common deep sea fish worldwide\nCounter-illumination relies on organs that produce light, photophores.",
+                      "start": 2373,
+                      "end": 2911
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "next_action": "stop",
+          "final": null,
+          "safe_error": "invalid_tool_call",
+          "stop_reason": "invalid_tool_call",
+          "usage": {
+            "input_tokens": 9148,
+            "output_tokens": 1285,
+            "total_tokens": 10433
+          },
+          "mode": "live",
+          "explicit_preferences": {
+            "categories": [],
+            "min_minutes": 1,
+            "max_minutes": 30,
+            "max_budget": null,
+            "energy_level": null,
+            "constraints": []
+          },
+          "request_limit": 5
+        },
+        "external_sources": [
+          {
+            "source_id": "src-33a708a82d7a457d",
+            "url": "https://grokipedia.com/page/Underwater_camouflage",
+            "title": "Underwater camouflage — Grokipedia",
+            "summary": "Counter-illumination is an active camouflage mechanism employed by certain marine organisms to counteract the visibility of their silhouettes against the brighter downwelling light from the surface. By emitting light from specialized ventral photophores, animals match the intensity, spectrum, and angular distribution of ambient illumination, effectively erasing shadows and blending seamlessly with the background when viewed from below.",
+            "text": "crypsis, thereby evading predators, ambushing prey, or avoiding\ninterspecific competitionby blending seamlessly with their aquatic surroundings.\nThese strategies are profoundly shaped by the\n1\noptical propertiesof water, where\nlightattenuates rapidly with depth—blue wavelengths penetrate farthest near the surface, while\nred\nlightis filtered out below about 10\nmeters, rendering red-pigmented animals effectively invisible in deeper zones.\nKey mechanisms include background matching to replicate substrate colors and textures, disruptive patterns that break up body outlines to confuse predators,\n2\ncountershadingwith darker dorsal surfaces and lighter ventral sides to neutralize shadows, and transparency in open-water species to minimize\nvisibilityagainst diffuse\nlight.\nCephalopods, such as octopuses, cuttlefish, and squid, exemplify dynamic underwater camouflage. Following the reduction or loss of external shells in coleoid cephalopods during the Mesozoic Marine Revolution, intense predation pressure—particularly from fast-swimming fish—selected for rapid concealment in octopuses, which lack robust physical defenses and cannot outswim many predators. This vulnerability favored the evolution of sophisticated dynamic skin patterning systems involving chromatophores (for pigment), iridophores (for iridescence), leucophores (for white reflectivity), and muscular papillae (for texture), enabling instantaneous changes in color, pattern, and texture. Controlled directly by the brain, these allow real-time matching to specific background features in complex, variable marine environments, achieving effective crypsis to avoid detection, prevent attacks, and enhance survival.\n13\nIn contrast, many pelagic fish like herring, sardines, mackerel, and tuna employ silvery, iridescent scales that act as mirrors, reflecting ambient light to create an \"invisibility cloak\" that counters detection even by animals with polarization-sensitive vision. Deep-sea fishes, inhabiting light-scarce environments below 200 meters, often feature ultra-black pigmentation composed of densely packed melanosomes that absorb over 99.5% of incident light, including bioluminescent emissions, thereby reducing visibility to predators by up to sixfold.\n4\nThese adaptations not only highlight the evolutionary pressures of\n5\nunderwater visionbut also underscore the diversity of solutions to the challenges posed by varying light regimes, from sunlit shallows to abyssal darkness, ensuring survival in one of Earth's most visually complex habitats.\n1\nFundamentals\nDefinition and Scope\nUnderwater camouflage refers to the suite of adaptations in aquatic organisms that employ coloration, patterns, texture, or behavioral traits to reduce\nvisibilitywithin\nwaterenvironments, thereby facilitating evasion of predators or facilitation of prey capture. These adaptations enable\ncrypsis, where animals blend seamlessly with their surroundings to avoid detection; masquerade, where they imitate inanimate objects or other species to mislead observers; and\nmotion camouflage, where movement is synchronized with environmental cues to minimize conspicuousness. Such strategies are critical for survival in visually complex aquatic habitats, where light scattering and absorption profoundly influence\nperception.\n1\nThe scope of underwater camouflage encompasses a diverse array of marine and freshwater species, including teleost fishes, cephalopods such as octopuses and\n6\ncuttlefish, crustaceans like\nshrimpand crabs, and even planktonic organisms that rely on optical blending for protection. Early observations of these phenomena date back to the 4th century BCE, when\nAristotledocumented the color-changing abilities of octopuses in his\n, noting their capacity to alter skin pigmentation in response to environmental threats for concealment.\nHistory of Animals\nIn modern contexts, these adaptations are studied across pelagic, benthic, and littoral zones, highlighting their evolutionary convergence across phyla due to shared selective pressures from visual predation.\n7\nFunctionally, underwater camouflage confers substantial survival advantages, with empirical studies demonstrating reduced predation risks; for instance, a\n1\nmeta-analysisof predator-prey interactions found that camouflaged prey experienced a 27% decrease in attack rates and elicited 63% longer search times from predators compared to non-camouflaged counterparts.\nThese benefits underscore the adaptive value of\n8\ncamouflagein mitigating detection, particularly in environments where\nvisibilityis limited to short distances. Unlike terrestrial\ncamouflage, which operates in air with a\nrefractive indexof 1.0, underwater variants are shaped by water's\nrefractive indexof approximately 1.33, which closely matches that of biological tissues (around 1.4), allowing for more effective transparency and reduced\nlight\nrefractionat interfaces, thus enhancing overall invisibility.\n9\nEnvironmental Pressures\nUnderwater camouflage has evolved primarily",
+            "text_kind": "extracted_excerpt",
+            "read": false,
+            "retrieved_at": "2026-12-02T14:42:34.222338+00:00"
+          },
+          {
+            "source_id": "src-3c4aed1891254340",
+            "url": "https://en.wikipedia.org/wiki/Counter-illumination",
+            "title": "Counter-illumination",
+            "summary": "In the sea, counter-illumination is one of three dominant methods of underwater camouflage, the other two being transparency and silvering. Among marine animals, especially crustaceans, cephalopods, and fish, counter-illumination camouflage occurs where bioluminescent light from photophores on an organism's ventral surface is matched to the light radiating from the environment. The bioluminescence is used to obscure the organism's silhouette produced by the down-welling light.",
+            "text": "Counter-illumination\nActive camouflage using light matched to the background\nPrinciple of the counter-illumination camouflage of the firefly squid, Watasenia scintillans. When seen from below by a predator, the animal's light helps to match its brightness and colour to the sea surface above.\nCounter-illumination is a method of active camouflage seen in marine animals such as firefly squid and midshipman fish, and in military prototypes, producing light to match their backgrounds in both brightness and wavelength.\nMarine animals of the mesopelagic (mid-water) zone tend to appear dark against the bright water surface when seen from below. They can camouflage themselves, often from predators but also from their prey, by producing light with bioluminescent photophores on their downward-facing surfaces, reducing the contrast of their silhouettes against the background. The light may be produced by the animals themselves, or by symbiotic bacteria, often Aliivibrio fischeri.\nCounter-illumination differs from countershading, which uses only pigments such as melanin to reduce the appearance of shadows. It is one of the dominant types of aquatic camouflage, along with transparency and silvering. All three methods make animals in open water resemble their environment.\nCounter-illumination has not come into widespread military use, but during the Second World War it was trialled in ships in the Canadian diffused lighting camouflage project, and in aircraft in the American Yehudi lights project.\nIn marine animals\nMechanism\nCounter-illumination and countershading\nCounter-illuminating photophores illuminating the underside of the hatchetfish Argyropelecus olfersii\nIn the sea, counter-illumination is one of three dominant methods of underwater camouflage, the other two being transparency and silvering. Among marine animals, especially crustaceans, cephalopods, and fish, counter-illumination camouflage occurs where bioluminescent light from photophores on an organism's ventral surface is matched to the light radiating from the environment. The bioluminescence is used to obscure the organism's silhouette produced by the down-welling light. Counter-illumination differs from countershading, also used by many marine animals, which uses pigments to darken the upper side of the body while the underside is as light as possible with pigment, namely white. Countershading fails when the light falling on the animal's underside is too weak to make it appear roughly as bright as the background. This commonly occurs when the background is the relatively bright ocean surface, and the animal is swimming in the mesopelagic depths of the sea. Counter-illumination goes further than countershading, actually brightening the underside of the body.\nPhotophores\nPhotophores on a lanternfish, the most common deep sea fish worldwide\nCounter-illumination relies on organs that produce light, photophores. These are roughly spherical structures that appear as luminous spots on many marine animals, including fish and cephalopods. The organ can be simple, or as complex as the human eye, equipped with lenses, shutters, colour filters and reflectors.\nSagittal section of the large eye-like light-producing organ of Hawaiian bobtail squid, Euprymna scolopes. The organ houses symbiotic Aliivibrio fischeri bacteria.\nIn the Hawaiian bobtail squid (Euprymna scolopes) light is produced in a large and complex two-lobed light organ inside the squid's mantle cavity. At the top of the organ (dorsal side) is a reflector, directing the light downwards. Below this are containers (crypts) lined with epithelium containing light-producing symbiotic bacteria. Below those is a kind of iris, consisting of branches (diverticula) of its ink sac; and below that is a lens. Both the reflector and the lens are derived from mesoderm. Light escapes from the organ downwards, some of it travelling directly, some coming off the reflector. Some 95% of the light-producing bacteria are voided at dawn every morning; the population in the light organ then builds up slowly during the day to a maximum of some 1012 bacteria by nightfall: this species hides in sand away from predators during the day, and does not attempt counter-illumination during daylight, which would in any case require much brighter light than its light organ output. The emitted light shines through the skin of the squid's underside. To reduce light production, the squid can change the shape of its iris; it can also adjust the strength of yellow filters on its underside, which presumably change the balance of wavelengths emitted. The light production is correlated with the intensity of down-welling light but about one third as bright; the squid is able to track repeated changes in brightness.\nMatching light intensity and wavelength\nAt night, nocturnal organisms match both the wavelength and the light intensity of their bioluminescence to that of the down-welling moonlight and direct it downward as they swim, to help them remain",
+            "text_kind": "extracted_excerpt",
+            "read": true,
+            "retrieved_at": "2026-12-02T14:42:34.222338+00:00",
+            "passages": [
+              {
+                "passage_id": "p1",
+                "text": "Counter-illumination\nActive camouflage using light matched to the background\nPrinciple of the counter-illumination camouflage of the firefly squid, Watasenia scintillans. When seen from below by a predator, the animal's light helps to match its brightness and colour to the sea surface above.\nCounter-illumination is a method of active camouflage seen in marine animals such as firefly squid and midshipman fish, and in military prototypes, producing light to match their backgrounds in both brightness and wavelength.\nMarine animals of the mesopelagic (mid-water) zone tend to appear dark against the bright water surface when seen from below.",
+                "start": 0,
+                "end": 644
+              },
+              {
+                "passage_id": "p2",
+                "text": "They can camouflage themselves, often from predators but also from their prey, by producing light with bioluminescent photophores on their downward-facing surfaces, reducing the contrast of their silhouettes against the background. The light may be produced by the animals themselves, or by symbiotic bacteria, often Aliivibrio fischeri.\nCounter-illumination differs from countershading, which uses only pigments such as melanin to reduce the appearance of shadows. It is one of the dominant types of aquatic camouflage, along with transparency and silvering. All three methods make animals in open water resemble their environment.",
+                "start": 645,
+                "end": 1277
+              },
+              {
+                "passage_id": "p3",
+                "text": "Counter-illumination has not come into widespread military use, but during the Second World War it was trialled in ships in the Canadian diffused lighting camouflage project, and in aircraft in the American Yehudi lights project.\nIn marine animals\nMechanism\nCounter-illumination and countershading\nCounter-illuminating photophores illuminating the underside of the hatchetfish Argyropelecus olfersii\nIn the sea, counter-illumination is one of three dominant methods of underwater camouflage, the other two being transparency and silvering.",
+                "start": 1278,
+                "end": 1817
+              },
+              {
+                "passage_id": "p4",
+                "text": "Among marine animals, especially crustaceans, cephalopods, and fish, counter-illumination camouflage occurs where bioluminescent light from photophores on an organism's ventral surface is matched to the light radiating from the environment. The bioluminescence is used to obscure the organism's silhouette produced by the down-welling light. Counter-illumination differs from countershading, also used by many marine animals, which uses pigments to darken the upper side of the body while the underside is as light as possible with pigment, namely white.",
+                "start": 1818,
+                "end": 2372
+              },
+              {
+                "passage_id": "p5",
+                "text": "Countershading fails when the light falling on the animal's underside is too weak to make it appear roughly as bright as the background. This commonly occurs when the background is the relatively bright ocean surface, and the animal is swimming in the mesopelagic depths of the sea. Counter-illumination goes further than countershading, actually brightening the underside of the body.\nPhotophores\nPhotophores on a lanternfish, the most common deep sea fish worldwide\nCounter-illumination relies on organs that produce light, photophores.",
+                "start": 2373,
+                "end": 2911
+              }
+            ]
+          },
+          {
+            "source_id": "src-79b133d4e5ff4d00",
+            "url": "https://fiveable.me/lists/bioluminescent-organisms",
+            "title": "Bioluminescent Organisms to Know for Marine Biology",
+            "summary": "Some organisms use bioluminescence not to attract attention but to disappear. Counter-illumination works by matching the dim light filtering down from the surface, eliminating the organism's silhouette when viewed from below.\nLanternfish\nPhotophores on the ventral surface produce light that matches downwelling sunlight, erasing the fish's shadow from predators below",
+            "text": "🐠Marine Biology\nBioluminescent Organisms\nStudy smarter with Fiveable\nGet study guides, practice questions, and cheatsheets for all your subjects. In our 2026 survey, 96% of reported AP scores were qualifying.\nGet Started\nWhy This Matters\nBioluminescence is a window into some of the most important concepts in marine biology. Studying these glowing organisms means exploring symbiotic relationships, predator-prey dynamics, chemical signaling, and evolutionary adaptations to extreme environments. Exams frequently test your understanding of how organisms solve survival problems, and bioluminescence represents one of nature's most elegant solutions to life in the dark ocean.\nDon't just memorize which creatures glow. Focus on why they produce light, how the light is generated (symbiotic bacteria vs. internal chemistry), and what ecological role each organism plays. Understanding these mechanisms will help you compare adaptations and explain energy transfer in deep-sea food webs. The guide below is organized by function.\nPredation and Prey Attraction\nMany deep-sea predators have evolved bioluminescence as a hunting tool, using light to lure prey in environments where food is scarce. The strategy exploits the natural attraction many organisms have toward light sources in otherwise pitch-black waters.\nAnglerfish\nBioluminescent lure (esca) extends from the head on a modified dorsal spine, attracting curious prey directly toward the mouth\nSymbiotic bacteria produce the light. The anglerfish provides nutrients while bacteria generate the glow, a classic mutualistic relationship\nExtreme sexual dimorphism sees tiny males permanently fuse to females, sharing circulatory systems for reproduction in the sparse deep sea\nViperfish\nDorsal fin lure combined with fang-like teeth creates an ambush predation strategy in the bathypelagic zone\nPhotophores along the body may also serve for intraspecific communication, helping viperfish locate mates in darkness\nExtreme pressure adaptations make this species a model for studying life in deep-sea conditions below 1,500 meters\nFlashlight Fish\nSubocular light organs sit beneath the eyes, housing symbiotic bacteria that produce continuous light\nBlinking behavior is controlled by a skin flap that rotates or slides over the light organ, letting the fish turn light \"on\" and \"off\" to confuse predators and signal to others\nPrey attraction and communication happen simultaneously, a dual-purpose adaptation rare among bioluminescent fish\nCompare: Anglerfish vs. Flashlight fish: both use symbiotic bacteria for light production, but anglerfish use a passive lure strategy while flashlight fish actively control their light for multiple functions. If a question asks about mutualism in marine environments, either makes an excellent example.\nCamouflage and Counter-Illumination\nSome organisms use bioluminescence not to attract attention but to disappear. Counter-illumination works by matching the dim light filtering down from the surface, eliminating the organism's silhouette when viewed from below.\nLanternfish\nPhotophores on the ventral surface produce light that matches downwelling sunlight, erasing the fish's shadow from predators below\nMost abundant deep-sea fish by biomass, making them a critical link in the marine food web between zooplankton and larger predators\nDiel vertical migration sees them rise to surface waters at night to feed, then descend to depths during the day. This is one of the largest daily movements of biomass on Earth, and it plays a significant role in the biological carbon pump by transporting organic matter to depth\nBioluminescent Bacteria (Vibrio fischeri)\nQuorum sensing is the key concept here. These bacteria \"count\" their own population density using signaling molecules called autoinducers. Each cell constantly releases a small amount of autoinducer into the environment. When enough cells are packed together (high density), the concentration of autoinducer crosses a threshold, triggering the genes responsible for light production. At low densities, the signal is too dilute and the genes stay off. This makes V. fischeri a model system for studying gene regulation.\nHawaiian bobtail squid symbiosis uses bacterial light for counter-illumination, hiding the squid's shadow from predators during nighttime hunting. The squid houses the bacteria in a specialized light organ and even has a lens and reflector to control the light's direction and intensity\nResearch applications make Vibrio fischeri one of the most studied organisms in marine microbiology and genetic signaling\nCompare: Lanternfish vs. Hawaiian bobtail squid (via Vibrio fischeri): both use counter-illumination for camouflage, but lanternfish produce light with their own photophores while the squid relies entirely on symbiotic bacteria. This distinction between intrinsic and bacterial bioluminescence is frequently tested.\nDefense and Startle Responses\nWhen escape isn't possible, some organisms use sudden light bursts to sta",
+            "text_kind": "extracted_excerpt",
+            "read": false,
+            "retrieved_at": "2026-12-02T14:42:34.222338+00:00"
+          }
+        ],
+        "citations": [],
+        "learning_card": null,
+        "search_usage": {
+          "searches": 1,
+          "extracts": 0,
+          "credits": 1
+        }
+      },
+      "elapsed_ms": 19934,
+      "error_type": "invalid_tool_call",
+      "summary": "invalid_tool_call",
+      "decisions": {}
+    }
+  ],
+  "postflight": {
+    "status": "ok",
+    "mock_mode": false,
+    "version": "0.1.0",
+    "autonomous_mode": "live",
+    "unified_live": true,
+    "request_limit": 5,
+    "tavily_budget": {
+      "requests": 1,
+      "credits_reserved_or_actual": 1,
+      "max_requests": 3,
+      "max_credits": 6,
+      "stopped": false
+    },
+    "web_search_available": true,
+    "historical_evidence": false,
+    "live_budget": {
+      "runs": 2,
+      "requests": 6,
+      "max_runs": 6,
+      "max_requests": 12,
+      "resets_on_restart": true,
+      "development_batch": {
+        "limit": 12,
+        "token_limit": 50000,
+        "requests": 6,
+        "remaining": 6,
+        "input_tokens": 15973,
+        "output_tokens": 1592,
+        "total_tokens": 17565,
+        "unknown_usage_requests": 0,
+        "resets_on_restart": false
+      }
+    }
+  },
+  "billing_note": "SDK token usage and Tavily returned credits only; no account invoice available; no invented currency total."
+}

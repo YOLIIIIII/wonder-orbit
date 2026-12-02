@@ -1,0 +1,207 @@
+{
+  "model": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3/int8",
+  "data": "four public synthetic Stars; not a statistical benchmark",
+  "cases": [
+    {
+      "kind": "exact",
+      "query": "生物发光",
+      "expected_top_id": "ocean",
+      "raw_cosines": {
+        "ocean": 0.9025768896785783,
+        "bread": 0.8329340128075787,
+        "sky": 0.8436259720539774,
+        "music": 0.8303556345488377
+      },
+      "index_and_raw_cosines_ms": 999.13,
+      "keyword": {
+        "elapsed_ms": 4.81,
+        "diagnostics": {
+          "mode": "keyword",
+          "fallback_reason": "keyword_only",
+          "embedding_model": null
+        },
+        "results": [
+          {
+            "star_id": "ocean",
+            "title": "深海的微光",
+            "text": "海洋生物通过化学反应发光，用于交流、觅食或防御。",
+            "tags": [
+              "海洋",
+              "生物发光"
+            ],
+            "category": "自然",
+            "score": 3,
+            "match_basis": [
+              "发光",
+              "物发",
+              "生物"
+            ],
+            "retrieval_mode": "keyword",
+            "semantic_score": null,
+            "fallback_reason": "keyword_only",
+            "personalization_adjustment": 0
+          }
+        ]
+      },
+      "hybrid": {
+        "elapsed_ms": 4.82,
+        "diagnostics": {
+          "mode": "hybrid",
+          "fallback_reason": null,
+          "embedding_model": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3/int8"
+        },
+        "results": [
+          {
+            "star_id": "ocean",
+            "title": "深海的微光",
+            "text": "海洋生物通过化学反应发光，用于交流、觅食或防御。",
+            "tags": [
+              "海洋",
+              "生物发光"
+            ],
+            "category": "自然",
+            "score": 0.9551537793571567,
+            "match_basis": [
+              "发光",
+              "物发",
+              "生物",
+              "本地多语言语义相似"
+            ],
+            "retrieval_mode": "hybrid",
+            "semantic_score": 0.9025768896785783,
+            "fallback_reason": null,
+            "personalization_adjustment": 0
+          }
+        ]
+      }
+    },
+    {
+      "kind": "synonym",
+      "query": "漆黑水底的动物为什么能亮起来",
+      "expected_top_id": "ocean",
+      "raw_cosines": {
+        "ocean": 0.8602297774353566,
+        "bread": 0.8062062765119764,
+        "sky": 0.8285756772900653,
+        "music": 0.8243133253937494
+      },
+      "index_and_raw_cosines_ms": 4.41,
+      "keyword": {
+        "elapsed_ms": 0.81,
+        "diagnostics": {
+          "mode": "keyword",
+          "fallback_reason": "keyword_only",
+          "embedding_model": null
+        },
+        "results": []
+      },
+      "hybrid": {
+        "elapsed_ms": 4.35,
+        "diagnostics": {
+          "mode": "hybrid",
+          "fallback_reason": null,
+          "embedding_model": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3/int8"
+        },
+        "results": [
+          {
+            "star_id": "ocean",
+            "title": "深海的微光",
+            "text": "海洋生物通过化学反应发光，用于交流、觅食或防御。",
+            "tags": [
+              "海洋",
+              "生物发光"
+            ],
+            "category": "自然",
+            "score": 0.32045955487071326,
+            "match_basis": [
+              "本地多语言语义相似"
+            ],
+            "retrieval_mode": "hybrid",
+            "semantic_score": 0.8602297774353566,
+            "fallback_reason": null,
+            "personalization_adjustment": 0
+          }
+        ]
+      }
+    },
+    {
+      "kind": "cross_language",
+      "query": "How do marine animals produce light?",
+      "expected_top_id": "ocean",
+      "raw_cosines": {
+        "ocean": 0.7936109275695664,
+        "bread": 0.7344325407085422,
+        "sky": 0.7611001652725027,
+        "music": 0.743926285605781
+      },
+      "index_and_raw_cosines_ms": 5.04,
+      "keyword": {
+        "elapsed_ms": 0.89,
+        "diagnostics": {
+          "mode": "keyword",
+          "fallback_reason": "keyword_only",
+          "embedding_model": null
+        },
+        "results": []
+      },
+      "hybrid": {
+        "elapsed_ms": 4.61,
+        "diagnostics": {
+          "mode": "hybrid",
+          "fallback_reason": null,
+          "embedding_model": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3/int8"
+        },
+        "results": [
+          {
+            "star_id": "ocean",
+            "title": "深海的微光",
+            "text": "海洋生物通过化学反应发光，用于交流、觅食或防御。",
+            "tags": [
+              "海洋",
+              "生物发光"
+            ],
+            "category": "自然",
+            "score": 0.18722185513913295,
+            "match_basis": [
+              "本地多语言语义相似"
+            ],
+            "retrieval_mode": "hybrid",
+            "semantic_score": 0.7936109275695664,
+            "fallback_reason": null,
+            "personalization_adjustment": 0
+          }
+        ]
+      }
+    },
+    {
+      "kind": "unrelated",
+      "query": "如何申请房屋抵押贷款",
+      "expected_top_id": null,
+      "raw_cosines": {
+        "ocean": 0.7801604526489914,
+        "bread": 0.8204612130657407,
+        "sky": 0.8267891030162144,
+        "music": 0.8042789560231308
+      },
+      "index_and_raw_cosines_ms": 3.58,
+      "keyword": {
+        "elapsed_ms": 0.71,
+        "diagnostics": {
+          "mode": "keyword",
+          "fallback_reason": "keyword_only",
+          "embedding_model": null
+        },
+        "results": []
+      },
+      "hybrid": {
+        "elapsed_ms": 4.01,
+        "diagnostics": {
+          "mode": "hybrid",
+          "fallback_reason": null,
+          "embedding_model": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3/int8"
+        },
+        "results": []
+      }
+    }
+  ]
+}
