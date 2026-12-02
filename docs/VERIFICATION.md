@@ -2661,3 +2661,5 @@ Agent系统解决什么：真实选星上下文、工具观察、最终兴趣引
 - 已取得Collect审批保存、无Star故事、绘画候选确认→合成未执行反馈→历史关联→候选偏好确认；聆听、多次知识额外字段与最后一槽仍失败，最新原生参数/终态缩契约仅离线验证。灵感185字且有价值判断，接续创意脚本偏任务化，纸笔前提仍不足，不能记质量通过。额度耗尽后不补跑、不估计货币费用。
 
 为什么用户需要：更少重复入口、看见兴趣历史，并能主动开始Live。UI精简属于普通UX工程。Agent解决什么：原意图上下文、按阶段原生参数、严格证据与审批及独立预算，减少把创作误当知识的路径；不新增记忆平台。学到什么：一次绘画短路径2708Token有价值，但不能据此承诺稳定；描述中的Schema与原生参数、末轮剩余权限必须一起校验。科学依据、语义价值和结构成功仍需分别验收。剩余P1与推荐仅见Backlog及交付，不宣称完整MVP完成。
+
+阶段Git/CI补充：0a782a9（Embedding）、c1c98bd（后端/入口）、3202478（UI）、26d5d02（公开证据/文档）已正常push origin/main，无force。远程main SHA确认为26d5d02ffc28fde142f486c4d6191649183e3ab1。[Actions 46950558090](https://github.com/YOLIIIIII/wonder-orbit/actions/runs/46950558090)对应本SHA，REST run和backend/frontend两job conclusion均success；连接器返回的job状态滞后，REST步骤列表仍有不完整/旧in_progress条目，不能据此逐项宣称独立PG步骤通过。原始公开job元数据存本机`.cache/closure-20261203/ci-jobs.json`。重启最终后端后普通Live product_session仍0请求/0Token、Tavily0；开发20请求/50511Token/remaining0，无新增SDK调用。最后只追加CI证据文档，不重跑应用测试。
