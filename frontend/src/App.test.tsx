@@ -420,7 +420,7 @@ describe("后端数据与操作边界", () => {
       fireEvent.change(screen.getByLabelText("今天想靠近哪份好奇？"), {
         target: { value: "深海" },
       });
-      fireEvent.click(screen.getByRole("button", { name: "寻找小体验" }));
+      fireEvent.click(screen.getByRole("button", { name: "开始探索" }));
       await waitFor(() =>
         expect(mockedApi).toHaveBeenCalledWith(
           "/agent/runs",
@@ -488,6 +488,10 @@ describe("后端数据与操作边界", () => {
     expect(toggle.tagName).toBe("SUMMARY");
     expect(help).not.toHaveAttribute("open");
     expect(within(help).getByText(rule)).not.toBeVisible();
+    if (page === "微型探索") {
+      expect(screen.getByLabelText("本次预算（元，可选）")).not.toBeVisible();
+      fireEvent.click(screen.getByText(/^探索条件：/));
+    }
     expect(
       screen.getByLabelText(
         page === "微型探索" ? "本次预算（元，可选）" : "预算上限（元，可选）",
@@ -779,13 +783,13 @@ describe("AGENT-004-A 期望收获契约", () => {
     ["想了解一点知识", "knowledge"],
     ["想动手试试看", "hands_on"],
     ["想发挥一点创意", "creative"],
-    ["还没想好", undefined],
+    ["交给星屿", undefined],
   ])("%s 仅提交时传递本次方向", async (label, direction) => {
     backend();
     render(<App />);
     await screen.findByText("Mock 模式 · 规则生成");
     fireEvent.click(screen.getByRole("button", { name: "微型探索" }));
-    expect(screen.getByRole("radio", { name: /还没想好/ })).toBeChecked();
+    expect(screen.getByRole("radio", { name: /交给星屿/ })).toBeChecked();
     const before = mockedApi.mock.calls.length;
     fireEvent.click(screen.getByRole("radio", { name: new RegExp(label) }));
     expect(mockedApi.mock.calls.length).toBe(before);
@@ -794,7 +798,7 @@ describe("AGENT-004-A 期望收获契约", () => {
     fireEvent.change(screen.getByLabelText("今天想靠近哪份好奇？"), {
       target: { value: "海洋" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "寻找小体验" }));
+    fireEvent.click(screen.getByRole("button", { name: "开始探索" }));
     await waitFor(() =>
       expect(
         mockedApi.mock.calls.some(
@@ -1060,7 +1064,7 @@ describe("核心选星与澄清回归", () => {
     fireEvent.change(screen.getByLabelText("选择一颗星星"), {
       target: { value: savedStar.id },
     });
-    fireEvent.click(screen.getByRole("button", { name: "寻找小体验" }));
+    fireEvent.click(screen.getByRole("button", { name: "开始探索" }));
     await waitFor(() =>
       expect(mockedApi).toHaveBeenCalledWith(
         "/agent/runs",
@@ -1107,24 +1111,54 @@ describe("核心选星与澄清回归", () => {
     fireEvent.change(screen.getByLabelText("选择一颗星星"), {
       target: { value: savedStar.id },
     });
-    fireEvent.click(screen.getByRole("button", { name: "寻找小体验" }));
+    fireEvent.click(screen.getByRole("button", { name: "开始探索" }));
     await screen.findByText("你想探索海洋的哪一面？");
     expect(
       screen.queryByText("本次没有可查看的候选或澄清，请查看运行详情。"),
     ).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "让星屿帮我选" }));
+    fireEvent.click(
+      screen.getAllByRole("button", { name: "让星屿帮我选" }).at(-1)!,
+    );
     await waitFor(() =>
       expect(mockedApi).toHaveBeenCalledWith(
         "/agent/runs",
         "POST",
         expect.objectContaining({
           selected_star_id: savedStar.id,
-          available_minutes: 15,
-          energy_level: "low",
+          available_minutes: null,
+          energy_level: null,
           text: expect.stringContaining("让星屿帮我选"),
         }),
         expect.any(String),
       ),
     );
   });
+});
+
+it("切换Star清空旧问题材料与方向，真实卡片保持选中", async () => {
+  backend(true, null, [
+    savedStar,
+    { ...savedStar, id: "star-2", title: "音乐" },
+  ]);
+  render(<App />);
+  await screen.findByText("Mock 模式 · 规则生成");
+  fireEvent.click(screen.getByRole("button", { name: "微型探索" }));
+  const cards = screen.getByLabelText("探索星星卡片");
+  fireEvent.click(within(cards).getByRole("button", { name: /海洋/ }));
+  fireEvent.change(screen.getByLabelText("今天想靠近哪份好奇？"), {
+    target: { value: "旧问题" },
+  });
+  fireEvent.click(screen.getByRole("radio", { name: /想了解一点知识/ }));
+  fireEvent.change(screen.getByLabelText("有想一起看的材料吗？（选填）"), {
+    target: { value: "旧材料" },
+  });
+  fireEvent.click(within(cards).getByRole("button", { name: /音乐/ }));
+  expect(screen.getByLabelText("今天想靠近哪份好奇？")).toHaveValue("");
+  expect(screen.getByRole("radio", { name: /交给星屿/ })).toBeChecked();
+  expect(within(cards).getByRole("button", { name: /音乐/ })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  fireEvent.click(screen.getByRole("radio", { name: /想了解一点知识/ }));
+  expect(screen.getByLabelText("有想一起看的材料吗？（选填）")).toHaveValue("");
 });

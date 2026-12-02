@@ -18,6 +18,7 @@ import {
   Activity,
 } from "lucide-react";
 import { api, ApiError } from "./api";
+import { StarHistory } from "./StarHistory";
 import {
   Empty,
   ListInput,
@@ -69,6 +70,7 @@ const autonomousStopNames: Record<string, string> = {
   invalid_evidence: "最终依据未通过校验，没有保留建议",
 };
 const directionOptions = [
+  { value: "", title: "交给星屿", text: "让星屿根据好奇与条件决定。" },
   {
     value: "knowledge",
     title: "想了解一点知识",
@@ -84,7 +86,6 @@ const directionOptions = [
     title: "想发挥一点创意",
     text: "通过构思、设计或表达继续探索。",
   },
-  { value: "", title: "还没想好", text: "先不限定方向。" },
 ] as const;
 
 type Page =
@@ -274,7 +275,7 @@ export default function App() {
     setStarEditing(false);
     updateSelectedStar(star);
   }
-  const [minutes, setMinutes] = useState("15");
+  const [minutes, setMinutes] = useState("");
   const [budget, setBudget] = useState("");
   const [material, setMaterial] = useState("");
   const [materialLabel, setMaterialLabel] = useState("");
@@ -284,7 +285,7 @@ export default function App() {
   >("star");
   const [selectedStarId, setSelectedStarId] = useState("");
   const [direction, setDirection] = useState<ExplorationDirection | "">("");
-  const [energy, setEnergy] = useState<Energy | "">("low");
+  const [energy, setEnergy] = useState<Energy | "">("");
   const [replenishing, setReplenishing] = useState<Run | null>(null);
   const exploreQuestion = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -312,6 +313,29 @@ export default function App() {
     setError("");
     setNotice("");
     setReplenishing(run);
+    setPage("explore");
+  }
+  const [exploreQuery, setExploreQuery] = useState("");
+  const [exploreMatches, setExploreMatches] = useState<string[] | null>(null);
+  function beginExploration(
+    id = "",
+    question = "",
+    mode: "star" | "free" | "inspiration" = "star",
+  ) {
+    setSelectedStarId(id);
+    setExploreQuery("");
+    setExploreMatches(null);
+    setExplorationMode(mode);
+    setText(question);
+    setMaterial("");
+    setMaterialLabel("");
+    setMaterialUrl("");
+    setDirection("");
+    setExploreRun(null);
+    setReplenishing(null);
+    setError("");
+    setNotice("");
+    setSelectedStar(null);
     setPage("explore");
   }
   const [query, setQuery] = useState("");
@@ -1067,6 +1091,45 @@ export default function App() {
                       >
                         查看本次执行过程
                       </button>
+                      <div className="explore-stars">
+                        {autonomousRun.state.autonomous?.final?.star_ids
+                          .map((id) => stars.find((s) => s.id === id))
+                          .filter(
+                            (s): s is Star => !!s && s.status !== "archived",
+                          )
+                          .map((s) => (
+                            <article key={s.id}>
+                              <h3>{s.title}</h3>
+                              <p>{s.description}</p>
+                              <button onClick={() => viewStar(s.id)}>
+                                查看这颗星星
+                              </button>
+                              <button
+                                className="primary"
+                                onClick={() =>
+                                  beginExploration(
+                                    s.id,
+                                    autonomousRun.state.autonomous?.final
+                                      ?.direction || "",
+                                  )
+                                }
+                              >
+                                从这颗星星开始探索
+                              </button>
+                              <button onClick={() => setAutonomousRun(null)}>
+                                暂时放下
+                              </button>
+                            </article>
+                          ))}
+                      </div>
+                      {!stars.some((s) => s.status !== "archived") && (
+                        <button
+                          className="secondary"
+                          onClick={() => beginExploration("", "", "free")}
+                        >
+                          探索新的好奇
+                        </button>
+                      )}
                       <LearningResult
                         run={autonomousRun}
                         onContinue={startContinuation}
@@ -1344,7 +1407,9 @@ export default function App() {
                           <SavedStarNextStep
                             disabled={busy}
                             onView={() => viewStar(draftDecision.star_id!)}
-                            onExplore={() => setPage("explore")}
+                            onExplore={() =>
+                              beginExploration(draftDecision.star_id!)
+                            }
                           />
                         )}
                     </>
@@ -1402,7 +1467,7 @@ export default function App() {
                   <SavedStarNextStep
                     disabled={busy}
                     onView={() => viewStar(savedStarId)}
-                    onExplore={() => setPage("explore")}
+                    onExplore={() => beginExploration(savedStarId)}
                   />
                 </section>
               )}
@@ -1657,47 +1722,123 @@ export default function App() {
                     });
                   }}
                 >
-                  <label>
-                    探索方式
-                    <select
-                      aria-label="探索方式"
-                      value={explorationMode}
-                      onChange={(e) =>
-                        setExplorationMode(
-                          e.target.value as typeof explorationMode,
-                        )
-                      }
-                    >
-                      <option value="star">从已有Star出发</option>
-                      <option value="inspiration">
-                        没有明确方向，让星屿找灵感
-                      </option>
-                      <option value="free">新的好奇，自由探索</option>
-                    </select>
-                  </label>
                   {explorationMode === "star" && (
-                    <label>
-                      选择一颗星星
-                      <select
-                        aria-label="选择一颗星星"
-                        value={selectedStarId}
-                        onChange={(e) => setSelectedStarId(e.target.value)}
+                    <>
+                      <label>
+                        找一颗星星
+                        <input
+                          aria-label="搜索探索星星"
+                          value={exploreQuery}
+                          onChange={(e) => {
+                            setExploreQuery(e.target.value);
+                            setExploreMatches(null);
+                          }}
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={() =>
+                          act(async () => {
+                            const matches = await api<{ star_id: string }[]>(
+                              "/search?q=" + encodeURIComponent(exploreQuery),
+                            );
+                            setExploreMatches(matches.map((m) => m.star_id));
+                          })
+                        }
                       >
-                        <option value="">
-                          选择真实Star（也可直接填写新的好奇）
-                        </option>
+                        搜索档案
+                      </button>
+                      <div className="explore-stars" aria-label="探索星星卡片">
                         {stars
-                          .filter((s) => s.status !== "archived")
+                          .filter(
+                            (s) =>
+                              s.status !== "archived" &&
+                              (exploreMatches
+                                ? exploreMatches.includes(s.id)
+                                : !exploreQuery ||
+                                  (
+                                    s.title +
+                                    s.description +
+                                    s.category
+                                  ).includes(exploreQuery)),
+                          )
+                          .sort(
+                            (a, b) =>
+                              Number(b.id === selectedStarId) -
+                              Number(a.id === selectedStarId),
+                          )
+                          .slice(0, 8)
                           .map((s) => (
-                            <option key={s.id} value={s.id}>
-                              {s.title}
-                            </option>
+                            <button
+                              type="button"
+                              key={s.id}
+                              aria-pressed={selectedStarId === s.id}
+                              disabled={busy}
+                              onClick={() => beginExploration(s.id)}
+                            >
+                              <strong>{s.title}</strong>
+                              <span>{s.description.slice(0, 100)}</span>
+                              <small>
+                                {s.category} ·{" "}
+                                {selectedStarId === s.id
+                                  ? "已选中"
+                                  : "选择这颗星星"}
+                              </small>
+                            </button>
                           ))}
-                      </select>
-                    </label>
+                      </div>
+                      <details>
+                        <summary>按名称选择星星</summary>
+                        <label>
+                          选择一颗星星
+                          <select
+                            aria-label="选择一颗星星"
+                            value={selectedStarId}
+                            onChange={(e) => beginExploration(e.target.value)}
+                          >
+                            <option value="">选择一颗星星</option>
+                            {stars
+                              .filter((s) => s.status !== "archived")
+                              .map((s) => (
+                                <option key={s.id} value={s.id}>
+                                  {s.title}
+                                </option>
+                              ))}
+                          </select>
+                        </label>
+                      </details>
+                    </>
                   )}
+                  <div className="button-row">
+                    <button
+                      type="button"
+                      className="secondary"
+                      disabled={busy}
+                      onClick={() => beginExploration("", "", "star")}
+                    >
+                      从已有星星出发
+                    </button>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => beginExploration("", "", "inspiration")}
+                    >
+                      让星屿帮我选
+                    </button>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      className="secondary"
+                      onClick={() => beginExploration("", "", "free")}
+                    >
+                      探索新的好奇
+                    </button>
+                  </div>
                   <label>
-                    今天想靠近哪份好奇？（选星后可留空）
+                    {selectedStarId
+                      ? "关于这颗星星，有没有特别想知道的？（可留空）"
+                      : "今天想靠近哪份好奇？"}
                     <input
                       required={explorationMode === "free"}
                       value={text}
@@ -1705,7 +1846,11 @@ export default function App() {
                       aria-label="今天想靠近哪份好奇？"
                       ref={exploreQuestion}
                       maxLength={12000}
-                      placeholder="使用档案里的关键词，如：海洋、星空…"
+                      placeholder={
+                        selectedStarId
+                          ? "也可以留空，让星屿从收藏本身出发"
+                          : "说说此刻的好奇…"
+                      }
                     />
                   </label>
                   {!replenishing && (
@@ -1741,7 +1886,8 @@ export default function App() {
                     </fieldset>
                   )}
                   {direction === "knowledge" && (
-                    <div className="learning-input">
+                    <details className="learning-input" open={!!replenishing}>
+                      <summary>自带材料（选填）</summary>
                       <label>
                         {replenishing
                           ? "本次一起看的材料（必填）"
@@ -1785,82 +1931,94 @@ export default function App() {
                           <p className="material-preview">{material}</p>
                         </details>
                       )}
-                    </div>
+                    </details>
                   )}
-                  <div className="field-grid three">
-                    <label>
-                      可用时间（分钟，可选）
-                      <input
-                        aria-label="可用时间（分钟，可选）"
-                        aria-describedby="explore-minutes-hint"
-                        type="number"
-                        min={1}
-                        max={1440}
-                        value={minutes}
-                        onChange={(e) => setMinutes(e.target.value)}
-                      />
-                      <span className="field-hint" id="explore-minutes-hint">
-                        留空用偏好最长时间；填写本次可用上限。
-                      </span>
-                    </label>
-                    <label>
-                      本次预算（元，可选）
-                      <input
-                        aria-label="本次预算（元，可选）"
-                        aria-describedby="explore-budget-hint"
-                        type="number"
-                        min={0}
-                        max={100000}
-                        step="0.01"
-                        value={budget}
-                        onChange={(e) => setBudget(e.target.value)}
-                      />
-                      <span className="field-hint" id="explore-budget-hint">
-                        留空仍遵守偏好上限；0 元为零预算；同时设置取更低上限。
-                      </span>
-                    </label>
-                    <label>
-                      当前精力（必选）
-                      <select
-                        aria-label="当前精力（必选）"
-                        aria-describedby="explore-energy-hint"
-                        value={energy}
-                        onChange={(e) =>
-                          setEnergy(e.target.value as Energy | "")
-                        }
-                      >
-                        <option value="">未设置，沿用偏好</option>
-                        {Object.entries(energyNames).map(([k, v]) => (
-                          <option key={k} value={k}>
-                            {v}
-                          </option>
-                        ))}
-                      </select>
-                      <span className="field-hint" id="explore-energy-hint">
-                        按本次与偏好中的较低精力上限推荐。
-                      </span>
-                    </label>
-                  </div>
-                  <details className="form-help">
-                    <summary>查看时间、预算和精力规则</summary>
-                    <ul>
-                      <li>
-                        时间为 1–1440
-                        分钟，同时设置时取较短上限，仍需达到偏好最短时间；时间冲突会要求澄清。
-                      </li>
-                      <li>
-                        预算为 0–100000
-                        元；本次和偏好均留空时不额外限制，有上限时未知成本无法通过检查。
-                      </li>
-                      <li>
-                        精力按低、中、高比较；偏好未设置时只采用本次选择，不把未设置当作低精力。
-                      </li>
-                    </ul>
+                  <details>
+                    <summary>
+                      探索条件：{minutes || preferences.explicit.max_minutes}{" "}
+                      分钟 ·{" "}
+                      {budget ||
+                        (preferences.explicit.max_budget == null
+                          ? "预算未限定"
+                          : `${preferences.explicit.max_budget} 元`)}{" "}
+                      · {energy ? energyNames[energy] : "沿用偏好精力"}
+                    </summary>
+                    <div className="field-grid three">
+                      <label>
+                        可用时间（分钟，可选）
+                        <input
+                          aria-label="可用时间（分钟，可选）"
+                          aria-describedby="explore-minutes-hint"
+                          type="number"
+                          min={1}
+                          max={1440}
+                          value={minutes}
+                          onChange={(e) => setMinutes(e.target.value)}
+                        />
+                        <span className="field-hint" id="explore-minutes-hint">
+                          留空用偏好最长时间；填写本次可用上限。
+                        </span>
+                      </label>
+                      <label>
+                        本次预算（元，可选）
+                        <input
+                          aria-label="本次预算（元，可选）"
+                          aria-describedby="explore-budget-hint"
+                          type="number"
+                          min={0}
+                          max={100000}
+                          step="0.01"
+                          value={budget}
+                          onChange={(e) => setBudget(e.target.value)}
+                        />
+                        <span className="field-hint" id="explore-budget-hint">
+                          留空仍遵守偏好上限；0 元为零预算；同时设置取更低上限。
+                        </span>
+                      </label>
+                      <label>
+                        当前精力（可选）
+                        <select
+                          aria-label="当前精力（可选）"
+                          aria-describedby="explore-energy-hint"
+                          value={energy}
+                          onChange={(e) =>
+                            setEnergy(e.target.value as Energy | "")
+                          }
+                        >
+                          <option value="">未设置，沿用偏好</option>
+                          {Object.entries(energyNames).map(([k, v]) => (
+                            <option key={k} value={k}>
+                              {v}
+                            </option>
+                          ))}
+                        </select>
+                        <span className="field-hint" id="explore-energy-hint">
+                          按本次与偏好中的较低精力上限推荐。
+                        </span>
+                      </label>
+                    </div>
+                    <details className="form-help">
+                      <summary>查看时间、预算和精力规则</summary>
+                      <ul>
+                        <li>
+                          时间为 1–1440
+                          分钟，同时设置时取较短上限，仍需达到偏好最短时间；时间冲突会要求澄清。
+                        </li>
+                        <li>
+                          预算为 0–100000
+                          元；本次和偏好均留空时不额外限制，有上限时未知成本无法通过检查。
+                        </li>
+                        <li>
+                          精力按低、中、高比较；偏好未设置时只采用本次选择，不把未设置当作低精力。
+                        </li>
+                      </ul>
+                    </details>
                   </details>
-                  <button className="primary" disabled={busy}>
+                  <button className="primary" disabled={busy} aria-busy={busy}>
                     <Compass size={17} />
-                    {replenishing ? "提交材料，重新探索" : "寻找小体验"}
+                    {busy ? "正在探索…" : "开始探索"}
                   </button>
+                  {busy && <p role="status">星屿正在整理线索，请稍候。</p>}
                 </form>
               </section>
               {exploreRun && (
@@ -1880,6 +2038,13 @@ export default function App() {
                     }
                     onView={() => openRun(exploreRun)}
                   />
+                  {exploreRun.status === "failed" && (
+                    <p role="alert" className="soft-note">
+                      {autonomousStopNames[exploreRun.error_type || ""] ||
+                        exploreRun.summary ||
+                        "本次探索未能完成，请查看记录或调整问题后重新探索。"}
+                    </p>
+                  )}
                   <LearningResult
                     key={exploreRun.run_id}
                     run={exploreRun}
@@ -1895,6 +2060,11 @@ export default function App() {
                   {exploreRun.state.autonomous?.insufficient_reason && (
                     <p className="soft-note">
                       {exploreRun.state.autonomous.insufficient_reason}
+                    </p>
+                  )}
+                  {exploreRun.state.autonomous?.final?.creative_response && (
+                    <p className="soft-note">
+                      {exploreRun.state.autonomous.final.creative_response}
                     </p>
                   )}
                   {hasClarification(exploreRun) && (
@@ -2101,6 +2271,18 @@ export default function App() {
                     </div>
                     <p>{quest.description}</p>
                     <ProposalFacts proposal={quest} />
+                    {quest.based_on_star_ids
+                      ?.filter((id) =>
+                        stars.some(
+                          (s) => s.id === id && s.status !== "archived",
+                        ),
+                      )
+                      .slice(0, 1)
+                      .map((id) => (
+                        <button key={id} onClick={() => beginExploration(id)}>
+                          继续探索这颗星星
+                        </button>
+                      ))}
                     <ol>
                       {quest.steps.map((s, i) => (
                         <li key={i}>{s}</li>
@@ -2728,16 +2910,18 @@ export default function App() {
             ) : (
               <>
                 <StarDetails star={selectedStar} />
+                <StarHistory
+                  starId={selectedStar.id}
+                  onRun={viewRun}
+                  onQuest={viewQuest}
+                  onResume={(q) => beginExploration(selectedStar.id, q)}
+                />
                 {selectedStar.status !== "archived" && (
                   <button
                     className="secondary"
                     disabled={busy}
                     onClick={() => {
-                      setSelectedStarId(selectedStar.id);
-                      setExplorationMode("star");
-                      setText("");
-                      setSelectedStar(null);
-                      setPage("explore");
+                      beginExploration(selectedStar.id);
                     }}
                   >
                     从这颗星星探索
@@ -2826,9 +3010,9 @@ export default function App() {
                     },
                     crypto.randomUUID(),
                   );
-                  setAutonomousRun(next);
+                  setExploreRun(next);
                   setContinuation(null);
-                  setPage("home");
+                  setPage("explore");
                   return;
                 }
                 await generate({

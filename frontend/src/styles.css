@@ -1784,3 +1784,56 @@ nav button {
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+.explore-stars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.explore-stars > button,
+.explore-stars > article {
+  padding: 18px;
+  border: 1px solid #ddd2ec;
+  border-radius: 18px;
+  background: #fffaf2;
+  text-align: left;
+  min-width: 0;
+}
+.explore-stars > button {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.explore-stars > button[aria-pressed="true"] {
+  border: 2px solid #7953ad;
+  background: #f2eafa;
+}
+.explore-stars span {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.explore-stars small {
+  color: #79678b;
+}
+
+[aria-label="探索星星卡片"] {
+  max-height: 420px;
+  overflow: auto;
+  padding: 2px;
+}
+
+/* Keep utility actions consistent with the existing cream/purple controls. */
+button:not([class]) {
+  font: inherit;
+  color: var(--ink, #403451);
+  background: #f6f0fb;
+  border: 1px solid #ded2ed;
+  border-radius: 12px;
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+}
+.explore-stars {
+  max-height: 240px;
+  overflow-y: auto;
+}

@@ -131,7 +131,11 @@ export interface Run {
         output_tokens: number;
         total_tokens: number;
       } | null;
-      final: { direction: string; star_ids: string[] } | null;
+      final: {
+        direction: string;
+        star_ids: string[];
+        creative_response?: string;
+      } | null;
       question?: string;
       insufficient_reason?: string;
       stop_reason: string;

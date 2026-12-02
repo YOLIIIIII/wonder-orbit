@@ -198,7 +198,7 @@ async function generate(type: "collect" | "explore" = "collect") {
   );
   fireEvent.click(
     screen.getByRole("button", {
-      name: type === "collect" ? "整理成草稿" : "寻找小体验",
+      name: type === "collect" ? "整理成草稿" : "开始探索",
     }),
   );
 }
