@@ -1,0 +1,78 @@
+"""Repeatable public sessions. Starting a server never calls a model."""
+
+import argparse
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mode", choices=["live", "mock", "development", "evidence"], default="mock")
+    parser.add_argument("--web", action="store_true")
+    args = parser.parse_args()
+    os.chdir(ROOT)
+    live = args.mode != "mock"
+    dev = args.mode in {"development", "evidence"}
+    port = 8040 if dev else 8041 if not live else 8000
+    web_port = 5194 if dev else 5193 if not live else 5173
+    if args.web:
+        env = {**os.environ, "WONDER_API_TARGET": f"http://127.0.0.1:{port}"}
+        node = ROOT / ".tools/node/node_modules/node/bin/node.exe"
+        subprocess.run(
+            [
+                str(node) if node.exists() else "node",
+                "node_modules/vite/bin/vite.js",
+                "--host",
+                "127.0.0.1",
+                "--port",
+                str(web_port),
+                "--strictPort",
+            ],
+            cwd=ROOT / "frontend",
+            env=env,
+            check=True,
+        )
+        return
+    os.environ.update(
+        PYTHONPATH=str(ROOT / "backend"),
+        DATABASE_URL=f"sqlite:///./.cache/live-demo/session-{'closure-20261203' if dev else 'product' if live else 'mock'}.db",
+        LIVE_MODE=str(live).lower(),
+        AUTONOMOUS_LIVE=str(live).lower(),
+        MOCK_MODE=str(not live).lower(),
+        LIVE_DEVELOPMENT_BATCH=str(dev).lower(),
+        LIVE_PRODUCT_LEDGER=str(live and not dev).lower(),
+        LIVE_BATCH_ID="closure-20261203" if dev else "",
+        LIVE_BATCH_REQUEST_LIMIT="20",
+        LIVE_BATCH_TOKEN_LIMIT="50000",
+        LIVE_SESSION_REQUESTS="20",
+        LIVE_SESSION_RUNS="20",
+        AGENT_MAX_REQUESTS="5",
+        MODEL_MAX_RETRIES="0",
+        WEB_SEARCH_ENABLED=str(live).lower(),
+        SEARCH_BATCH_REQUESTS="5",
+        SEARCH_BATCH_CREDITS="10",
+        LANGSMITH_TRACING="false",
+        LANGCHAIN_TRACING_V2="false",
+    )
+    sys.path.insert(0, str(ROOT / "backend"))
+    from app.config import settings
+    from app.live_demo import validate_live_config
+
+    if live:
+        validate_live_config(settings())
+    (ROOT / ".cache/live-demo").mkdir(parents=True, exist_ok=True)
+    if args.mode != "evidence":
+        subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], check=True)
+        subprocess.run([sys.executable, "scripts/seed_demo.py"], check=True)
+    import uvicorn
+
+    print(f"{args.mode}: http://127.0.0.1:{web_port}; API {port}; generation only on submission")
+    uvicorn.run("app.main:app", host="127.0.0.1", port=port, workers=1)
+
+
+if __name__ == "__main__":
+    main()

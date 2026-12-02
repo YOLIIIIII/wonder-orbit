@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def seed():
     config = Settings()
     expected = "sqlite:///./.cache/intern-demo/demo.db"
+    if config.effective_mock and config.database_url == "sqlite:///./.cache/live-demo/session-mock.db":
+        expected = config.database_url
     if config.autonomous_live:
         from app.live_demo import validate_live_config
 

@@ -117,14 +117,15 @@ def test_search_budget_persists(tmp_path):
 
 
 @pytest.mark.parametrize("bad", [False, True])
-def test_rag_http_and_citation_gate(client, product, monkeypatch, bad):
+@pytest.mark.parametrize("summary_only", [False, True])
+def test_rag_http_and_citation_gate(client, product, monkeypatch, bad, summary_only):
     source = dict(
         source_id="src-real",
         url="https://example.org/science",
         title="Public science",
         summary="summary",
         text="Bioluminescence involves a chemical reaction that produces light.",
-        text_kind="extracted_excerpt",
+        text_kind="search_summary" if summary_only else "extracted_excerpt",
         read=False,
     )
 
@@ -137,7 +138,10 @@ def test_rag_http_and_citation_gate(client, product, monkeypatch, bad):
             return [dict(source)]
 
         def extract(self, url):
-            pytest.fail("use cached text")
+            if not summary_only:
+                pytest.fail("use cached text")
+            self.extracts += 1
+            return source["text"]
 
     monkeypatch.setattr(main, "TavilyProvider", lambda c: Provider())
     requests = []
@@ -197,7 +201,7 @@ def test_unavailable_and_arbitrary_source(client, product, monkeypatch):
 
     monkeypatch.setattr(autonomous, "live_client", lambda c: SDK())
     run = client.post("/api/agent/autonomous", json={"text": "public science"}).json()
-    assert run["error_type"] == "web_search_unavailable"
+    assert run["error_type"] == "tool_not_available_in_stage"
     assert not run["state"]["citations"]
     assert not web_search.SEARCH_BUDGET.exists()
 
@@ -309,7 +313,7 @@ def test_arbitrary_source_id_never_calls_transport(client, product, monkeypatch)
 
     monkeypatch.setattr(autonomous, "live_client", lambda c: SDK())
     response = client.post("/api/agent/autonomous", json={"text": "公开问题"}).json()
-    assert response["error_type"] == "tool_error"
+    assert response["error_type"] == "tool_not_available_in_stage"
     assert SearchBudget().snapshot()["requests"] == 0
 
 

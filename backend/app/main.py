@@ -18,6 +18,7 @@ from .models import AgentRun, Quest, QuestStar, Reflection, Star, UserPreference
 from .retrieval import record_dict, relations, search, star_dict
 from .schemas import AgentRequest, Decision, Preferences, Proposal, ReflectionInput, StarInput
 from .workflow import Workflow, finish_run
+from .exploration_history import star_history
 from .autonomous import AutonomousExplorer, ExploreGoal, decision_client
 from .web_search import TavilyProvider, SearchBudget
 
@@ -171,7 +172,13 @@ def run_autonomous(goal, session, key, payload=None):
                 from .live_budget import ProductClient, available_product_requests
 
                 request_limit = min(config.agent_max_requests, available_product_requests(config))
-                if request_limit < (2 if context_sources else 3):
+                if request_limit < (
+                    2
+                    if context_sources
+                    else 3
+                    if goal.exploration_direction == "knowledge" or goal.exploration_mode is None
+                    else 1
+                ):
                     raise BudgetExhausted("insufficient_request_budget")
                 run.state = {**run.state, "request_limit": request_limit}
 
@@ -243,7 +250,9 @@ def product_budget_snapshot():
         value = session_budget(config.live_session_runs, config.live_session_requests).snapshot()
         ledger = development_budget(config)
         if ledger:
-            value["development_batch"] = ledger.snapshot()
+            value["product_session" if config.live_product_ledger else "development_batch"] = (
+                ledger.snapshot()
+            )
         return value
     return live_budget.snapshot() if config.autonomous_live else None
 
@@ -300,6 +309,12 @@ def list_stars(session: DB, q: str = "", category: str | None = None, status: st
 @app.get("/api/stars/{star_id}")
 def get_star(star_id: str, session: DB):
     return star_dict(require(session, Star, star_id))
+
+
+@app.get("/api/stars/{star_id}/history")
+def get_star_history(star_id: str, session: DB):
+    require(session, Star, star_id)
+    return star_history(session, star_id)
 
 
 @app.post("/api/stars", status_code=201)
@@ -385,7 +400,7 @@ def create_run(request: AgentRequest, session: DB, key: Key = None):
     if (
         settings().live_mode
         and request.request_type == "explore"
-        and (request.exploration_direction == "knowledge" or request.exploration_mode == "inspiration")
+        and (request.exploration_mode is not None or request.exploration_direction == "knowledge")
         and request.learning_source is None
         and request.parent_run_id is None
     ):
@@ -449,7 +464,7 @@ def decide(run_id: str, data: Decision, session: DB):
         raise HTTPException(404, "运行不存在")
     if run.status not in {"awaiting_decision", "decided"}:
         raise HTTPException(409, "当前运行不可审批")
-    index = str(data.index) if run.request_type == "explore" else "star"
+    index = str(data.index) if run.request_type in {"explore", "autonomous"} else "star"
     fingerprint = hashlib.sha256(data.model_dump_json().encode()).hexdigest()
     if index in run.decisions:
         decision = run.decisions[index]
@@ -459,7 +474,7 @@ def decide(run_id: str, data: Decision, session: DB):
     if run.request_type == "collect":
         if data.index != 0 or data.edited_proposal is not None:
             raise HTTPException(422, "草稿审批参数无效")
-    elif run.request_type == "explore":
+    elif run.request_type in {"explore", "autonomous"}:
         if data.index >= len(run.state.get("proposals", [])) or data.edited_star is not None:
             raise HTTPException(422, "候选索引或参数无效")
     else:
@@ -488,7 +503,7 @@ def decide(run_id: str, data: Decision, session: DB):
                 "validate_quest_proposal",
                 {
                     "proposal": proposal.model_dump(),
-                    "request": run.state["request"],
+                    "request": {"request_type": "explore", **run.state["request"]},
                     "preferences": preferences,
                     "allowed_ids": [s["star_id"] for s in run.state["related_stars"]],
                 },
@@ -506,7 +521,7 @@ def decide(run_id: str, data: Decision, session: DB):
                 )
             )
     run.decisions = {**run.decisions, index: result}
-    total = len(run.state.get("proposals", [])) if run.request_type == "explore" else 1
+    total = len(run.state.get("proposals", [])) if run.request_type in {"explore", "autonomous"} else 1
     run.status = "decided" if len(run.decisions) >= total else "awaiting_decision"
     try:
         session.commit()

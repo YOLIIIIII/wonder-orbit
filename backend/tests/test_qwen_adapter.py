@@ -334,7 +334,7 @@ def test_missing_reason_is_added_and_collect_prompt_is_scoped(wire):
     prompt = wire.calls[0]["body"]["messages"][0]["content"]
     assert "明确的个人动机依据" in prompt and "小时候看过星空纪录片" in prompt
     assert "科学因果" in prompt and "否定的动机" in prompt
-    assert "不能购买物品、联网或假定有任何设备" in prompt
+    assert "不假定任何设备材料" in prompt
     wire.message["tool_calls"] = [
         tool({"proposals": [], "questions": ["请补充"]}, name="generate_quest_proposal")
     ]

@@ -1,9 +1,21 @@
 """Allowlisted, in-memory protocol metadata. Never serialize an SDK response."""
 
 from importlib.metadata import version
+import json
 
 SDK_PACKAGES = ("langchain-openai", "langchain-core", "openai", "pydantic")
-KNOWN_TOOLS = {"generate_quest_proposal", "create_star_draft"}
+KNOWN_TOOLS = {
+    "generate_quest_proposal",
+    "create_star_draft",
+    "choose_next_action",
+    "submit_exploration_result",
+    "finish_knowledge",
+    "finish_exploration",
+    "finish_activity",
+    "web_search",
+    "read_source",
+    "ask_clarification",
+}
 
 
 def sdk_versions():
@@ -32,6 +44,23 @@ def value_type(value):
         ),
         "unknown",
     )
+
+
+def argument_shape(value):
+    if not isinstance(value, str):
+        return {"arguments_length": len(json.dumps(value, ensure_ascii=False)), "parse_status": "sdk_parsed"}
+    try:
+        parsed = json.loads(value)
+        status = "valid_object" if isinstance(parsed, dict) else "non_object_json"
+    except json.JSONDecodeError as exc:
+        status = "invalid_json"
+        return {
+            "arguments_length": len(value),
+            "parse_status": status,
+            "json_error_position": exc.pos,
+            "near_end": exc.pos >= len(value) - 8,
+        }
+    return {"arguments_length": len(value), "parse_status": status}
 
 
 def protocol_diagnostics(message, expected):
@@ -65,6 +94,7 @@ def protocol_diagnostics(message, expected):
                 name=safe_name(c.get("name")),
                 arguments_present="args" in c,
                 arguments_type=value_type(c.get("args")),
+                **argument_shape(c.get("args")),
             )
             for group, calls in (("valid", valid), ("invalid", invalid))
             for c in calls
@@ -72,6 +102,7 @@ def protocol_diagnostics(message, expected):
         finish_reason=finish
         if finish in ("stop", "length", "tool_calls", "function_call", "content_filter")
         else None,
+        truncated=finish == "length",
         sdk_usage=counts or None,
         sdk_versions=sdk_versions(),
     )

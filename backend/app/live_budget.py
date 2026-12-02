@@ -69,6 +69,15 @@ def session_budget(runs, requests):
 
 
 def development_budget(config):
+    if getattr(config, "live_product_ledger", False):
+        from sqlalchemy.engine import make_url
+
+        batch = Path(make_url(config.database_url).database).stem
+        return DevelopmentBudget(
+            BATCH_PATH.parent.parent / batch / "product-budget.sqlite3",
+            config.live_session_requests,
+            config.live_batch_token_limit,
+        )
     if not getattr(config, "live_development_batch", False):
         return None
     batch = getattr(config, "live_batch_id", None)

@@ -1,7 +1,7 @@
 """RAG terminal contract: model supplies IDs and exact quotes, never URLs."""
 
 from pydantic import Field, model_validator
-from .schemas import StrictModel, LearningCard, LearningSource
+from .schemas import StrictModel, LearningCard, LearningSource, Proposal
 from .learning import resolve_learning_offsets
 
 
@@ -10,6 +10,11 @@ class WebSearch(StrictModel):
 
 
 class ReadSource(StrictModel):
+    focus: str = Field(
+        default="",
+        max_length=200,
+        description="可选：用原文语言填写本题关键短语，优先读取相关段落而非网页开头。",
+    )
     source_id: str = Field(min_length=1, max_length=100, pattern=r"^src-[A-Za-z0-9_-]+$")
 
 
@@ -47,6 +52,30 @@ class Knowledge(StrictModel):
     citations: list[Citation] = Field(min_length=1, max_length=8)
 
 
+class KnowledgeTerminal(StrictModel):
+    star_ids: list[str] = Field(default_factory=list, max_length=3)
+    knowledge: Knowledge | None = None
+    insufficient_reason: str | None = Field(default=None, min_length=1, max_length=300)
+
+
+class ActivityTerminal(StrictModel):
+    activity: Proposal | None = None
+    creative_response: str | None = Field(default=None, min_length=1, max_length=2000)
+    insufficient_reason: str | None = Field(default=None, min_length=1, max_length=300)
+
+    @model_validator(mode="after")
+    def one_result(self):
+        if (
+            sum(
+                value is not None
+                for value in (self.activity, self.creative_response, self.insufficient_reason)
+            )
+            != 1
+        ):
+            raise ValueError("one_activity_or_creation_required")
+        return self
+
+
 class RagTerminal(StrictModel):
     @model_validator(mode="before")
     @classmethod
@@ -70,16 +99,23 @@ class RagTerminal(StrictModel):
     direction: str | None = Field(default=None, min_length=1, max_length=1000)
     star_ids: list[str] = Field(default_factory=list, max_length=3)
     knowledge: Knowledge | None = None
+    activity: Proposal | None = None
+    creative_response: str | None = Field(default=None, min_length=1, max_length=2000)
     insufficient_reason: str | None = Field(default=None, min_length=1, max_length=300)
 
     @model_validator(mode="after")
     def valid_result(self):
+        if self.activity and not self.direction:
+            self.direction = self.activity.title
+            self.star_ids = self.activity.based_on_star_ids
+        if self.creative_response and not self.direction:
+            self.direction = "自由创作"
         if self.knowledge is not None and not self.direction and not self.insufficient_reason:
             self.direction = self.knowledge.interest_relevance or "回答本次知识问题"
         if self.insufficient_reason:
-            if self.direction or self.star_ids or self.knowledge:
+            if self.direction or self.star_ids or self.knowledge or self.activity or self.creative_response:
                 raise ValueError("exclusive_terminal_result")
-        elif not self.direction or (not self.star_ids and not self.knowledge):
+        elif not self.direction or (not self.star_ids and not self.knowledge and not self.creative_response):
             raise ValueError("grounded_direction_required")
         return self
 
@@ -157,3 +193,18 @@ def source_passages(text):
             )
         start = end
     return result
+
+
+def select_source_passages(text, focus="", max_characters=3000):
+    """Pick relevant original spans without changing IDs or exact offsets."""
+    from .retrieval import tokens
+
+    passages = source_passages(text)
+    terms = tokens(focus)
+    ranked = sorted(passages, key=lambda p: (-len(terms & tokens(p["text"])), p["start"]))
+    chosen, used = [], 0
+    for passage in ranked:
+        if used + len(passage["text"]) <= max_characters:
+            chosen.append(passage)
+            used += len(passage["text"])
+    return sorted(chosen, key=lambda p: p["start"])

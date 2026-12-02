@@ -259,7 +259,7 @@ def test_offline_constraints_match_existing_tool(changes):
             "allowed_ids": case["retrieved_star_ids"],
         }
     )
-    tool = SimpleNamespace(session=SimpleNamespace(get=lambda *_: True))
+    tool = SimpleNamespace(session=SimpleNamespace(get=lambda *_: SimpleNamespace(status="collected")))
     expected = ToolRegistry.validate_quest_proposal(tool, args)["valid"]
     assert (checker.evaluate(data)["deterministic"]["failed"] == 0) == expected
 
