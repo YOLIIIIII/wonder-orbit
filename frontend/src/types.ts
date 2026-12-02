@@ -62,6 +62,8 @@ export interface LearningCard {
   source_url: string | null;
 }
 export interface AgentRequest {
+  selected_star_id?: string;
+  exploration_mode?: "star" | "inspiration" | "free";
   parent_run_id?: string;
   learning_source?: { text: string; label: string | null; url: string | null };
   exploration_direction?: ExplorationDirection | null;
@@ -131,6 +133,7 @@ export interface Run {
       } | null;
       final: { direction: string; star_ids: string[] } | null;
       question?: string;
+      insufficient_reason?: string;
       stop_reason: string;
       mode: string;
     };

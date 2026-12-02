@@ -48,6 +48,8 @@ import type {
 
 const autonomousStopNames: Record<string, string> = {
   completed: "探索完成",
+  context_budget_exhausted:
+    "本次上下文超过长度保护，已停止；请缩短材料或问题后重试。",
   search_budget_exhausted: "本次搜索额度不足，已停止检索。",
   insufficient_sources: "检索资料不足以支持可靠回答，可以换个问法或补充材料。",
   clarification_required: "需要你补充一点信息",
@@ -154,14 +156,20 @@ function hasPendingResult(run: Run) {
     !!run.state.proposals?.some((_, i) => !run.decisions[String(i)])
   );
 }
+export function clarificationQuestions(run: Run) {
+  const question =
+    run.state.autonomous?.stop_reason === "clarification_required"
+      ? run.state.autonomous.question
+      : undefined;
+  return [
+    ...new Set([
+      ...(run.state.questions || []),
+      ...(question ? [question] : []),
+    ]),
+  ];
+}
 function hasClarification(run: Run) {
-  return (
-    run.status === "awaiting_decision" &&
-    run.request_type === "explore" &&
-    !run.state.proposals?.length &&
-    !run.state.learning_card &&
-    !!run.state.questions?.length
-  );
+  return !run.state.learning_card && !!clarificationQuestions(run).length;
 }
 function canRetry(run: Run) {
   return (
@@ -271,6 +279,10 @@ export default function App() {
   const [material, setMaterial] = useState("");
   const [materialLabel, setMaterialLabel] = useState("");
   const [materialUrl, setMaterialUrl] = useState("");
+  const [explorationMode, setExplorationMode] = useState<
+    "star" | "inspiration" | "free"
+  >("star");
+  const [selectedStarId, setSelectedStarId] = useState("");
   const [direction, setDirection] = useState<ExplorationDirection | "">("");
   const [energy, setEnergy] = useState<Energy | "">("low");
   const [replenishing, setReplenishing] = useState<Run | null>(null);
@@ -281,6 +293,10 @@ export default function App() {
   function startReplenishing(run: Run) {
     const request = run.state.request;
     setText(request.text);
+    setSelectedStarId(request.selected_star_id || "");
+    setExplorationMode(
+      request.exploration_mode || (request.selected_star_id ? "star" : "free"),
+    );
     setMaterial(request.learning_source?.text || "");
     setMaterialLabel(request.learning_source?.label || "");
     setMaterialUrl(request.learning_source?.url || "");
@@ -861,6 +877,7 @@ export default function App() {
                             "POST",
                             {
                               text: autonomousGoal,
+                              exploration_mode: "inspiration",
                               available_minutes:
                                 autonomousMinutes === ""
                                   ? null
@@ -1521,7 +1538,7 @@ export default function App() {
                   <p>
                     {hasStars
                       ? "归档星星不会用于推荐。请在档案中将一颗星星改为已收藏，或继续收集。"
-                      : "探索需要已有的兴趣依据。请先收集并确认一颗星星，再用档案里的关键词探索。"}
+                      : "你可以先收藏一颗星星，也可以选择新的好奇，直接自由探索。"}
                   </p>
                   <button
                     className="secondary"
@@ -1563,7 +1580,13 @@ export default function App() {
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
-                    if (!text.trim() || (replenishing && !material.trim())) {
+                    if (
+                      (explorationMode === "free" && !text.trim()) ||
+                      (explorationMode === "star" &&
+                        !selectedStarId &&
+                        !text.trim()) ||
+                      (replenishing && !material.trim())
+                    ) {
                       setError("请填写问题，并补充非空白的原始材料后再探索。");
                       return;
                     }
@@ -1600,7 +1623,20 @@ export default function App() {
                     act(async () => {
                       await generate({
                         request_type: "explore",
-                        text,
+                        text:
+                          text.trim() ||
+                          (explorationMode === "inspiration"
+                            ? "请从我的兴趣档案选一个有意思的探索方向。"
+                            : "从这颗星星出发，自主选择一个有意思的切入点。"),
+                        exploration_mode:
+                          selectedStarId && explorationMode === "star"
+                            ? "star"
+                            : explorationMode === "star"
+                              ? "free"
+                              : explorationMode,
+                        ...(selectedStarId && explorationMode === "star"
+                          ? { selected_star_id: selectedStarId }
+                          : {}),
                         ...(direction
                           ? { exploration_direction: direction }
                           : {}),
@@ -1622,9 +1658,48 @@ export default function App() {
                   }}
                 >
                   <label>
-                    今天想靠近哪份好奇？（必填）
+                    探索方式
+                    <select
+                      aria-label="探索方式"
+                      value={explorationMode}
+                      onChange={(e) =>
+                        setExplorationMode(
+                          e.target.value as typeof explorationMode,
+                        )
+                      }
+                    >
+                      <option value="star">从已有Star出发</option>
+                      <option value="inspiration">
+                        没有明确方向，让星屿找灵感
+                      </option>
+                      <option value="free">新的好奇，自由探索</option>
+                    </select>
+                  </label>
+                  {explorationMode === "star" && (
+                    <label>
+                      选择一颗星星
+                      <select
+                        aria-label="选择一颗星星"
+                        value={selectedStarId}
+                        onChange={(e) => setSelectedStarId(e.target.value)}
+                      >
+                        <option value="">
+                          选择真实Star（也可直接填写新的好奇）
+                        </option>
+                        {stars
+                          .filter((s) => s.status !== "archived")
+                          .map((s) => (
+                            <option key={s.id} value={s.id}>
+                              {s.title}
+                            </option>
+                          ))}
+                      </select>
+                    </label>
+                  )}
+                  <label>
+                    今天想靠近哪份好奇？（选星后可留空）
                     <input
-                      required
+                      required={explorationMode === "free"}
                       value={text}
                       onChange={(e) => setText(e.target.value)}
                       aria-label="今天想靠近哪份好奇？"
@@ -1811,21 +1886,79 @@ export default function App() {
                     onContinue={startContinuation}
                     onReplenish={startReplenishing}
                   />
+                  {!exploreRun.state.learning_card &&
+                    exploreRun.state.autonomous?.final?.direction && (
+                      <p className="soft-note">
+                        {exploreRun.state.autonomous.final.direction}
+                      </p>
+                    )}
+                  {exploreRun.state.autonomous?.insufficient_reason && (
+                    <p className="soft-note">
+                      {exploreRun.state.autonomous.insufficient_reason}
+                    </p>
+                  )}
+                  {hasClarification(exploreRun) && (
+                    <div className="button-row">
+                      <button
+                        onClick={() => {
+                          const r = exploreRun.state.request;
+                          setText(r.text);
+                          setSelectedStarId(r.selected_star_id || "");
+                          setExplorationMode(r.exploration_mode || "free");
+                          setDirection(r.exploration_direction || "");
+                          setMinutes(
+                            r.available_minutes == null
+                              ? ""
+                              : String(r.available_minutes),
+                          );
+                          setBudget(r.budget == null ? "" : String(r.budget));
+                          setEnergy(r.energy_level || "");
+                          exploreQuestion.current?.focus();
+                        }}
+                      >
+                        补充方向后重新提交
+                      </button>
+                      <button
+                        onClick={() => {
+                          const r = exploreRun.state.request;
+                          act(() =>
+                            generate({
+                              ...r,
+                              request_type: "explore",
+                              parent_run_id: undefined,
+                              text:
+                                r.text +
+                                "。让星屿帮我选一个有意思的切入点，不必再次澄清。",
+                            }),
+                          );
+                        }}
+                      >
+                        让星屿帮我选
+                      </button>
+                    </div>
+                  )}
                   {exploreRun.state.request?.parent_run_id && (
                     <p className="field-hint">
                       接续自运行 {exploreRun.state.request.parent_run_id}
                     </p>
                   )}
-                  {exploreRun.state.questions?.map((q) => (
+                  {clarificationQuestions(exploreRun).map((q) => (
                     <p className="soft-note" key={q}>
                       {q}
                     </p>
                   ))}
                   {!exploreRun.state.proposals?.length &&
-                    !exploreRun.state.questions?.length &&
+                    !clarificationQuestions(exploreRun).length &&
+                    !exploreRun.state.autonomous?.final &&
                     !exploreRun.state.learning_card && (
                       <p className="soft-note">
-                        本次没有可查看的候选或澄清，请查看运行详情。
+                        {exploreRun.status === "failed"
+                          ? autonomousStopNames[
+                              exploreRun.state.autonomous?.stop_reason ||
+                                exploreRun.error_type ||
+                                ""
+                            ] || "本次探索未完成，请查看足迹后调整方向。"
+                          : "当前资料不足以生成结果，可以补充方向或材料后再次提交。"}
                       </p>
                     )}
                   <div className="proposal-grid">
@@ -2252,7 +2385,7 @@ export default function App() {
                           接续自运行 {selectedRun.state.request.parent_run_id}
                         </p>
                       )}
-                      {selectedRun.state.questions?.map((q) => (
+                      {clarificationQuestions(selectedRun).map((q) => (
                         <p className="soft-note" key={q}>
                           {q}
                         </p>
@@ -2600,13 +2733,11 @@ export default function App() {
                     className="secondary"
                     disabled={busy}
                     onClick={() => {
-                      setAutonomousGoal(
-                        `想从「${selectedStar.title}」这颗星星出发，找一个今天可以靠近的方向。请先查阅这颗实际星星。`,
-                      );
-                      autonomousKey.current = null;
+                      setSelectedStarId(selectedStar.id);
+                      setExplorationMode("star");
+                      setText("");
                       setSelectedStar(null);
-                      setPage("home");
-                      setHomeHelpOpen(true);
+                      setPage("explore");
                     }}
                   >
                     从这颗星星探索
@@ -2682,6 +2813,13 @@ export default function App() {
                     {
                       text: continuationQuestion.trim(),
                       parent_run_id: continuation.run_id,
+                      selected_star_id:
+                        continuation.state.request.selected_star_id,
+                      exploration_mode:
+                        continuation.state.request.exploration_mode,
+                      exploration_direction:
+                        continuation.state.request.exploration_direction,
+                      energy_level: continuation.state.request.energy_level,
                       available_minutes:
                         continuation.state.request.available_minutes,
                       budget: continuation.state.request.budget,
@@ -2697,6 +2835,8 @@ export default function App() {
                   request_type: "explore",
                   exploration_direction: "knowledge",
                   parent_run_id: continuation.run_id,
+                  selected_star_id: continuation.state.request.selected_star_id,
+                  exploration_mode: continuation.state.request.exploration_mode,
                   text: continuationQuestion.trim(),
                   available_minutes:
                     continuation.state.request.available_minutes,

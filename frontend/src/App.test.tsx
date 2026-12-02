@@ -1050,3 +1050,81 @@ it("外部知识卡片展示真实来源与节选说明，保留接续入口", (
   expect(screen.getByText(/搜索摘要/)).toBeVisible();
   expect(screen.getByText(/不等于全文/)).toBeVisible();
 });
+
+describe("核心选星与澄清回归", () => {
+  it("从真实Star出发无需再次输入主题，并显式传ID", async () => {
+    backend(true, null, [savedStar]);
+    render(<App />);
+    await screen.findByText("Mock 模式 · 规则生成");
+    fireEvent.click(screen.getByRole("button", { name: "微型探索" }));
+    fireEvent.change(screen.getByLabelText("选择一颗星星"), {
+      target: { value: savedStar.id },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "寻找小体验" }));
+    await waitFor(() =>
+      expect(mockedApi).toHaveBeenCalledWith(
+        "/agent/runs",
+        "POST",
+        expect.objectContaining({
+          selected_star_id: savedStar.id,
+          exploration_mode: "star",
+        }),
+        expect.any(String),
+      ),
+    );
+  });
+  it("显示真实Autonomous澄清字段并明确提交新Run保留约束", async () => {
+    backend(true, null, [savedStar]);
+    const original = mockedApi.getMockImplementation()!;
+    let submitted: unknown;
+    mockedApi.mockImplementation(async (path, method, body, key) => {
+      if (method === "POST") submitted = body;
+      if (
+        (path === "/agent/runs" && method === "POST") ||
+        path === "/agent/runs/clarification-real-shape"
+      )
+        return {
+          run_id: "clarification-real-shape",
+          request_type: "autonomous",
+          status: "succeeded",
+          mode: "live",
+          decisions: {},
+          state: {
+            request: submitted,
+            autonomous: {
+              next_action: "clarify",
+              stop_reason: "clarification_required",
+              question: "你想探索海洋的哪一面？",
+              safe_error: null,
+            },
+          },
+        };
+      return original(path, method, body, key);
+    });
+    render(<App />);
+    await screen.findByText("Mock 模式 · 规则生成");
+    fireEvent.click(screen.getByRole("button", { name: "微型探索" }));
+    fireEvent.change(screen.getByLabelText("选择一颗星星"), {
+      target: { value: savedStar.id },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "寻找小体验" }));
+    await screen.findByText("你想探索海洋的哪一面？");
+    expect(
+      screen.queryByText("本次没有可查看的候选或澄清，请查看运行详情。"),
+    ).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "让星屿帮我选" }));
+    await waitFor(() =>
+      expect(mockedApi).toHaveBeenCalledWith(
+        "/agent/runs",
+        "POST",
+        expect.objectContaining({
+          selected_star_id: savedStar.id,
+          available_minutes: 15,
+          energy_level: "low",
+          text: expect.stringContaining("让星屿帮我选"),
+        }),
+        expect.any(String),
+      ),
+    );
+  });
+});
