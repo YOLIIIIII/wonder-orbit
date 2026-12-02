@@ -2504,3 +2504,64 @@ Playwright项目已有浏览器，无安装。独立前端5174→API8010，未�
 [GitHub Actions 46671354036](https://github.com/YOLIIIIII/wonder-orbit/actions/runs/46671354036) 对head 8c3d46cdcd71070efd064d0e368c5aa2008592f2的push执行，backend/frontend均success。经GitHub连接器读取job步骤及日志，实际后端605 passed/1 skipped/1 warning（10.65s）；随后单独配置TEST_POSTGRES_URL执行 `uv run pytest backend/tests/test_postgres.py --override-ini addopts=`：**1 passed**，不是skip。PostgreSQL16服务、迁移、alembic check、Ruff均通过；frontend npm ci、format/lint/typecheck、98 tests与build均通过。连接器没有按push分支列运行入口，所以仅发现run ID使用GitHub只读REST API，job步骤/日志用连接器核实；没有调用Qwen/Tavily。
 
 首推后git status --porcelain为空，HEAD与origin/main差异0/0；历史evals、开发账本与原证据哈希不变。.env、数据库、.cache与其他运行缓存未提交。仅停止本轮8012/5176临时Mock检查服务，用户既有服务未动。本追加只归档已完成CI结果，不修改业务代码；最终文档提交的远程检查以交付报告所列最新CI为准，不再为了自引用反复追加提交。
+
+
+<a id="corefix-20261202"></a>
+## 2026-12-02 · AGENT-010 核心链路纠偏与Token保护
+
+基线HEAD c6fd710e657e1bb178b91c70949f70ccfcab7bcb，工作目录D:/Projects/wonder-orbit。本轮未commit/push、未连接Cloud/发布、未改.env、未连接个人数据库。当前仍M3穿插M2。新增请求额度只用独立corefix-20261202账本，旧实验、历史公开证据和额度未覆盖。结构实现交付不等于科学语义验收。
+
+### 实现与验收边界
+
+三方式/显式Star ID/归档和冲突拒绝/选星免主题、初始上下文与检索/最终兴趣引用/外部科学原文分离、一次接续继承与拒替换已实现。原工作流、材料、四方向、审批保持；无新表/依赖/业务模块/记忆平台。微型探索读取autonomous.question，旧questions仍兼容；补方向明确新Run，保留Star/约束，原Run不变。新旧知识、兴趣方向、澄清、资料不足、失败各有显示；原文继续折叠与归组。
+
+记录纠正（2026-12-02）：用户此前已经提供完整 State JSON 及实际 question；原先称只提供关键字段、不含全文的记录错误。离线夹具保留next_action=clarify、stop_reason=clarification_required、safe_error=null及autonomous.question结构；测试问句是合成展示文字，不冒充原始模型原话。没有为显示Bug调用模型。
+
+检查输入后缩短生产Prompt，去掉每轮重复编辑提醒；按任务/已有观察/来源/终态提供契约，灵感任务不提供科学生成工具，但保留模型自主选择Star与兴趣工具顺序。搜索摘要送模≤500字符；读取前3000字符切片，完整审计原文不裁写；合法AIMessage/ToolMessage仍成对。context_characters计入消息及阶段Schema，26000字符默认保护不是精确Token估计。开发账本实际SDK Token达到配置阈值后停止新请求，在途可能超过；请求调用前预扣，失败不退，SDK零重试。
+
+### 本轮离线命令与结果
+
+- Python项目.venv（3.12），PYTHONPATH=backend，隔离SQLite：`.venv/Scripts/python.exe -m pytest -q --disable-warnings`，最终 **614 passed / 1 skipped / 1 warning**（91.29s），完整输出.cache/corefix-20261202/pytest-complete.txt。PG用例因无TEST_POSTGRES_URL跳过，未执行完整PG/Compose验收。之前本轮612项记录为增加两条回归前的检查，不冒充最终数量。
+- `.venv/Scripts/python.exe -m ruff check backend` 与 `ruff format --check backend` 通过，48文件格式一致。
+- 前端项目Node22.23.3：先实际执行npm run lint/typecheck/test/build，初次新增澄清组件用例因Mock刷新未返回请求而失败（100 passed/1 failed），已修正GET夹具保留原提交，不修改生产逻辑绕过测试。最终使用相同脚本的直接Node入口运行eslint、`tsc --noEmit`、`vitest run`、`tsc -b`和`vite build`，全部通过；**101 tests / 5 files**，1581模块构建成功。输出.cache/corefix-20261202/{lint,typecheck,frontend,build}-delivery.txt。最终前端业务代码后无进一步修改。
+- 新回归覆盖三方式、真实选星免主题/ID传递、无效/归档/方式冲突、选星零伪检索、读取档案不套用活动成本、接续继承与拒替换/父Run不变、50000Token停止；现有全部审批/引用/预算/幂等回归一并通过。
+- 新建Live隔离库`.cache/live-demo/session-corefix-20261202.db`执行alembic upgrade head与公开合成seed成功；无业务结构变更，无新迁移。Mock新库`.cache/corefix-20261202/mock.db`迁移成功后由受控API填充公开合成Star；没有使用个人数据。
+- Playwright项目已有浏览器，`.cache/corefix-20261202/browser.mjs`在1440/390两尺寸拦截全部Agent POST（0模型调用），三方式/澄清/让星屿选新Run/ID保留与自由模式清除ID通过，每尺寸4次合成POST、0 pageerror、无横向溢出。results-browser.mjs实际读取真实A2/B2历史Run、双尺寸知识/方向展示、另对5179 Mock实际HTTP选星生成通过，0额外真实模型调用。[桌面A](assets/corefix-A2-1440.png) / [手机A](assets/corefix-A2-390.png) / [桌面B](assets/corefix-B2-1440.png) / [手机B](assets/corefix-B2-390.png)。手机B已本机目视检查。
+
+首轮本地启动缓存脚本名inspect.py遮蔽标准库，以及Vite缓存配置的react-refresh解析失败均只影响预览启动，无模型请求；改为不同脚本名及已构建产物Vite preview后上述浏览器检查通过。首次Mock seed因专用库路径守卫拒绝，未放宽守卫，改用独立已迁移库与受控API合成种子。旧用户服务未更改。
+
+### 真实联调：全部尝试保留
+
+模型全程qwen3.8-flash，不切换、不重试；完整事件、实际搜索参数、SDK usage、状态及来源保存在[公开JSON](evidence/corefix-20261202.json)。没有隐藏推理或Key。前后使用同一持久账本，服务切换不恢复授权。首轮Run上限5，修复后本地进程AGENT_MAX_REQUESTS=3以容纳剩余授权，产品默认上限仍5。
+
+| 尝试 | 工具路径与结果 | Qwen | 实际Token |
+| --- | --- | ---: | ---: |
+| A | browse_stars → get_star_details → get_star_details → web_search →最终提交；未读来源被invalid_external_evidence拒绝，无知识交付 | 5 | 13117 |
+| B | get_star_details后tool_error；误把原Star未知活动精力/成本当作读取限制 | 1 | 1925 |
+| B2 | web_search → read_source → finish_knowledge；选中demo-ocean实际上下文/关联保留，引用3片段同一已读来源 | 3 | 8924 |
+| A2 | browse_stars → finish_exploration；档案方向直接提交，0联网 | 2 | 3893 |
+| 合计 | SDK未知usage=0，无正式Quest/Star自动写入 | **11** | **27859** |
+
+Tavily合计2次Search请求、2实际Credits（授权≤3请求/6Credits），没有Extract请求。Qwen授权12次/每Run≤5/累计实际≥50000Token停新请求，余1次不足完成新的知识链，停止采样，未补额度、未要求用完。A2/B2为提前结束路径，本轮修复后末轮强制命名提交未实际触发；相关协议路径由离线测试覆盖。
+
+A2实际方向为暗处观察后联系窗边云/陌生音乐；确实基于三颗现存Star，但“有价值”、科学类比与体验质量未经用户认可，不把生成成功写成用户满意。B2搜索词为“marine bioluminescence functions counter-illumination burglar alarm lure prey”，阅读Wikipedia Bioluminescence，返回自然段知识与引文归组；引用源ID/片段存在、已读和原文定位校验通过。内容审阅发现防盗警报/Atolla/化学细节等部分解释超过所选引文的直接支持，回答还含11个动物门等未经本次逐项核对的精确说法；不能把模型自己的uncertainties当作补足证据。**B2结构验收通过，科学依据充分性未通过完整验收**。正式AGENT-010保持in_progress，不能把实现和脚本成功写成全部修复或长期科学质量已完成。
+
+用户报告历史28661Token/invalid_tool_call：检查了实际代码的协议诊断与已签入quickfix/agent009公开JSON，未定位到完全匹配的历史Run和protocol字段；历史根因未知，不把截断、Schema或无关搜索单独断言成已证实根因。当前搜索仍按相关性/可靠性选择，已移除强制site/语言倾向；真实B2选择Wikipedia，不能宣称已取得一手科学来源。
+
+### 交付体验、状态与复盘
+
+当前本机[真实结果足迹5178](http://127.0.0.1:5178)与[零调用Mock交互5179](http://127.0.0.1:5179)已浏览器验证；真实页进入Agent足迹查看最新两条completed。剩余额度不足新链，不为可点击而重置账本；Mock用于操作体验不代表Live知识质量。启动位置/数据流见[PROJECT_GUIDE](PROJECT_GUIDE.md#2026-12-02-核心探索链路agent-010)。本机进程退出后地址失效。
+
+为什么用户需要：选中收藏应直接成为探索起点；真实澄清要看得到并能明确补充，不能让用户靠重复主题或猜失败原因继续。普通UI/UX价值是三方式入口与结果恢复，不能夸大为模型推理提升。
+
+Agent系统解决什么：真实选星上下文、工具观察、最终兴趣引用、外部科学证据各自可追溯；任务/阶段契约收缩、来源门控和持久调用/Token保护减少无效工作并限制失败成本。真实A2零联网提前结束与B2直接搜索/读取提供有限执行证据。
+
+学到什么：完整严格Schema和片段引用只能证明结构与定位，不能保证句子得到证据支持；知识写作与兴趣建议的语义质量仍需审阅。一次真实失败也能揭示“读取兴趣”和“执行活动”的约束层次不同。Token降低需记录SDK实际数，不能把不同场景/策略之间的差异伪装成受控提升率。
+
+其余未完成P1仍UX-003、INFRA-001/002、EVAL-001，新增AGENT-010保留上述语义验收缺口，无新增已证实P0；其他未完成/deferred沿本日完整复评。下一项推荐先依据现有公开原文审核A2/B2及用户体验反馈，再决定后续依据充分性修复；不自动Embedding或新模型采样。
+
+最终静态收尾：git diff --check通过（仅LF/CRLF提示）；上述7份变更文档677个本地链接目标存在，公开JSON可解析且包含4个实际Run；4份变更前端文件Prettier检查、backend Ruff/format再次通过。5178健康为Live、5179健康为Mock，均实际HTTP 200。源代码测试后只追加文档/公开结果，未再次运行模型。
+
+
+## 2026-12-02 核心修复阶段提交前复核
+用户认可AGENT-010当前实现为继续开发基线并授权分组commit/push；科学依据充分性仍未验收。本轮新跑pytest：614 passed/1 skipped(PG环境缺失)/1既有warning，47.06s；Ruff及64文件format通过。前端首次误用宿主旧Node导致lint/test/build失败；改用项目Node22后lint/typecheck、101 tests与build通过。未新增模型或Tavily请求。fetch确认origin/main仍为c6fd710。更正完整State JSON/question记录，不改历史模型输出。

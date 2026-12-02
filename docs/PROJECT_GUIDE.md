@@ -767,3 +767,15 @@ foreach ($scriptFile in @('scripts/dev.ps1', 'scripts/web.ps1')) {
 - [先前预检停止报告](AGENT004L_LIVE_REVIEW.md)保持原字节；新建[首次正式审核报告](AGENT004L_FIRST_LIVE_REVIEW.md)，记录L-01工具调用失败及未执行三例，失败响应正文/工具详情未被既有冻结采样器保存的限制明确保留。未经新任务不修改采样器或补跑。
 
 2026-11-24 · M调用链补充：`ModelAdapter.request`在SDK响应后、原协议判断前调用 `backend/app/tool_diagnostics.py:protocol_diagnostics`，仅赋值实例内存 `last_tool_diagnostics`，不写库、不返回前端；诊断失败继续原校验。`evals/run_tool_diagnostic_m.py`复用L contexts/preflight及v3 durable_create/snapshot，公开材料专用单槽入口在SDK调用前核对独立源码快照并预写attempt，响应后先筛选证据再交回原adapter校验。默认离线计划；`--freeze`只建立独立M快照；本轮禁止真实入口，未来需新授权。测试为 `backend/tests/test_tool_diagnostics_m.py`；精确参数/路径/边界见[报告](AGENT004M_DIAGNOSTICS.md)。无业务数据库迁移或前端调用链变化。
+
+## 2026-12-02 核心探索链路（AGENT-010）
+
+沿用 schemas.AgentRequest / autonomous.ExploreGoal，新增可省略的 selected_star_id 与 exploration_mode（star/inspiration/free），旧payload省略空字段保持兼容；无新表、无Alembic结构变更。App.tsx选星详情→现有Explore表单→/api/agent/runs；knowledge无材料及inspiration在Live时进入run_autonomous，其余保留Workflow/材料与审批链。后端校验真实Star，Workflow直接读取详情；自主图把selected_context放在初始HumanMessage/Run JSON，不伪造工具事件。evidence只记工具实际观察，final.star_ids是最终兴趣引用，citations是已读外部原文，两者不可混用。
+
+接续沿用一次父Run边界：服务端继承原Star/方式/方向与原用户材料或原外部来源，拒绝替换Star；不把旧模型解释当新证据、不改父Run。Workflow自由方式不强制检索个人Star、不自动收藏；模型仍可在自主知识链按需查相关兴趣，不能凭相似标题替换选星。
+
+PhaseDecisionClient按RUN_CONTROL绑定必要工具：初始无来源不发送知识生成Schema、无观察不提供详情工具，灵感任务只提供兴趣工具与兴趣终态；具体Star和工具顺序仍由模型决定。搜索工作摘要≤500字符，已读片段仅取正文前3000字符生成定位；完整原文/工具结果保持审计，AIMessage与ToolMessage配对保留。可配置AGENT_CONTEXT_MAX_CHARS（默认26000，含消息与契约字符，非精确Token计数）、AGENT_MAX_REQUESTS（默认5，上限5）；持久开发账本支持LIVE_BATCH_REQUEST_LIMIT及LIVE_BATCH_TOKEN_LIMIT（默认50000，实际usage达到后停止新预扣；在途可越阈值）。SDK仍零自动重试。
+
+本轮运行使用独立corefix-20261202账本，Live隔离库.cache/live-demo/session-corefix-20261202.db；本地会话启动脚本.cache/corefix-20261202/serve2.py（8015）及preview.config.mjs（5178）只用于本轮。剩余1请求不足新知识链，不能重置账本。零调用Mock体验使用独立.cache/corefix-20261202/mock.db、mock.py（8016）和mock.config.mjs（5179）。现有README标准启动命令保留；这些缓存会话不是新生产部署入口。
+
+回归：backend/tests/test_core_exploration.py覆盖三方式、选星上下文/零伪检索、拒绝归档/无效/冲突、读取与活动约束区分、接续不替换及父Run不变、Token阈值；frontend/src/coreExploration.test.ts与App.test.tsx覆盖新旧澄清、选星免主题和明确新Run提交。真实与离线边界见[本轮实证](VERIFICATION.md#corefix-20261202)。

@@ -1,0 +1,1745 @@
+{
+  "date": "2026-12-02",
+  "baseline": "c6fd710e657e1bb178b91c70949f70ccfcab7bcb",
+  "scope": "isolated public synthetic SQLite only; no retries; no personal database; all attempts retained",
+  "runs": [
+    {
+      "run_id": "17328df7-3ca1-49dd-b832-ede8f8acc723",
+      "request_key": "corefix-A-320d0cec-3575-47ea-9710-d6361743e187",
+      "request_hash": "24d0c1b06531914743ee35c7a3c1daac86df7655be2f1d72c31285a82aa201a9",
+      "request_type": "autonomous",
+      "status": "failed",
+      "started_at": "2026-12-02T06:41:48.227741+00:00",
+      "ended_at": "2026-12-02T06:42:22.075944+00:00",
+      "model_name": "qwen3.8-flash",
+      "mode": "live",
+      "events": [
+        {
+          "kind": "model",
+          "name": "qwen_request",
+          "status": "succeeded",
+          "usage": {
+            "input_tokens": 1771,
+            "output_tokens": 38,
+            "total_tokens": 1809
+          },
+          "elapsed_ms": 6835
+        },
+        {
+          "kind": "decision",
+          "name": "browse_stars",
+          "stage": "exploration",
+          "request_number": 1,
+          "context_characters": 5004,
+          "status": "succeeded",
+          "elapsed_ms": 6878,
+          "arguments": {
+            "limit": 5
+          },
+          "model_tool_name": "choose_next_action",
+          "usage": {
+            "input_tokens": 1771,
+            "output_tokens": 38,
+            "total_tokens": 1809
+          }
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 6892
+        },
+        {
+          "kind": "tool",
+          "name": "browse_stars",
+          "arguments": {
+            "limit": 5
+          },
+          "result": [
+            {
+              "star_id": "demo-drawing",
+              "title": "画一张窗边的云",
+              "category": "创作",
+              "tags": [
+                "创作"
+              ],
+              "text": "合成用户希望探索：画一张窗边的云",
+              "estimated_minutes": 5,
+              "estimated_budget": 0.0,
+              "status": "exploring",
+              "source_kind": "interest_archive_unverified"
+            },
+            {
+              "star_id": "demo-music",
+              "title": "听一首陌生风格的器乐曲",
+              "category": "音乐",
+              "tags": [
+                "音乐"
+              ],
+              "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+              "estimated_minutes": 8,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            },
+            {
+              "star_id": "demo-ocean",
+              "title": "海洋微光：想知道发光的用途",
+              "category": "自然",
+              "tags": [
+                "自然"
+              ],
+              "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+              "estimated_minutes": 10,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            }
+          ],
+          "status": "succeeded",
+          "elapsed_ms": 9
+        },
+        {
+          "kind": "node",
+          "name": "execute_tool",
+          "status": "succeeded",
+          "elapsed_ms": 9
+        },
+        {
+          "kind": "model",
+          "name": "qwen_request",
+          "status": "succeeded",
+          "usage": {
+            "input_tokens": 2087,
+            "output_tokens": 41,
+            "total_tokens": 2128
+          },
+          "elapsed_ms": 1888
+        },
+        {
+          "kind": "decision",
+          "name": "get_star_details",
+          "stage": "exploration",
+          "request_number": 2,
+          "context_characters": 5708,
+          "status": "succeeded",
+          "elapsed_ms": 1916,
+          "arguments": {
+            "star_id": "demo-ocean"
+          },
+          "model_tool_name": "choose_next_action",
+          "usage": {
+            "input_tokens": 2087,
+            "output_tokens": 41,
+            "total_tokens": 2128
+          }
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 1924
+        },
+        {
+          "kind": "tool",
+          "name": "get_star_details",
+          "arguments": {
+            "star_id": "demo-ocean"
+          },
+          "result": [
+            {
+              "star_id": "demo-ocean",
+              "title": "海洋微光：想知道发光的用途",
+              "category": "自然",
+              "tags": [
+                "自然"
+              ],
+              "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+              "estimated_minutes": 10,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            }
+          ],
+          "status": "succeeded",
+          "elapsed_ms": 4
+        },
+        {
+          "kind": "node",
+          "name": "execute_tool",
+          "status": "succeeded",
+          "elapsed_ms": 4
+        },
+        {
+          "kind": "model",
+          "name": "qwen_request",
+          "status": "succeeded",
+          "usage": {
+            "input_tokens": 2242,
+            "output_tokens": 41,
+            "total_tokens": 2283
+          },
+          "elapsed_ms": 1529
+        },
+        {
+          "kind": "decision",
+          "name": "get_star_details",
+          "stage": "exploration",
+          "request_number": 3,
+          "context_characters": 5948,
+          "status": "succeeded",
+          "elapsed_ms": 1555,
+          "arguments": {
+            "star_id": "demo-drawing"
+          },
+          "model_tool_name": "choose_next_action",
+          "usage": {
+            "input_tokens": 2242,
+            "output_tokens": 41,
+            "total_tokens": 2283
+          }
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 1564
+        },
+        {
+          "kind": "tool",
+          "name": "get_star_details",
+          "arguments": {
+            "star_id": "demo-drawing"
+          },
+          "result": [
+            {
+              "star_id": "demo-drawing",
+              "title": "画一张窗边的云",
+              "category": "创作",
+              "tags": [
+                "创作"
+              ],
+              "text": "合成用户希望探索：画一张窗边的云",
+              "estimated_minutes": 5,
+              "estimated_budget": 0.0,
+              "status": "exploring",
+              "source_kind": "interest_archive_unverified"
+            }
+          ],
+          "status": "succeeded",
+          "elapsed_ms": 2
+        },
+        {
+          "kind": "node",
+          "name": "execute_tool",
+          "status": "succeeded",
+          "elapsed_ms": 2
+        },
+        {
+          "kind": "model",
+          "name": "qwen_request",
+          "status": "succeeded",
+          "usage": {
+            "input_tokens": 2390,
+            "output_tokens": 50,
+            "total_tokens": 2440
+          },
+          "elapsed_ms": 1229
+        },
+        {
+          "kind": "decision",
+          "name": "web_search",
+          "stage": "exploration",
+          "request_number": 4,
+          "context_characters": 6177,
+          "status": "succeeded",
+          "elapsed_ms": 1247,
+          "arguments": {
+            "query": "海洋生物发光 用途 防御 诱饵 照明 研究"
+          },
+          "model_tool_name": "choose_next_action",
+          "usage": {
+            "input_tokens": 2390,
+            "output_tokens": 50,
+            "total_tokens": 2440
+          }
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 1251
+        },
+        {
+          "kind": "tool",
+          "name": "web_search",
+          "arguments": {
+            "query": "海洋生物发光 用途 防御 诱饵 照明 研究"
+          },
+          "result": [
+            {
+              "source_id": "src-2565c6ec69854f83",
+              "url": "https://www.bioguider.com/plus/view-156882-1.html",
+              "title": "生物发光：化学反应的“冷光”——演化中的伪装、诱捕与求偶信号_生物行",
+              "summary": "#### 二、生物发光的主要生态功能\n| 功能 | 描述 | 代表生物 |\n---\n| 反照明（counterillumination） | 腹部发光匹配环境光，消除阴影，隐藏自身 | 灯笼鱼、夏威夷短尾乌贼 |\n| 诱捕 | 发光器官作为诱饵吸引猎物 | 安康鱼（角鮟鱇） |\n| 警戒/防御 | 突然闪光惊吓捕食者；或吸引捕食者的天敌（“报警器”假说） | 某些水母、糠虾 |\n| 求偶 | 种特异性闪光模式识别配偶 | 萤火虫、海萤（介形虫） |\n| 共生产光 | 宿主为细菌提供环境，细菌发光服务宿主 | 夏威夷短尾乌贼（Euprymna scolopes）与费氏弧菌（Vibrio fischeri） |\n| 吸引传播者 | 发光吸引昆虫传播孢子（真菌） | 发光蘑菇（Mycena、Armillaria） |\n三、深海生物发光\n普遍性：深海（&gt;200 m）约90%动物可发光；\n适应性：在无光环境中，发光成为主要\n视觉信号；\n特殊结构：发光器（photophore）分布于体表，可控制开关与强度；\n案例：管眼鱼（ [...] 生物发光（bioluminescence）是生物体内通过化学反应产生可见光的现象，广泛分布于海洋、陆地及淡水生态系统中。 核心反应为荧光素（luciferin） 在荧光素酶（luciferase） 催化下氧化发光，发光效率极高（近100%），不产生热（“冷光”）。生物发光独立演化至少40余次，功能包括：伪装（反照明，counterillumination）、诱捕（如安康鱼的钓饵）、警戒（“报警器”假说，attract larger predators）、求偶（萤火虫闪光信号）、共生产生光（如夏威夷短尾乌贼与费氏弧菌）等。本文解析生物发光的化学、生态与演化意义。\n一、生物发光的化学基础\n组分,功能\n荧光素（luciferin）,发光底物，种类多样（如腔肠素、萤火虫荧光素）\n荧光素酶（luciferase）,催化荧光素氧化，种类特异性高\n辅因子,常需ATP、O₂、Ca²⁺等\n发光效率,近100%能量转化为光（冷光） [...] 案例：管眼鱼（\nMacropinna）、灯笼鱼（Myctophidae）、棘银斧鱼（Argyropelecus）。\n四、细菌共生发光\n| 共生系统 | 宿主 | 发光细菌 | 功能 |\n------|\n| 夏威夷短尾乌贼 | 乌贼 | Vibrio fischeri | 反照明 |\n| 安康鱼 | 鱼 | 多种细菌 | 诱饵发光 |\n| 深海管水母 | 水母 | 细菌 | 可能用于诱捕 |\n五、陆生生物发光\n| 类群 | 代表 | 功能 |\n---\n| 萤火虫 | 鞘翅目萤科 | 求偶（种特异性闪光），部分雌性拟态捕食（“致命诱惑”） |\n| 发光叩甲 | 叩甲科 | 求偶、警戒 |\n| 发光蕈蚊 | 蕈蚊科幼虫",
+              "text_kind": "extracted_excerpt",
+              "retrieved_at": "2026-12-02T06:42:02.241623+00:00"
+            },
+            {
+              "source_id": "src-67955267ab9e47c0",
+              "url": "https://kids.frontiersin.org/zh/articles/10.3389/frym.2020.00069-zh",
+              "title": "黑暗的海洋里充满了光 · Frontiers for Young Minds",
+              "summary": "为什么会发光？\n为什么动物要消耗能量来发光呢？其中一个原因是, 在海洋中, 阳光几乎无法穿透几百米以下深的地方。在那之下完全是一片黑暗。在夜晚, 即使海面上也是黑暗的, 仅有一些微弱的月光。所以光是动物进行交流的好方式。但是, 它们在与谁进行交流？还有谁看到这些信号呢？对于海洋物种来说, 发出光线或在黑暗中寻找光线有助于它们寻找同伴, 甚至是找到食物。例如, 深海琵琶鱼利用其发光的诱饵来吸引小型猎物, 这些猎物最终无疑会成为它的食物 (图 1A)。当然, 猎物也不想被吃掉, 它们也可以使用生物发光作为防御手段。有许多不同的策略可以使用 \\。用喷射一团发光粘液的方式就可以让天敌目眩几秒钟 (图 1B)。的确, 想象一下你在黑暗的房间里待了几分钟的感觉。如果有人走进来并把手电筒对准你的眼睛, 你会在几秒钟内感到失明, 无法看到任何东西, 而这短短的时间足够潜在猎物逃脱。\n图 1 - 深海生物使用生物发光的各种方式。\n(A) 发光诱饵, (B) 烟雾幕, (C) 发光消影, (D) 分离身体部位, (E)“入侵者警报器”。 [...] 一些鱼类和乌贼利用生物发光进行“发光消影”(图 1C)。通常当这些动物在白天游到水面上时, 它们在太阳下的影子轮廓会让游在它们下方的天敌可见。然而, 一些鱼类和乌贼可以通过从腹部发出光来扰乱轮廓, 隐藏起来, 使它们免受潜在天敌的侵袭。一些乌贼和蠕虫采用另一种策略, 将身体发光的一部分牺牲掉, 扔出来作为被攻击目标 (图 1D)。天敌会追逐发光的分离部分, 而猎物则借此逃脱。这和一些爬行动物断尾求生逃避天敌的方式类似。最后, 一些动物在被追赶的时候利用光来吸引帮助, 这种方式有时称为它们的“入侵者警报器”(图 1E)。行动迟缓或防御力弱的动物可能很难独自逃脱天敌, 因此它们利用光来呼救, 吸引那些更庞大更凶猛的动物, 来捕食那些骚扰脆弱动物的生物。\n发光海洋生物的多样性",
+              "text_kind": "extracted_excerpt",
+              "retrieved_at": "2026-12-02T06:42:02.241623+00:00"
+            },
+            {
+              "source_id": "src-223348ffef76496e",
+              "url": "https://cn.weforum.org/stories/nature-and-biodiversity/what-is-bioluminescence-and-how-is-it-used-by-humans-and-in-nature",
+              "title": "什么是生物发光？它在人类与自然界如何应用 | World Economic Forum",
+              "summary": "夜行性的夏威夷短尾鱿——Euprymna scolopes——生活在浅海中，也与一种生物发光细菌共生，这种细菌名为Aliivibrio fischeri。夜间，这些细菌开始发光，鱿鱼借助它们发出的光，在夜空映衬下隐藏自己。这种反向照明策略犹如隐形斗篷。\n黎明时分，鱿鱼会从发光器官中排出约95%的发光细菌，并为剩余的5%提供足够的营养，让它们在白天生长。到黄昏时，细菌数量再次达到临界值，此时灯光便会亮起。\n对这种细菌的研究促成了一种名为“群体感应”的微生物学现象的发现。这种“化学语言”被Aliivibrio fischeri用来清点周围的同类。这样可以确保，在鱿鱼的发光器官中细胞数量足够之前，不会浪费能量启动生物发光基因（通常每毫升约有1000万个细胞）。\n在更靠近海面的地方，生物发光通常由一种名为夜光藻的浮游生物产生，它也被称为“海上火花”。这种微观生物会在受到物理扰动时闪光，例如海浪拍岸或石块被投入藻华之中。受刺激后产生的生物发光反应被称为“防盗警报”效应。当受到捕食者攻击时，集体闪光会惊吓攻击者并暴露其位置，从而提醒更高层级的捕食者。\n生物发光与人类",
+              "text_kind": "extracted_excerpt",
+              "retrieved_at": "2026-12-02T06:42:02.241623+00:00"
+            }
+          ],
+          "status": "succeeded",
+          "elapsed_ms": 2283
+        },
+        {
+          "kind": "node",
+          "name": "execute_tool",
+          "status": "succeeded",
+          "elapsed_ms": 2283
+        },
+        {
+          "kind": "model",
+          "name": "qwen_request",
+          "status": "succeeded",
+          "usage": {
+            "input_tokens": 3563,
+            "output_tokens": 894,
+            "total_tokens": 4457
+          },
+          "elapsed_ms": 19777
+        },
+        {
+          "kind": "decision",
+          "name": "submit_exploration_result",
+          "stage": "final",
+          "request_number": 5,
+          "context_characters": 7714,
+          "status": "succeeded",
+          "elapsed_ms": 19820,
+          "arguments": {
+            "direction": "十分钟版「海洋微光」速览：搞清生物发光到底被用来干什么——诱饵、发光烟雾弹、反照明隐形斗篷、防盗警报，顺便看看夏威夷短尾鱿和发光细菌的每日开关灯约定。",
+            "star_ids": [
+              "demo-ocean"
+            ],
+            "knowledge": {
+              "takeaway": "十分钟、零花费，最省事的一件是：把「海洋为什么会发光」这个问题一次问到底——因为答案比想象中更\"实用\"。\n\n深海 200 米以下几乎全黑，光反而是最好用的通信媒介。发光的用途大致分四类。第一类是诱饵：琵琶鱼（角鮟鱇）头顶挂着一盏发光的小灯笼，把好奇凑过来的小鱼直接送进嘴里。第二类是烟雾弹：有些动物被追时喷出一团发光黏液，天敌在黑暗里被\"闪瞎\"几秒钟，猎物就跑了——就像你在暗房间待久了，有人突然拿手电照你眼睛。\n\n第三类最有意思，叫反照明（counterillumination）：动物用腹部的发光器匹配从上方漏下来的微弱环境光，把自己的影子抹掉，等于一件隐形斗篷。夏威夷短尾鱿和费氏弧菌（Aliivibrio fischeri）共生就是经典案例；更妙的是它黎明时会排出约 95% 的细菌，让剩下的少量在白天繁殖，黄昏数量够了灯才重新亮起。人类对这套机制的研究反而催生了微生物学里的\"群体感应\"概念——细菌靠化学语言互相数人头，密度不够就不开灯，免得浪费能量。\n\n第四类是防盗警报：夜光藻这类浮游生物在被海浪拍打或石头搅动时集体闪光，一方面惊吓捕食者，另一方面把\"谁在这里吃东西\"暴露给更高一层的猎手。近岸夜排的海蓝，多半就是它们。",
+              "interest_relevance": "这个方向来自你今天选的星星 demo-ocean（想知道海洋发光的用途），刚好卡在 10 分钟、0 预算内：不用出门、不用买任何东西，读完就能建立一张\"发光 = 诱饵 / 烟雾弹 / 隐形斗篷 / 报警器\"的功能地图。档案里的另外两颗星（画窗边的云、听一首陌生器乐曲）也属于同类轻量探索，但这次没有展开，仅作为备选保留。注意：档案条目本身未经核实，只能说明兴趣来源，不构成科学依据。",
+              "follow_up_question": "如果反照明真的等于隐形斗篷，那鱿鱼是怎么知道\"今天上面的环境光有多亮\"并实时调节腹部发光强度的？是靠背侧感光器闭环控制，还是靠激素/神经节律粗略预设？",
+              "uncertainties": [
+                "\"深海约 90% 动物可发光\"这一比例来自二手科普汇总，未核对原始调查数据，不同水层与类群差异很大。",
+                "反照明的实时调控机制、以及\"防盗警报\"假说的证据强度，本次检索未深入验证，属于仍在讨论中的问题。",
+                "所引来源为科普与媒体整理稿（含面向青少年的刊物），不是同行评议论文原文。"
+              ],
+              "citations": [
+                {
+                  "source_note": null,
+                  "source_id": "src-67955267ab9e47c0",
+                  "passage_id": "p1",
+                  "quote": null
+                },
+                {
+                  "source_note": null,
+                  "source_id": "src-223348ffef76496e",
+                  "passage_id": "p1",
+                  "quote": null
+                },
+                {
+                  "source_note": null,
+                  "source_id": "src-2565c6ec69854f83",
+                  "passage_id": "p1",
+                  "quote": null
+                }
+              ]
+            },
+            "insufficient_reason": null
+          },
+          "model_tool_name": "submit_exploration_result",
+          "usage": {
+            "input_tokens": 3563,
+            "output_tokens": 894,
+            "total_tokens": 4457
+          }
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 19829
+        },
+        {
+          "kind": "node",
+          "name": "finalize",
+          "status": "failed",
+          "elapsed_ms": 1
+        }
+      ],
+      "state": {
+        "request": {
+          "exploration_mode": "inspiration",
+          "text": "今天只有十分钟，不想花钱，帮我找点有意思的东西。",
+          "available_minutes": 10,
+          "budget": 0.0
+        },
+        "model_requests": 5,
+        "request_limit": 5,
+        "usage": {
+          "input_tokens": 12053,
+          "output_tokens": 1064,
+          "total_tokens": 13117
+        },
+        "autonomous": {
+          "goal": {
+            "exploration_mode": "inspiration",
+            "text": "今天只有十分钟，不想花钱，帮我找点有意思的东西。",
+            "available_minutes": 10,
+            "budget": 0.0
+          },
+          "constraints": {
+            "available_minutes": 10,
+            "min_minutes": 1,
+            "energy_level": null,
+            "unverified_constraints": [],
+            "budget": 0.0
+          },
+          "evidence": [
+            {
+              "star_id": "demo-drawing",
+              "title": "画一张窗边的云",
+              "category": "创作",
+              "tags": [
+                "创作"
+              ],
+              "text": "合成用户希望探索：画一张窗边的云",
+              "estimated_minutes": 5,
+              "estimated_budget": 0.0,
+              "status": "exploring",
+              "source_kind": "interest_archive_unverified"
+            },
+            {
+              "star_id": "demo-music",
+              "title": "听一首陌生风格的器乐曲",
+              "category": "音乐",
+              "tags": [
+                "音乐"
+              ],
+              "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+              "estimated_minutes": 8,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            },
+            {
+              "star_id": "demo-ocean",
+              "title": "海洋微光：想知道发光的用途",
+              "category": "自然",
+              "tags": [
+                "自然"
+              ],
+              "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+              "estimated_minutes": 10,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            }
+          ],
+          "selected_context": [],
+          "model_requests": 5,
+          "tool_executions": 4,
+          "tool_results": [
+            {
+              "name": "browse_stars",
+              "rows": [
+                {
+                  "star_id": "demo-drawing",
+                  "title": "画一张窗边的云",
+                  "category": "创作",
+                  "tags": [
+                    "创作"
+                  ],
+                  "text": "合成用户希望探索：画一张窗边的云",
+                  "estimated_minutes": 5,
+                  "estimated_budget": 0.0,
+                  "status": "exploring",
+                  "source_kind": "interest_archive_unverified"
+                },
+                {
+                  "star_id": "demo-music",
+                  "title": "听一首陌生风格的器乐曲",
+                  "category": "音乐",
+                  "tags": [
+                    "音乐"
+                  ],
+                  "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+                  "estimated_minutes": 8,
+                  "estimated_budget": 0.0,
+                  "status": "collected",
+                  "source_kind": "interest_archive_unverified"
+                },
+                {
+                  "star_id": "demo-ocean",
+                  "title": "海洋微光：想知道发光的用途",
+                  "category": "自然",
+                  "tags": [
+                    "自然"
+                  ],
+                  "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+                  "estimated_minutes": 10,
+                  "estimated_budget": 0.0,
+                  "status": "collected",
+                  "source_kind": "interest_archive_unverified"
+                }
+              ]
+            },
+            {
+              "name": "get_star_details",
+              "rows": [
+                {
+                  "star_id": "demo-ocean",
+                  "title": "海洋微光：想知道发光的用途",
+                  "category": "自然",
+                  "tags": [
+                    "自然"
+                  ],
+                  "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+                  "estimated_minutes": 10,
+                  "estimated_budget": 0.0,
+                  "status": "collected",
+                  "source_kind": "interest_archive_unverified"
+                }
+              ]
+            },
+            {
+              "name": "get_star_details",
+              "rows": [
+                {
+                  "star_id": "demo-drawing",
+                  "title": "画一张窗边的云",
+                  "category": "创作",
+                  "tags": [
+                    "创作"
+                  ],
+                  "text": "合成用户希望探索：画一张窗边的云",
+                  "estimated_minutes": 5,
+                  "estimated_budget": 0.0,
+                  "status": "exploring",
+                  "source_kind": "interest_archive_unverified"
+                }
+              ]
+            },
+            {
+              "name": "web_search",
+              "rows": [
+                {
+                  "source_id": "src-2565c6ec69854f83",
+                  "url": "https://www.bioguider.com/plus/view-156882-1.html",
+                  "title": "生物发光：化学反应的“冷光”——演化中的伪装、诱捕与求偶信号_生物行",
+                  "summary": "#### 二、生物发光的主要生态功能\n| 功能 | 描述 | 代表生物 |\n---\n| 反照明（counterillumination） | 腹部发光匹配环境光，消除阴影，隐藏自身 | 灯笼鱼、夏威夷短尾乌贼 |\n| 诱捕 | 发光器官作为诱饵吸引猎物 | 安康鱼（角鮟鱇） |\n| 警戒/防御 | 突然闪光惊吓捕食者；或吸引捕食者的天敌（“报警器”假说） | 某些水母、糠虾 |\n| 求偶 | 种特异性闪光模式识别配偶 | 萤火虫、海萤（介形虫） |\n| 共生产光 | 宿主为细菌提供环境，细菌发光服务宿主 | 夏威夷短尾乌贼（Euprymna scolopes）与费氏弧菌（Vibrio fischeri） |\n| 吸引传播者 | 发光吸引昆虫传播孢子（真菌） | 发光蘑菇（Mycena、Armillaria） |\n三、深海生物发光\n普遍性：深海（&gt;200 m）约90%动物可发光；\n适应性：在无光环境中，发光成为主要\n视觉信号；\n特殊结构：发光器（photophore）分布于体表，可控制开关与强度；\n案例：管眼鱼（ [...] 生物发光（bioluminescence）是生物体内通过化学反应产生可见光的现象，广泛分布于海洋、陆地及淡水生态系统中。 核心反应为荧光素（luciferin） 在荧光素酶（luciferase） 催化下氧化发光，发光效率极高（近100%），不产生热（“冷光”）。生物发光独立演化至少40余次，功能包括：伪装（反照明，counterillumination）、诱捕（如安康鱼的钓饵）、警戒（“报警器”假说，attract larger predators）、求偶（萤火虫闪光信号）、共生产生光（如夏威夷短尾乌贼与费氏弧菌）等。本文解析生物发光的化学、生态与演化意义。\n一、生物发光的化学基础\n组分,功能\n荧光素（luciferin）,发光底物，种类多样（如腔肠素、萤火虫荧光素）\n荧光素酶（luciferase）,催化荧光素氧化，种类特异性高\n辅因子,常需ATP、O₂、Ca²⁺等\n发光效率,近100%能量转化为光（冷光） [...] 案例：管眼鱼（\nMacropinna）、灯笼鱼（Myctophidae）、棘银斧鱼（Argyropelecus）。\n四、细菌共生发光\n| 共生系统 | 宿主 | 发光细菌 | 功能 |\n------|\n| 夏威夷短尾乌贼 | 乌贼 | Vibrio fischeri | 反照明 |\n| 安康鱼 | 鱼 | 多种细菌 | 诱饵发光 |\n| 深海管水母 | 水母 | 细菌 | 可能用于诱捕 |\n五、陆生生物发光\n| 类群 | 代表 | 功能 |\n---\n| 萤火虫 | 鞘翅目萤科 | 求偶（种特异性闪光），部分雌性拟态捕食（“致命诱惑”） |\n| 发光叩甲 | 叩甲科 | 求偶、警戒 |\n| 发光蕈蚊 | 蕈蚊科幼虫",
+                  "text_kind": "extracted_excerpt",
+                  "retrieved_at": "2026-12-02T06:42:02.241623+00:00"
+                },
+                {
+                  "source_id": "src-67955267ab9e47c0",
+                  "url": "https://kids.frontiersin.org/zh/articles/10.3389/frym.2020.00069-zh",
+                  "title": "黑暗的海洋里充满了光 · Frontiers for Young Minds",
+                  "summary": "为什么会发光？\n为什么动物要消耗能量来发光呢？其中一个原因是, 在海洋中, 阳光几乎无法穿透几百米以下深的地方。在那之下完全是一片黑暗。在夜晚, 即使海面上也是黑暗的, 仅有一些微弱的月光。所以光是动物进行交流的好方式。但是, 它们在与谁进行交流？还有谁看到这些信号呢？对于海洋物种来说, 发出光线或在黑暗中寻找光线有助于它们寻找同伴, 甚至是找到食物。例如, 深海琵琶鱼利用其发光的诱饵来吸引小型猎物, 这些猎物最终无疑会成为它的食物 (图 1A)。当然, 猎物也不想被吃掉, 它们也可以使用生物发光作为防御手段。有许多不同的策略可以使用 \\。用喷射一团发光粘液的方式就可以让天敌目眩几秒钟 (图 1B)。的确, 想象一下你在黑暗的房间里待了几分钟的感觉。如果有人走进来并把手电筒对准你的眼睛, 你会在几秒钟内感到失明, 无法看到任何东西, 而这短短的时间足够潜在猎物逃脱。\n图 1 - 深海生物使用生物发光的各种方式。\n(A) 发光诱饵, (B) 烟雾幕, (C) 发光消影, (D) 分离身体部位, (E)“入侵者警报器”。 [...] 一些鱼类和乌贼利用生物发光进行“发光消影”(图 1C)。通常当这些动物在白天游到水面上时, 它们在太阳下的影子轮廓会让游在它们下方的天敌可见。然而, 一些鱼类和乌贼可以通过从腹部发出光来扰乱轮廓, 隐藏起来, 使它们免受潜在天敌的侵袭。一些乌贼和蠕虫采用另一种策略, 将身体发光的一部分牺牲掉, 扔出来作为被攻击目标 (图 1D)。天敌会追逐发光的分离部分, 而猎物则借此逃脱。这和一些爬行动物断尾求生逃避天敌的方式类似。最后, 一些动物在被追赶的时候利用光来吸引帮助, 这种方式有时称为它们的“入侵者警报器”(图 1E)。行动迟缓或防御力弱的动物可能很难独自逃脱天敌, 因此它们利用光来呼救, 吸引那些更庞大更凶猛的动物, 来捕食那些骚扰脆弱动物的生物。\n发光海洋生物的多样性",
+                  "text_kind": "extracted_excerpt",
+                  "retrieved_at": "2026-12-02T06:42:02.241623+00:00"
+                },
+                {
+                  "source_id": "src-223348ffef76496e",
+                  "url": "https://cn.weforum.org/stories/nature-and-biodiversity/what-is-bioluminescence-and-how-is-it-used-by-humans-and-in-nature",
+                  "title": "什么是生物发光？它在人类与自然界如何应用 | World Economic Forum",
+                  "summary": "夜行性的夏威夷短尾鱿——Euprymna scolopes——生活在浅海中，也与一种生物发光细菌共生，这种细菌名为Aliivibrio fischeri。夜间，这些细菌开始发光，鱿鱼借助它们发出的光，在夜空映衬下隐藏自己。这种反向照明策略犹如隐形斗篷。\n黎明时分，鱿鱼会从发光器官中排出约95%的发光细菌，并为剩余的5%提供足够的营养，让它们在白天生长。到黄昏时，细菌数量再次达到临界值，此时灯光便会亮起。\n对这种细菌的研究促成了一种名为“群体感应”的微生物学现象的发现。这种“化学语言”被Aliivibrio fischeri用来清点周围的同类。这样可以确保，在鱿鱼的发光器官中细胞数量足够之前，不会浪费能量启动生物发光基因（通常每毫升约有1000万个细胞）。\n在更靠近海面的地方，生物发光通常由一种名为夜光藻的浮游生物产生，它也被称为“海上火花”。这种微观生物会在受到物理扰动时闪光，例如海浪拍岸或石块被投入藻华之中。受刺激后产生的生物发光反应被称为“防盗警报”效应。当受到捕食者攻击时，集体闪光会惊吓攻击者并暴露其位置，从而提醒更高层级的捕食者。\n生物发光与人类",
+                  "text_kind": "extracted_excerpt",
+                  "retrieved_at": "2026-12-02T06:42:02.241623+00:00"
+                }
+              ]
+            }
+          ],
+          "next_action": "stop",
+          "final": null,
+          "safe_error": "invalid_external_evidence",
+          "stop_reason": "invalid_external_evidence",
+          "usage": {
+            "input_tokens": 12053,
+            "output_tokens": 1064,
+            "total_tokens": 13117
+          },
+          "mode": "live",
+          "explicit_preferences": {
+            "categories": [],
+            "min_minutes": 1,
+            "max_minutes": 30,
+            "max_budget": null,
+            "energy_level": null,
+            "constraints": []
+          },
+          "request_limit": 5
+        },
+        "external_sources": [
+          {
+            "source_id": "src-2565c6ec69854f83",
+            "url": "https://www.bioguider.com/plus/view-156882-1.html",
+            "title": "生物发光：化学反应的“冷光”——演化中的伪装、诱捕与求偶信号_生物行",
+            "summary": "#### 二、生物发光的主要生态功能\n| 功能 | 描述 | 代表生物 |\n---\n| 反照明（counterillumination） | 腹部发光匹配环境光，消除阴影，隐藏自身 | 灯笼鱼、夏威夷短尾乌贼 |\n| 诱捕 | 发光器官作为诱饵吸引猎物 | 安康鱼（角鮟鱇） |\n| 警戒/防御 | 突然闪光惊吓捕食者；或吸引捕食者的天敌（“报警器”假说） | 某些水母、糠虾 |\n| 求偶 | 种特异性闪光模式识别配偶 | 萤火虫、海萤（介形虫） |\n| 共生产光 | 宿主为细菌提供环境，细菌发光服务宿主 | 夏威夷短尾乌贼（Euprymna scolopes）与费氏弧菌（Vibrio fischeri） |\n| 吸引传播者 | 发光吸引昆虫传播孢子（真菌） | 发光蘑菇（Mycena、Armillaria） |\n三、深海生物发光\n普遍性：深海（&gt;200 m）约90%动物可发光；\n适应性：在无光环境中，发光成为主要\n视觉信号；\n特殊结构：发光器（photophore）分布于体表，可控制开关与强度；\n案例：管眼鱼（ [...] 生物发光（bioluminescence）是生物体内通过化学反应产生可见光的现象，广泛分布于海洋、陆地及淡水生态系统中。 核心反应为荧光素（luciferin） 在荧光素酶（luciferase） 催化下氧化发光，发光效率极高（近100%），不产生热（“冷光”）。生物发光独立演化至少40余次，功能包括：伪装（反照明，counterillumination）、诱捕（如安康鱼的钓饵）、警戒（“报警器”假说，attract larger predators）、求偶（萤火虫闪光信号）、共生产生光（如夏威夷短尾乌贼与费氏弧菌）等。本文解析生物发光的化学、生态与演化意义。\n一、生物发光的化学基础\n组分,功能\n荧光素（luciferin）,发光底物，种类多样（如腔肠素、萤火虫荧光素）\n荧光素酶（luciferase）,催化荧光素氧化，种类特异性高\n辅因子,常需ATP、O₂、Ca²⁺等\n发光效率,近100%能量转化为光（冷光） [...] 案例：管眼鱼（\nMacropinna）、灯笼鱼（Myctophidae）、棘银斧鱼（Argyropelecus）。\n四、细菌共生发光\n| 共生系统 | 宿主 | 发光细菌 | 功能 |\n------|\n| 夏威夷短尾乌贼 | 乌贼 | Vibrio fischeri | 反照明 |\n| 安康鱼 | 鱼 | 多种细菌 | 诱饵发光 |\n| 深海管水母 | 水母 | 细菌 | 可能用于诱捕 |\n五、陆生生物发光\n| 类群 | 代表 | 功能 |\n---\n| 萤火虫 | 鞘翅目萤科 | 求偶（种特异性闪光），部分雌性拟态捕食（“致命诱惑”） |\n| 发光叩甲 | 叩甲科 | 求偶、警戒 |\n| 发光蕈蚊 | 蕈蚊科幼虫",
+            "text": "生物发光（bioluminescence）是生物体内通过化学反应产生可见光的现象，广泛分布于海洋、陆地及淡水生态系统中。 核心反应为荧光素（luciferin） 在荧光素酶（luciferase） 催化下氧化发光，发光效率极高（近100%），不产生热（“冷光”）。生物发光独立演化至少40余次，功能包括：伪装（反照明，counterillumination）、诱捕（如安康鱼的钓饵）、警戒（“报警器”假说，attract larger predators）、求偶（萤火虫闪光信号）、共生产生光（如夏威夷短尾乌贼与费氏弧菌）等。本文解析生物发光的化学、生态与演化意义。\n一、生物发光的化学基础\n组分,功能\n荧光素（luciferin）,发光底物，种类多样（如腔肠素、萤火虫荧光素）\n荧光素酶（luciferase）,催化荧光素氧化，种类特异性高\n辅因子,常需ATP、O₂、Ca²⁺等\n发光效率,近100%能量转化为光（冷光）\n\n#### 二、生物发光的主要生态功能\n| 功能 | 描述 | 代表生物 |\n---\n| 反照明（counterillumination） | 腹部发光匹配环境光，消除阴影，隐藏自身 | 灯笼鱼、夏威夷短尾乌贼 |\n| 诱捕 | 发光器官作为诱饵吸引猎物 | 安康鱼（角鮟鱇） |\n| 警戒/防御 | 突然闪光惊吓捕食者；或吸引捕食者的天敌（“报警器”假说） | 某些水母、糠虾 |\n| 求偶 | 种特异性闪光模式识别配偶 | 萤火虫、海萤（介形虫） |\n| 共生产光 | 宿主为细菌提供环境，细菌发光服务宿主 | 夏威夷短尾乌贼（Euprymna scolopes）与费氏弧菌（Vibrio fischeri） |\n| 吸引传播者 | 发光吸引昆虫传播孢子（真菌） | 发光蘑菇（Mycena、Armillaria） |\n三、深海生物发光\n普遍性：深海（&gt;200 m）约90%动物可发光；\n适应性：在无光环境中，发光成为主要\n视觉信号；\n特殊结构：发光器（photophore）分布于体表，可控制开关与强度；\n案例：管眼鱼（\nMacropinna）、灯笼鱼（Myctophidae）、棘银斧鱼（Argyropelecus）。\n四、细菌共生发光\n| 共生系统 | 宿主 | 发光细菌 | 功能 |\n------|\n| 夏威夷短尾乌贼 | 乌贼 | Vibrio fischeri | 反照明 |\n| 安康鱼 | 鱼 | 多种细菌 | 诱饵发光 |\n| 深海管水母 | 水母 | 细菌 | 可能用于诱捕 |\n五、陆生生物发光\n| 类群 | 代表 | 功能 |\n---\n| 萤火虫 | 鞘翅目萤科 | 求偶（种特异性闪光），部分雌性拟态捕食（“致命诱惑”） |\n| 发光叩甲 | 叩甲科 | 求偶、警戒 |\n| 发光蕈蚊 | 蕈蚊科幼虫 | 诱捕昆虫（利用丝状发光诱捕猎物） |\n| 发光蘑菇 | 小菇属（Mycena）、蜜环菌（Armillaria） | 可能吸引昆虫传播孢子 |\n六、生物发光的演化：趋同与平行\n独立起源：至少40次独立演化（细菌、甲藻、水母、软体动物、节肢动物、鱼类等）；\n趋同机制：不同类群使用不同荧光素-荧光素酶系统，但功能相似；\n基因水平转移：某些类群可能通过摄取含荧光素的食物获取发光能力（“饮食获取”假说）。\n七、生物发光的研究与应用\n| 领域 | 应用 |\n---|\n| 分子标记 | GFP（绿色荧光蛋白，源于水母）及其衍生物作为活体成像标记 |\n| 生物传感 | 荧光素酶报告基因检测基因表达、污染物毒性 |\n| 医学 | 生物发光成像用于追踪肿瘤、病原体感染 |\n| 生态监测 | 利用发光指示水质、有害藻华 |\n参考信息  \n本报道为生物发光综述，可参考：\n生物发光化学：Wilson & Hastings,\nAnnual Review of Cell and Developmental Biology, 1998；\n深海生物发光：Haddock et al.,\nAnnual Review of Marine Science, 2010；\n萤火虫求偶：Lewis & Cratsley,\nAnnual Review of Entomology, 2008；\n夏威夷短尾乌贼共生：McFall-Ngai,\nJournal of Experimental Biology, 2014。",
+            "text_kind": "extracted_excerpt",
+            "read": false,
+            "retrieved_at": "2026-12-02T06:42:02.241623+00:00"
+          },
+          {
+            "source_id": "src-67955267ab9e47c0",
+            "url": "https://kids.frontiersin.org/zh/articles/10.3389/frym.2020.00069-zh",
+            "title": "黑暗的海洋里充满了光 · Frontiers for Young Minds",
+            "summary": "为什么会发光？\n为什么动物要消耗能量来发光呢？其中一个原因是, 在海洋中, 阳光几乎无法穿透几百米以下深的地方。在那之下完全是一片黑暗。在夜晚, 即使海面上也是黑暗的, 仅有一些微弱的月光。所以光是动物进行交流的好方式。但是, 它们在与谁进行交流？还有谁看到这些信号呢？对于海洋物种来说, 发出光线或在黑暗中寻找光线有助于它们寻找同伴, 甚至是找到食物。例如, 深海琵琶鱼利用其发光的诱饵来吸引小型猎物, 这些猎物最终无疑会成为它的食物 (图 1A)。当然, 猎物也不想被吃掉, 它们也可以使用生物发光作为防御手段。有许多不同的策略可以使用 \\。用喷射一团发光粘液的方式就可以让天敌目眩几秒钟 (图 1B)。的确, 想象一下你在黑暗的房间里待了几分钟的感觉。如果有人走进来并把手电筒对准你的眼睛, 你会在几秒钟内感到失明, 无法看到任何东西, 而这短短的时间足够潜在猎物逃脱。\n图 1 - 深海生物使用生物发光的各种方式。\n(A) 发光诱饵, (B) 烟雾幕, (C) 发光消影, (D) 分离身体部位, (E)“入侵者警报器”。 [...] 一些鱼类和乌贼利用生物发光进行“发光消影”(图 1C)。通常当这些动物在白天游到水面上时, 它们在太阳下的影子轮廓会让游在它们下方的天敌可见。然而, 一些鱼类和乌贼可以通过从腹部发出光来扰乱轮廓, 隐藏起来, 使它们免受潜在天敌的侵袭。一些乌贼和蠕虫采用另一种策略, 将身体发光的一部分牺牲掉, 扔出来作为被攻击目标 (图 1D)。天敌会追逐发光的分离部分, 而猎物则借此逃脱。这和一些爬行动物断尾求生逃避天敌的方式类似。最后, 一些动物在被追赶的时候利用光来吸引帮助, 这种方式有时称为它们的“入侵者警报器”(图 1E)。行动迟缓或防御力弱的动物可能很难独自逃脱天敌, 因此它们利用光来呼救, 吸引那些更庞大更凶猛的动物, 来捕食那些骚扰脆弱动物的生物。\n发光海洋生物的多样性",
+            "text": "摘要\n不妨想象一下, 假如你可以随时让自己的身体发光会是怎样。那样的话你在黑暗或夜晚将永远不会感到害怕, 因为你可以照亮周围的世界。你可以在床底下投射一道耀眼的云, 闪瞎黑暗中的怪物让你得以逃脱。海洋中的许多动物实际上都有这个能力。这种超能力叫生物发光！在开放的海洋中, 大约四分之三的动物都具有发光能力, 这些动物可以生活在水下 4000 米深的范围内。这种发光能力让他们以高效的方式在海洋的黑暗中与伙伴们交流、吸引猎物或逃避天敌。\n引言\n你知道大多数海洋动物具有我们所没有的超能力吗？这个能力被称为生物发光 (bioluminescence), 该词中的“bios”在希腊语里的意思是“生命”的意思, 而“lumen”在拉丁语中的意为“光”。生物发光是指一些有机生物有自己发光的能力。生物发光这个词听起来可能与其他词语相似, 比如“磷光”(想象荧光玩具的光) 或者“荧光”(想象荧光笔的光), 但它们是完全不同的现象 \\。主要的区别在于, 生物发光不需要任何外部光源, 比如太阳或手电筒的光就属于外部光源。实际上, 生物发光是一种化学反应 (有点像荧光棒的原理)。这种反应最早是由法国生物学家拉斐尔 • 杜布瓦 (Raphael Dubois) 于 1887 年首次提到过。生物发光反应需要两种化学物质, 一种被称为荧光素 (但它像电池那样是会消耗掉的), 另一种被称为荧光素酶。这两种化学物质与一些氧气一起反应就可以产生光。\n为什么会发光？\n为什么动物要消耗能量来发光呢？其中一个原因是, 在海洋中, 阳光几乎无法穿透几百米以下深的地方。在那之下完全是一片黑暗。在夜晚, 即使海面上也是黑暗的, 仅有一些微弱的月光。所以光是动物进行交流的好方式。但是, 它们在与谁进行交流？还有谁看到这些信号呢？对于海洋物种来说, 发出光线或在黑暗中寻找光线有助于它们寻找同伴, 甚至是找到食物。例如, 深海琵琶鱼利用其发光的诱饵来吸引小型猎物, 这些猎物最终无疑会成为它的食物 (图 1A)。当然, 猎物也不想被吃掉, 它们也可以使用生物发光作为防御手段。有许多不同的策略可以使用 \\。用喷射一团发光粘液的方式就可以让天敌目眩几秒钟 (图 1B)。的确, 想象一下你在黑暗的房间里待了几分钟的感觉。如果有人走进来并把手电筒对准你的眼睛, 你会在几秒钟内感到失明, 无法看到任何东西, 而这短短的时间足够潜在猎物逃脱。\n图 1 - 深海生物使用生物发光的各种方式。\n(A) 发光诱饵, (B) 烟雾幕, (C) 发光消影, (D) 分离身体部位, (E)“入侵者警报器”。\n一些鱼类和乌贼利用生物发光进行“发光消影”(图 1C)。通常当这些动物在白天游到水面上时, 它们在太阳下的影子轮廓会让游在它们下方的天敌可见。然而, 一些鱼类和乌贼可以通过从腹部发出光来扰乱轮廓, 隐藏起来, 使它们免受潜在天敌的侵袭。一些乌贼和蠕虫采用另一种策略, 将身体发光的一部分牺牲掉, 扔出来作为被攻击目标 (图 1D)。天敌会追逐发光的分离部分, 而猎物则借此逃脱。这和一些爬行动物断尾求生逃避天敌的方式类似。最后, 一些动物在被追赶的时候利用光来吸引帮助, 这种方式有时称为它们的“入侵者警报器”(图 1E)。行动迟缓或防御力弱的动物可能很难独自逃脱天敌, 因此它们利用光来呼救, 吸引那些更庞大更凶猛的动物, 来捕食那些骚扰脆弱动物的生物。\n发光海洋生物的多样性\n虽然你在花园或乡村可能见过发光的萤火虫, 但生物发光现象在陆地上其实很少见。然而, 它们在海洋中随处可见。海洋里的发光动物非常多样化, 包括鱼类、乌贼、水母、一些珊瑚、不同种类的海洋蠕虫、栉水母 (ctenophores, 英文读音为“TEEN-o-fours”, 栉水母类)、海星和甲壳动物 (例如一些虾类)。还有一些更奇特的发光动物, 比如火鞭虫是一种有胶质感的长长的管状生物(图 2A)。它们能发出异常明亮、持续的光, 更令人惊奇的是, 它们对外界光刺激可以做出发光反应 (图 2B)。\n图 2 - 火体虫 (Pyrosomes): 有趣的生物发光动物。\n火体动物是自由漂浮的管状动物。它们的长度可以从几厘米到几米不等。(A) 在白光下观察到的火体虫, 就像来自太阳或灯泡的光 (©MBARI)。(B) 使用生物发光技术发光的火体虫 (经 S.H.D. Haddock 许可, ©biolum.eemb.ucsb.edu/)。\n大部分海洋动物在生物发光现象中发出蓝色或绿色光, 这些颜色 (或以物理学上的波长来看) 在水下传播的距离最远。根据观察, 发绿光的生物主要出现在浅水环境中, 而蓝绿色光发生物更常见于远洋水域 \\。然而, 这些发光的生物可以利用彩虹光谱上的任意颜色。比如一些水母发出类似紫色的光。浮蚕属 (Tomopteris, 发音为“toe-MOP-ter-iss”) 的海洋蠕虫通过明亮发光的颗粒来发出黄色的光芒, 这是深海中非常罕见的光色。科学家仍然不明白浮蚕属产生黄光的原因和方式。最后, 一些被称为龙鱼的鱼甚至发出红色的光。在这种极端的波长下, 我们的眼睛几乎看不到红光, 但是相机可以捕捉到它。红光可能用于寻找猎物, 因为大多数龙鱼的猎物也无法看到红光。\n可发光生物发出的光通常非常短暂, 持续时间从小于 1 秒到约 12 秒不等。发光模式非常多样化。桡脚类动物会发出短暂而明亮的闪光, 栉水母、管水母 (长链状水母近亲)、毛颚类动物 (常被称为箭虫) 会制造发光云团。另一个例子是海参, 它们在正常光线下看起来并不漂亮。然而当它们在黑暗中发光时, 我们可以看到他们整个身体上有令人惊叹的圆形光圈, 就像是栩栩如生的烟火一样。最令人难以置信的是, 深海中还隐藏着许多不被人知的的生物发光图案。\n不仅是较大的海洋动物以这种方式利用光线, 一些微观生物也有生物发光效应。通常海面上的生物发光现象一般是甲藻 (英文为 Dinoflagellates, 发音为“dino-FLA-jel-lits”) 导致的。有时在晚上, 当我们在帆船后或在海滩上用手搅动水时, 会看到他们的发光痕迹。甚至细菌也有生物发光效应。与较大的生物相反, 有生物发光能力的细菌所发出的光是连续的。\n生物发光细菌可以在海洋的各个地方找到: 它们在水中自由生存着, 附着在浮游生物的排泄物、尸体, 甚至鱼肠道中。这些细菌还可以与其他动物共生, 生活在某些鱼类或乌贼的特定光器官中。就像一个团队一样, 团队的每个成员都做出了有益的贡献, 较大的动物为细菌提供养分 (食物), 而细菌则利用发光吸引猎物。一个常见的例子是琵琶鱼。这种鱼在深海中生活, 头部有一个充满发光细菌的发光诱饵, 起到了类似于鱼竿的作用。琵琶鱼和细菌之间是一种共生关系。然而, 通过共生进行生物发光并不常见, 大多数生物都是利用发光器官进行自发光的。\n生物发光在海洋中有多常见？\n潜水艇的研究人员报告说, 在它们下潜到深海时, 许多被潜水艇惊扰的生物都会发光。然而, 观察这些生物发光现象仍然非常困难。在海洋表面以下几千米的环境中, 有许多发光生物。最近有分析估算, 76% 的远洋生物 (生活在开放水域的生物) 具有发光能力 \\。这意味着大多数生活在海洋表面和深海之间的动物都具备这种超能力。对于底栖生物 (生活在海底附近的生物), 这个比例略低一些, 他们中有 40% 的是发光的 (图 3)。这种差异与在这些环境中可见度最高的光波长有关。为什么底栖动物和明亮的远洋动物之间差异如此之大呢？一个主要的假设是生物发光是一种沟通方式。在远洋环境中, 通过发光与远处的生物进行沟通, 这种沟通方式非常有效。相反, 对于底栖动物来说, 有许多障碍物, 如岩石、裂缝、洞穴, 或者水域可能因为海洋洋流搅动沉积物而变得混浊。因此, 对于底栖生物来说, 使用光来沟通可能不太有效。底栖生物可能也不那么需要光, 因为它们有许多可以隐藏的地方。\n图 3 - 发光动物遍布海洋。\n海洋水体中的远洋生物, 其中约 76% 的动物是发光的。底栖生物在海底海床附近, 其中 30-40% 是发光的。\n结论\n生物发光是许多海洋生物拥有的迷人超能力, 我们经常在电影或电视节目中看到。虽然科学家们几个世纪以来一直知道这种能力及其机制, 但我们离完全理解生物发光的一切还有很远的路要走。事实上, 研究人员尚未发现动物或细菌发光的所有原因。此外, 虽然我们已经理解了一些动物产生生物发光的化学反应原理, 但对于许多其他动物, 如某些虫子和许多鱼类, 这个原理仍然是秘密。\n科学家仍有必要继续研究生物发光, 因为我们仍无法理解, 也未曾报道许多生物身上所具备的这种能神奇能力, 而这样的能力在黑暗的海洋中具有重要意义。\n术语表\n生物发光 (Bioluminescence): ↑ 活体生物发出的光。\n荧光素 (Luciferin): ↑ 在生物发光化学反应中, 与荧光素酶一起发挥作用的化学物质。\n荧光素酶 (Luciferase): ↑ 在生物发光化学反应中参与的酶。\n远洋水域 (Pelagic): ↑ 海洋的开放公海水域, 与海底区域相反。\n共生 (Symbiosis): ↑ 不同物种生物体之间的互动或密切的生存关系, 通常这种关系对一种或两种生物体都有益。\n发光器官 (Photophore): ↑ 一些发光生物中存在的发光的器官。\n底栖生物 (Benthic): ↑ 与海底相关或与住海底的生物体有关。\n利益冲突声明\n作者声明, 该研究是在没有任何可能被解释为潜在利益冲突的商业或财务关系的情况下进行的。\n参考文献\n\\ ↑The Bioluminescence Web Page. Available online at: \n\\ ↑ Haddock, S. H., Moline, M. A., and Case, J. F. 2010. Bioluminescence in the sea. Annu. Rev. Mar. Sci. 2:443–93. doi: 10.1146/annurev-marine-120308-081028\n\\ ↑ Widder, E. A. 2010. Bioluminescence in the ocean: origins of biological, chemical, and ecological diversity. Science 328:704–8. doi: 10.1126/science.1174269\n\\ ↑ Martini, S., and Haddock, S. H. 2017. Quantification of bioluminescence from the surface to the deep sea demonstrates its predominance as an ecological trait. Sci. Rep. 7:45750. doi: 10.1038/srep45750",
+            "text_kind": "extracted_excerpt",
+            "read": false,
+            "retrieved_at": "2026-12-02T06:42:02.241623+00:00"
+          },
+          {
+            "source_id": "src-223348ffef76496e",
+            "url": "https://cn.weforum.org/stories/nature-and-biodiversity/what-is-bioluminescence-and-how-is-it-used-by-humans-and-in-nature",
+            "title": "什么是生物发光？它在人类与自然界如何应用 | World Economic Forum",
+            "summary": "夜行性的夏威夷短尾鱿——Euprymna scolopes——生活在浅海中，也与一种生物发光细菌共生，这种细菌名为Aliivibrio fischeri。夜间，这些细菌开始发光，鱿鱼借助它们发出的光，在夜空映衬下隐藏自己。这种反向照明策略犹如隐形斗篷。\n黎明时分，鱿鱼会从发光器官中排出约95%的发光细菌，并为剩余的5%提供足够的营养，让它们在白天生长。到黄昏时，细菌数量再次达到临界值，此时灯光便会亮起。\n对这种细菌的研究促成了一种名为“群体感应”的微生物学现象的发现。这种“化学语言”被Aliivibrio fischeri用来清点周围的同类。这样可以确保，在鱿鱼的发光器官中细胞数量足够之前，不会浪费能量启动生物发光基因（通常每毫升约有1000万个细胞）。\n在更靠近海面的地方，生物发光通常由一种名为夜光藻的浮游生物产生，它也被称为“海上火花”。这种微观生物会在受到物理扰动时闪光，例如海浪拍岸或石块被投入藻华之中。受刺激后产生的生物发光反应被称为“防盗警报”效应。当受到捕食者攻击时，集体闪光会惊吓攻击者并暴露其位置，从而提醒更高层级的捕食者。\n生物发光与人类",
+            "text": "海面点点发光，船只驶过的尾迹也泛着光，颜色均匀，略带乳白色。把海水装进瓶子后，它便迸出火花……\n这是查尔斯·达尔文动物学笔记中的第一条记录，写于1832年1月6日，当时他正乘坐“小猎犬号”航行在特内里费岛附近海域。达尔文看到的是生物发光的海洋生物，它们受到物理扰动时会闪烁发光。\n生物发光，即生物体产生并发出光的现象，成了达尔文难以释怀的问题。他苦苦思索，为什么这一现象会以看似随机的方式出现在不同物种中。然而，我们如今知道，生物发光在陆地和海洋中至少独立演化了40次。\n达尔文并非最早记录生物发光的人。希腊哲学家亚里士多德在公元前350年左右指出，生物发光是一种“冷光”，也就是说，它不会产生热量。此后，研究人员发现，这种化学发光是名为荧光素（意为“带来光明者”）的化合物经名为荧光素酶的酶氧化后产生蓝绿色光的结果。\n据估计，超过75%的深海生物能够自行发光。例如，鮟鱇鱼利用生物发光诱饵吸引猎物靠近它的大嘴，这些诱饵看起来像钓竿。有趣的是，鮟鱇鱼的光实际上由发光杆菌产生。这种细菌与鱼共生，生活在鱼的发光诱饵（拟饵）内部。\n夜行性的夏威夷短尾鱿——Euprymna scolopes——生活在浅海中，也与一种生物发光细菌共生，这种细菌名为Aliivibrio fischeri。夜间，这些细菌开始发光，鱿鱼借助它们发出的光，在夜空映衬下隐藏自己。这种反向照明策略犹如隐形斗篷。\n黎明时分，鱿鱼会从发光器官中排出约95%的发光细菌，并为剩余的5%提供足够的营养，让它们在白天生长。到黄昏时，细菌数量再次达到临界值，此时灯光便会亮起。\n对这种细菌的研究促成了一种名为“群体感应”的微生物学现象的发现。这种“化学语言”被Aliivibrio fischeri用来清点周围的同类。这样可以确保，在鱿鱼的发光器官中细胞数量足够之前，不会浪费能量启动生物发光基因（通常每毫升约有1000万个细胞）。\n在更靠近海面的地方，生物发光通常由一种名为夜光藻的浮游生物产生，它也被称为“海上火花”。这种微观生物会在受到物理扰动时闪光，例如海浪拍岸或石块被投入藻华之中。受刺激后产生的生物发光反应被称为“防盗警报”效应。当受到捕食者攻击时，集体闪光会惊吓攻击者并暴露其位置，从而提醒更高层级的捕食者。\n生物发光与人类\n历史上，人类想出了许多巧妙的方法，利用生物发光为自己谋利。例如，部落曾利用发光真菌在茂密丛林中照亮前路，而萤火虫则曾被矿工用作早期的安全灯。或许受到这些用途的启发，研究人员如今再次将目光投向生物发光，视其为一种潜在的绿色能源形式。在不太遥远的未来，传统路灯或许会被发光的树木和建筑取代。\n如今，来自Aliivibrio fischeri的生物发光被用于监测水体毒性。细菌培养物接触污染物后，发光强度会下降，这表明水中可能存在污染物。\n生物发光甚至曾在战争中发挥作用。生物发光生物助力击沉了第一次世界大战期间最后一艘德国U型潜艇，时间是1918年11月。据称，这艘潜艇驶过一片生物发光藻华，留下发光尾迹，盟军据此追踪到了它。\n生物发光也曾发挥保护作用。在美国内战中最血腥的战役之一结束后，在希洛战役中，一些受伤士兵的伤口开始发光。这些发光的伤口愈合得更快，也更干净，这一现象因此被称为“天使之光”。这种光很可能由 Photorhabdus luminescens产生。这种生活在土壤中的细菌会释放抗菌化合物，从而保护士兵免受感染。\n生物发光最令人振奋的应用或许在医学领域。2008年，诺贝尔化学奖因发现并开发绿色荧光蛋白（GFP）而授予相关研究者。GFP天然存在于维多利亚多管水母Aequorea victoria中。与前文所述的生物发光机制不同，它具有荧光特性，也就是说，这种蛋白质需要先由蓝光激发，才能发出特有的绿光。自发现以来，研究人员已通过基因工程将GFP导入多种细胞，甚至动物体内，以\n揭示细胞生物学和疾病动态的重要方面。生物发光虽经历了可能长达数百万年的演化过程才最终形成，但它在科学领域的应用仍在持续革新我们的现代世界。下次看到“海上火花”时，请记住这一点。",
+            "text_kind": "extracted_excerpt",
+            "read": false,
+            "retrieved_at": "2026-12-02T06:42:02.241623+00:00"
+          }
+        ],
+        "citations": [],
+        "learning_card": null,
+        "search_usage": {
+          "searches": 1,
+          "extracts": 0,
+          "credits": 1
+        }
+      },
+      "elapsed_ms": 33837,
+      "error_type": "invalid_external_evidence",
+      "summary": "invalid_external_evidence",
+      "decisions": {}
+    },
+    {
+      "run_id": "f7fb7fbe-5acf-4a04-b21c-caea09e3ff7b",
+      "request_key": "corefix-B-e643159c-7520-4f99-b8c9-4e83a909a69a",
+      "request_hash": "3e0d297a0551218b45f1b7218ac9b57b02c1d10f4e35d559bfe3bf3d576452c5",
+      "request_type": "autonomous",
+      "status": "failed",
+      "started_at": "2026-12-02T06:42:22.109580+00:00",
+      "ended_at": "2026-12-02T06:42:23.525630+00:00",
+      "model_name": "qwen3.8-flash",
+      "mode": "live",
+      "events": [
+        {
+          "kind": "model",
+          "name": "qwen_request",
+          "status": "succeeded",
+          "usage": {
+            "input_tokens": 1884,
+            "output_tokens": 41,
+            "total_tokens": 1925
+          },
+          "elapsed_ms": 1370
+        },
+        {
+          "kind": "decision",
+          "name": "get_star_details",
+          "stage": "exploration",
+          "request_number": 1,
+          "context_characters": 5334,
+          "status": "succeeded",
+          "elapsed_ms": 1388,
+          "arguments": {
+            "star_id": "demo-ocean"
+          },
+          "model_tool_name": "choose_next_action",
+          "usage": {
+            "input_tokens": 1884,
+            "output_tokens": 41,
+            "total_tokens": 1925
+          }
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 1394
+        },
+        {
+          "kind": "tool",
+          "name": "get_star_details",
+          "status": "failed",
+          "elapsed_ms": 0
+        },
+        {
+          "kind": "node",
+          "name": "execute_tool",
+          "status": "failed",
+          "elapsed_ms": 0
+        },
+        {
+          "kind": "node",
+          "name": "stop",
+          "status": "succeeded",
+          "elapsed_ms": 0
+        }
+      ],
+      "state": {
+        "request": {
+          "selected_star_id": "demo-ocean",
+          "exploration_mode": "star",
+          "exploration_direction": "knowledge",
+          "request_type": "explore",
+          "text": "这些生物发出的光有哪些用途？请选一个有趣机制解释清楚。",
+          "available_minutes": 15,
+          "budget": 0.0,
+          "energy_level": "low",
+          "source_type": "paste",
+          "source_reference": null
+        },
+        "model_requests": 1,
+        "request_limit": 5,
+        "usage": {
+          "input_tokens": 1884,
+          "output_tokens": 41,
+          "total_tokens": 1925
+        },
+        "autonomous": {
+          "goal": {
+            "selected_star_id": "demo-ocean",
+            "exploration_mode": "star",
+            "exploration_direction": "knowledge",
+            "energy_level": "low",
+            "text": "这些生物发出的光有哪些用途？请选一个有趣机制解释清楚。",
+            "available_minutes": 15,
+            "budget": 0.0
+          },
+          "constraints": {
+            "available_minutes": 15,
+            "min_minutes": 1,
+            "energy_level": "low",
+            "unverified_constraints": [],
+            "budget": 0.0
+          },
+          "evidence": [],
+          "selected_context": [
+            {
+              "star_id": "demo-ocean",
+              "title": "海洋微光：想知道发光的用途",
+              "category": "自然",
+              "tags": [
+                "自然"
+              ],
+              "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+              "estimated_minutes": 10,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            }
+          ],
+          "model_requests": 1,
+          "tool_executions": 1,
+          "tool_results": [],
+          "next_action": "stop",
+          "final": null,
+          "safe_error": "tool_error",
+          "stop_reason": "tool_error",
+          "usage": {
+            "input_tokens": 1884,
+            "output_tokens": 41,
+            "total_tokens": 1925
+          },
+          "mode": "live",
+          "explicit_preferences": {
+            "categories": [],
+            "min_minutes": 1,
+            "max_minutes": 30,
+            "max_budget": null,
+            "energy_level": null,
+            "constraints": []
+          },
+          "request_limit": 5
+        },
+        "external_sources": [],
+        "citations": [],
+        "learning_card": null,
+        "search_usage": {
+          "searches": 0,
+          "extracts": 0,
+          "credits": 0
+        }
+      },
+      "elapsed_ms": 1411,
+      "error_type": "tool_error",
+      "summary": "tool_error",
+      "decisions": {}
+    },
+    {
+      "run_id": "42ebac35-43bd-4acd-b24a-5c9953e090a9",
+      "request_key": "corefix-B2-f2db61f8-0dbd-4f7e-8cf6-0ec25ed898f7",
+      "request_hash": "3e0d297a0551218b45f1b7218ac9b57b02c1d10f4e35d559bfe3bf3d576452c5",
+      "request_type": "autonomous",
+      "status": "succeeded",
+      "started_at": "2026-12-02T06:46:16.779916+00:00",
+      "ended_at": "2026-12-02T06:46:35.006125+00:00",
+      "model_name": "qwen3.8-flash",
+      "mode": "live",
+      "events": [
+        {
+          "kind": "model",
+          "name": "qwen_request",
+          "status": "succeeded",
+          "usage": {
+            "input_tokens": 1809,
+            "output_tokens": 51,
+            "total_tokens": 1860
+          },
+          "elapsed_ms": 2134
+        },
+        {
+          "kind": "decision",
+          "name": "web_search",
+          "stage": "exploration",
+          "request_number": 1,
+          "context_characters": 4987,
+          "status": "succeeded",
+          "elapsed_ms": 2158,
+          "arguments": {
+            "query": "marine bioluminescence functions counter-illumination burglar alarm lure prey"
+          },
+          "model_tool_name": "choose_next_action",
+          "usage": {
+            "input_tokens": 1809,
+            "output_tokens": 51,
+            "total_tokens": 1860
+          }
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 2165
+        },
+        {
+          "kind": "tool",
+          "name": "web_search",
+          "arguments": {
+            "query": "marine bioluminescence functions counter-illumination burglar alarm lure prey"
+          },
+          "result": [
+            {
+              "source_id": "src-8978d925b54d43e1",
+              "url": "https://en.wikipedia.org/wiki/Bioluminescence",
+              "title": "Bioluminescence",
+              "summary": "Bioluminescence has several functions in different taxa. Steven Haddock et al. (2010) list as more or less definite functions in marine organisms the following: defensive functions of startle, counterillumination (camouflage), misdirection (smoke screen), distractive body parts, burglar alarm (making predators easier for higher predators to see), and warning to deter settlers; offensive functions of lure, stun or confuse prey, illuminate prey, and mate attraction/recognition. It is much easier [...] The defense mechanisms for bioluminescent organisms can come in multiple forms; startling prey, counter-illumination, smoke screen or misdirection, distractive body parts, burglar alarm, sacrificial tag or warning coloration. The shrimp family Oplophoridae Dana use their bioluminescence as a way of startling the predator that is after them. Acanthephyra purpurea, within the Oplophoridae family, uses its photophores to emit light, and can secrete a bioluminescent substance when in the presence",
+              "text_kind": "extracted_excerpt",
+              "retrieved_at": "2026-12-02T06:46:21.951834+00:00"
+            },
+            {
+              "source_id": "src-2b7f85c3ac0e472e",
+              "url": "https://biologyinsights.com/deep-ocean-bioluminescence-how-and-why-animals-glow",
+              "title": "Deep Ocean Bioluminescence: How and Why Animals Glow - Biology Insights",
+              "summary": "Counterillumination is passive camouflage, but bioluminescence also serves as an active alarm system. The “burglar alarm” hypothesis proposes that some organisms flash light when attacked not to scare the attacker directly, but to attract something bigger that might eat the attacker. The logic is indirect: if a copepod is being eaten by a small predator, the copepod cannot fight back, but a bright flash could draw a fish that eats the small predator, giving the copepod’s surviving kin a better",
+              "text_kind": "extracted_excerpt",
+              "retrieved_at": "2026-12-02T06:46:21.953199+00:00"
+            },
+            {
+              "source_id": "src-255a71efd38541cf",
+              "url": "https://historyrise.com/how-bioluminescence-works-in-marine-creatures",
+              "title": "How Bioluminescence Works in Marine Creatures | History Rise",
+              "summary": "The Atolla jellyfish employs the \"burglar alarm\" defense strategy with particular effectiveness. When attacked, it produces a spectacular pinwheel display of blue light that can attract larger predators to attack its attacker. This defensive strategy has proven so effective that it has been observed and studied extensively by deep-sea researchers.\nResearch Methods and Technological Applications [...] Dinoflagellates employ what scientists call a \"burglar alarm\" strategy. Some dinoflagellates use an especially bright light as a burglar alarm where it's a scream for help with light—if something is attacking them, they make this light that will attract larger predators that will attack their attacker. This clever adaptation turns the tables on predators by making them vulnerable to their own predators.\nCommunication and Mate Attraction [...] Some shark species, such as the deepwater velvet belly lanternshark (Etmopterus spinax), use counter-illumination to remain hidden from their prey, with other well-studied examples including the cookiecutter shark (Isistius brasiliensis). These sharks demonstrate that bioluminescence serves predators as effectively as it serves prey.\nThe Multiple ",
+              "text_kind": "extracted_excerpt",
+              "retrieved_at": "2026-12-02T06:46:21.953199+00:00"
+            }
+          ],
+          "status": "succeeded",
+          "elapsed_ms": 2957
+        },
+        {
+          "kind": "node",
+          "name": "execute_tool",
+          "status": "succeeded",
+          "elapsed_ms": 2957
+        },
+        {
+          "kind": "model",
+          "name": "qwen_request",
+          "status": "succeeded",
+          "usage": {
+            "input_tokens": 2547,
+            "output_tokens": 55,
+            "total_tokens": 2602
+          },
+          "elapsed_ms": 1348
+        },
+        {
+          "kind": "decision",
+          "name": "read_source",
+          "stage": "exploration",
+          "request_number": 2,
+          "context_characters": 7642,
+          "status": "succeeded",
+          "elapsed_ms": 1371,
+          "arguments": {
+            "source_id": "src-8978d925b54d43e1"
+          },
+          "model_tool_name": "choose_next_action",
+          "usage": {
+            "input_tokens": 2547,
+            "output_tokens": 55,
+            "total_tokens": 2602
+          }
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 1378
+        },
+        {
+          "kind": "tool",
+          "name": "read_source",
+          "arguments": {
+            "source_id": "src-8978d925b54d43e1"
+          },
+          "result": [
+            {
+              "source_id": "src-8978d925b54d43e1",
+              "url": "https://en.wikipedia.org/wiki/Bioluminescence",
+              "title": "Bioluminescence",
+              "summary": "Bioluminescence has several functions in different taxa. Steven Haddock et al. (2010) list as more or less definite functions in marine organisms the following: defensive functions of startle, counterillumination (camouflage), misdirection (smoke screen), distractive body parts, burglar alarm (making predators easier for higher predators to see), and warning to deter settlers; offensive functions of lure, stun or confuse prey, illuminate prey, and mate attraction/recognition. It is much easier [...] The defense mechanisms for bioluminescent organisms can come in multiple forms; startling prey, counter-illumination, smoke screen or misdirection, distractive body parts, burglar alarm, sacrificial tag or warning coloration. The shrimp family Oplophoridae Dana use their bioluminescence as a way of startling the predator that is after them. Acanthephyra purpurea, within the Oplophoridae family, uses its photophores to emit light, and can secrete a bioluminescent substance when in the presence",
+              "text_kind": "extracted_excerpt",
+              "read": true,
+              "retrieved_at": "2026-12-02T06:46:21.951834+00:00",
+              "passages": [
+                {
+                  "passage_id": "p1",
+                  "text": "Bioluminescence\nEmission of light by a living organism\nFlying and glowing firefly, Photinus pyralis\nFemale glowworm, Lampyris noctiluca\nBioluminescence is the production of light by an organism as the result of a chemiluminescence reaction. It occurs in a wide variety of organisms, including marine vertebrates and invertebrates, terrestrial arthropods such as fireflies, some fungi, and microorganisms such as some bacteria and dinoflagellates. In some animals, the light is bacteriogenic, produced by symbiotic bacteria such as those from the genus Vibrio; in others, it is autogenic, produced by the animals themselves.",
+                  "start": 0,
+                  "end": 623
+                },
+                {
+                  "passage_id": "p2",
+                  "text": "Bioluminescence has evolved independently at least 94 times, first emerging in octocorals some 540 million years ago.\nIn most cases, the principal chemical reaction in bioluminescence involves the reaction of a substrate called luciferin and an enzyme, called luciferase. Because these are generic names, luciferins and luciferases are often distinguished by the species or group, e.g. firefly luciferin or cypridina luciferin. In all characterized cases, the enzyme catalyzes the oxidation of the luciferin resulting in excited state oxyluciferin, which is the light emitter of the reaction.",
+                  "start": 624,
+                  "end": 1216
+                },
+                {
+                  "passage_id": "p3",
+                  "text": "Upon their decay to the ground state they emit visible light.\nIn some species, the luciferase requires other cofactors, such as calcium or magnesium ions, and sometimes also the energy-carrying molecule adenosine triphosphate (ATP). In evolution, luciferins vary little: one in particular, coelenterazine, is found in 11 different animal phyla, though in some of these, the animals obtain it through their diet. Conversely, luciferases vary widely between different species. Bioluminescence has arisen over 40 times in evolutionary history.\nBoth Aristotle and Pliny the Elder mention that damp wood sometimes gives off a glow.",
+                  "start": 1217,
+                  "end": 1843
+                },
+                {
+                  "passage_id": "p4",
+                  "text": "Many centuries later Robert Boyle showed that oxygen was involved in the process, in wood, fish, and glowworms. It was not until the late nineteenth century that bioluminescence was properly investigated. The phenomenon is widely distributed among animal groups, especially in marine environments. On land it occurs in fungi, bacteria and some groups of invertebrates, including insects.\nThe uses of bioluminescence by animals include counterillumination camouflage, mimicry of other animals, for example to lure prey, and signaling to other individuals of the same species, such as to attract mates.",
+                  "start": 1844,
+                  "end": 2444
+                },
+                {
+                  "passage_id": "p5",
+                  "text": "In the laboratory, luciferase-based systems are used in genetic engineering and biomedical research.\nHistory\nBefore the development of the safety lamp for use in coal mines, dried fish skins were used in Britain and Europe as a weak source of light. This experimental form of illumination avoided the necessity of using candles which risked sparking explosions of firedamp. In 1920, the American zoologist E. Newton Harvey published a monograph, The Nature of Animal Light, summarizing early work on bioluminescence. Harvey notes that Aristotle mentions l",
+                  "start": 2445,
+                  "end": 3000
+                }
+              ]
+            }
+          ],
+          "status": "succeeded",
+          "elapsed_ms": 0
+        },
+        {
+          "kind": "node",
+          "name": "execute_tool",
+          "status": "succeeded",
+          "elapsed_ms": 0
+        },
+        {
+          "kind": "model",
+          "name": "qwen_request",
+          "status": "succeeded",
+          "usage": {
+            "input_tokens": 3439,
+            "output_tokens": 1023,
+            "total_tokens": 4462
+          },
+          "elapsed_ms": 11628
+        },
+        {
+          "kind": "decision",
+          "name": "submit_exploration_result",
+          "stage": "final",
+          "request_number": 3,
+          "context_characters": 10457,
+          "status": "succeeded",
+          "elapsed_ms": 11650,
+          "arguments": {
+            "direction": "从 demo-ocean 这颗\"想知道发光用途\"的星星出发，聚焦一个具体切口：深海生物的光不是照明工具，而是一套通信与伪装系统——尤其是\"反照明隐身\"和\"防盗警报\"这两种机制，解释为什么在几乎全黑的水层里，光反而能让人看不见你。",
+            "star_ids": [
+              "demo-ocean"
+            ],
+            "knowledge": {
+              "takeaway": "海洋里的光首先是一种\"社交语言\"和\"防身术\"，而不是照明灯。Haddock 等人整理的海洋生物发光的确定用途可以分成两类：防守性的（吓阻、反照明伪装、烟幕误导、身体部位分散注意力、防盗警报、警告信号）和进攻性的（诱饵、震晕或迷惑猎物、照亮猎物、同种间的求偶识别）。也就是说，同一套荧光素—荧光酶化学反应，被不同物种改造成了完全不同的功能模块。\n\n最有意思的是反照明（counterillumination）：这其实是被动的隐身。深海中仍有一丝微弱的天光从上方透下来，任何从下方往上看的东西都会看到一个剪影；能自己控制背部发光强度的动物，就把自己发出的光调成和背景一样的亮度，轮廓于是消失了。会发光不是为了被看见，恰恰是为了不被看见——这是把\"亮\"当成\"隐形衣\"用。\n\n另一种同样巧妙的是\"防盗警报\"假说。被攻击的小型甲壳类打不过捕食者，但它一闪光，等于替攻击者打了追光灯，把更大的捕食者招来吃掉那个捕食者，自己（或自己的近亲）反而有了活路。像 Atolla 水母那样在被抓住时甩出一圈旋转的蓝光，就是这种间接策略的典型表现。\n\n化学层面则相当保守：多数情况是荧光素在荧光酶催化下被氧化，生成激发态的氧荧光素，回到基态时放出可见光；有的物种还需要钙、镁离子甚至 ATP 参与。有趣的是底物出奇地通用——腔肠素（coelenterazine）在 11 个动物门里都能找到，有些还是从食物里获取的；变化大的是荧光酶本身。这套系统独立演化了至少几十次，说明在黑暗的海水里，光是被反复发明出来的解决方案。",
+              "interest_relevance": "这个方向直接回应你在 demo-ocean 里提出的\"这些生物发出的光有哪些用途\"：先给出用途清单，再挑反照明和防盗警报两个机制讲透。它保留了低精力友好的阅读方式——不需要连续追踪整条演化线索，只要理解\"光既能用来藏起来，也能用来告状\"这一层反转就够了。后续如果想动手，可以从一段夜潜视频或一段发光浮游生物的实拍入手观察闪光触发条件，但那属于延伸，不是这次的方向前提。",
+              "follow_up_question": "反照明需要动物实时感知并匹配来自上方的背景光强度——在没有眼睛或只有简单感光结构的物种里，这种反馈回路是怎么建立的？哪些类群已经证实具备这种调节能力，哪些只是推测？",
+              "uncertainties": [
+                "本次只读到一份综述性来源的实际正文，用途清单的具体原始文献（Haddock 等 2010）未逐条核对原文。",
+                "\"防盗警报\"仍是假说性质，实际野外观测证据的强度和适用范围没有在本次资料中确认。",
+                "Atolla 水母的旋转闪光行为来自搜索摘要，未进入已读正文，因此不作为引文支撑。",
+                "反照明机制的细节描述基于该来源对 counterillumination camouflage 的归类，具体生理调控证据未展开。"
+              ],
+              "citations": [
+                {
+                  "source_note": null,
+                  "source_id": "src-8978d925b54d43e1",
+                  "passage_id": "p4",
+                  "quote": null
+                },
+                {
+                  "source_note": null,
+                  "source_id": "src-8978d925b54d43e1",
+                  "passage_id": "p2",
+                  "quote": null
+                },
+                {
+                  "source_note": null,
+                  "source_id": "src-8978d925b54d43e1",
+                  "passage_id": "p3",
+                  "quote": null
+                }
+              ]
+            },
+            "insufficient_reason": null
+          },
+          "model_tool_name": "submit_exploration_result",
+          "usage": {
+            "input_tokens": 3439,
+            "output_tokens": 1023,
+            "total_tokens": 4462
+          }
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 11667
+        },
+        {
+          "kind": "node",
+          "name": "finalize",
+          "status": "succeeded",
+          "elapsed_ms": 1
+        }
+      ],
+      "state": {
+        "request": {
+          "selected_star_id": "demo-ocean",
+          "exploration_mode": "star",
+          "exploration_direction": "knowledge",
+          "request_type": "explore",
+          "text": "这些生物发出的光有哪些用途？请选一个有趣机制解释清楚。",
+          "available_minutes": 15,
+          "budget": 0.0,
+          "energy_level": "low",
+          "source_type": "paste",
+          "source_reference": null
+        },
+        "model_requests": 3,
+        "request_limit": 3,
+        "usage": {
+          "input_tokens": 7795,
+          "output_tokens": 1129,
+          "total_tokens": 8924
+        },
+        "autonomous": {
+          "goal": {
+            "selected_star_id": "demo-ocean",
+            "exploration_mode": "star",
+            "exploration_direction": "knowledge",
+            "energy_level": "low",
+            "text": "这些生物发出的光有哪些用途？请选一个有趣机制解释清楚。",
+            "available_minutes": 15,
+            "budget": 0.0
+          },
+          "constraints": {
+            "available_minutes": 15,
+            "min_minutes": 1,
+            "energy_level": "low",
+            "unverified_constraints": [],
+            "budget": 0.0
+          },
+          "evidence": [],
+          "selected_context": [
+            {
+              "star_id": "demo-ocean",
+              "title": "海洋微光：想知道发光的用途",
+              "category": "自然",
+              "tags": [
+                "自然"
+              ],
+              "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+              "estimated_minutes": 10,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            }
+          ],
+          "model_requests": 3,
+          "tool_executions": 2,
+          "tool_results": [
+            {
+              "name": "web_search",
+              "rows": [
+                {
+                  "source_id": "src-8978d925b54d43e1",
+                  "url": "https://en.wikipedia.org/wiki/Bioluminescence",
+                  "title": "Bioluminescence",
+                  "summary": "Bioluminescence has several functions in different taxa. Steven Haddock et al. (2010) list as more or less definite functions in marine organisms the following: defensive functions of startle, counterillumination (camouflage), misdirection (smoke screen), distractive body parts, burglar alarm (making predators easier for higher predators to see), and warning to deter settlers; offensive functions of lure, stun or confuse prey, illuminate prey, and mate attraction/recognition. It is much easier [...] The defense mechanisms for bioluminescent organisms can come in multiple forms; startling prey, counter-illumination, smoke screen or misdirection, distractive body parts, burglar alarm, sacrificial tag or warning coloration. The shrimp family Oplophoridae Dana use their bioluminescence as a way of startling the predator that is after them. Acanthephyra purpurea, within the Oplophoridae family, uses its photophores to emit light, and can secrete a bioluminescent substance when in the presence",
+                  "text_kind": "extracted_excerpt",
+                  "retrieved_at": "2026-12-02T06:46:21.951834+00:00"
+                },
+                {
+                  "source_id": "src-2b7f85c3ac0e472e",
+                  "url": "https://biologyinsights.com/deep-ocean-bioluminescence-how-and-why-animals-glow",
+                  "title": "Deep Ocean Bioluminescence: How and Why Animals Glow - Biology Insights",
+                  "summary": "Counterillumination is passive camouflage, but bioluminescence also serves as an active alarm system. The “burglar alarm” hypothesis proposes that some organisms flash light when attacked not to scare the attacker directly, but to attract something bigger that might eat the attacker. The logic is indirect: if a copepod is being eaten by a small predator, the copepod cannot fight back, but a bright flash could draw a fish that eats the small predator, giving the copepod’s surviving kin a better",
+                  "text_kind": "extracted_excerpt",
+                  "retrieved_at": "2026-12-02T06:46:21.953199+00:00"
+                },
+                {
+                  "source_id": "src-255a71efd38541cf",
+                  "url": "https://historyrise.com/how-bioluminescence-works-in-marine-creatures",
+                  "title": "How Bioluminescence Works in Marine Creatures | History Rise",
+                  "summary": "The Atolla jellyfish employs the \"burglar alarm\" defense strategy with particular effectiveness. When attacked, it produces a spectacular pinwheel display of blue light that can attract larger predators to attack its attacker. This defensive strategy has proven so effective that it has been observed and studied extensively by deep-sea researchers.\nResearch Methods and Technological Applications [...] Dinoflagellates employ what scientists call a \"burglar alarm\" strategy. Some dinoflagellates use an especially bright light as a burglar alarm where it's a scream for help with light—if something is attacking them, they make this light that will attract larger predators that will attack their attacker. This clever adaptation turns the tables on predators by making them vulnerable to their own predators.\nCommunication and Mate Attraction [...] Some shark species, such as the deepwater velvet belly lanternshark (Etmopterus spinax), use counter-illumination to remain hidden from their prey, with other well-studied examples including the cookiecutter shark (Isistius brasiliensis). These sharks demonstrate that bioluminescence serves predators as effectively as it serves prey.\nThe Multiple ",
+                  "text_kind": "extracted_excerpt",
+                  "retrieved_at": "2026-12-02T06:46:21.953199+00:00"
+                }
+              ]
+            },
+            {
+              "name": "read_source",
+              "rows": [
+                {
+                  "source_id": "src-8978d925b54d43e1",
+                  "url": "https://en.wikipedia.org/wiki/Bioluminescence",
+                  "title": "Bioluminescence",
+                  "summary": "Bioluminescence has several functions in different taxa. Steven Haddock et al. (2010) list as more or less definite functions in marine organisms the following: defensive functions of startle, counterillumination (camouflage), misdirection (smoke screen), distractive body parts, burglar alarm (making predators easier for higher predators to see), and warning to deter settlers; offensive functions of lure, stun or confuse prey, illuminate prey, and mate attraction/recognition. It is much easier [...] The defense mechanisms for bioluminescent organisms can come in multiple forms; startling prey, counter-illumination, smoke screen or misdirection, distractive body parts, burglar alarm, sacrificial tag or warning coloration. The shrimp family Oplophoridae Dana use their bioluminescence as a way of startling the predator that is after them. Acanthephyra purpurea, within the Oplophoridae family, uses its photophores to emit light, and can secrete a bioluminescent substance when in the presence",
+                  "text_kind": "extracted_excerpt",
+                  "read": true,
+                  "retrieved_at": "2026-12-02T06:46:21.951834+00:00",
+                  "passages": [
+                    {
+                      "passage_id": "p1",
+                      "text": "Bioluminescence\nEmission of light by a living organism\nFlying and glowing firefly, Photinus pyralis\nFemale glowworm, Lampyris noctiluca\nBioluminescence is the production of light by an organism as the result of a chemiluminescence reaction. It occurs in a wide variety of organisms, including marine vertebrates and invertebrates, terrestrial arthropods such as fireflies, some fungi, and microorganisms such as some bacteria and dinoflagellates. In some animals, the light is bacteriogenic, produced by symbiotic bacteria such as those from the genus Vibrio; in others, it is autogenic, produced by the animals themselves.",
+                      "start": 0,
+                      "end": 623
+                    },
+                    {
+                      "passage_id": "p2",
+                      "text": "Bioluminescence has evolved independently at least 94 times, first emerging in octocorals some 540 million years ago.\nIn most cases, the principal chemical reaction in bioluminescence involves the reaction of a substrate called luciferin and an enzyme, called luciferase. Because these are generic names, luciferins and luciferases are often distinguished by the species or group, e.g. firefly luciferin or cypridina luciferin. In all characterized cases, the enzyme catalyzes the oxidation of the luciferin resulting in excited state oxyluciferin, which is the light emitter of the reaction.",
+                      "start": 624,
+                      "end": 1216
+                    },
+                    {
+                      "passage_id": "p3",
+                      "text": "Upon their decay to the ground state they emit visible light.\nIn some species, the luciferase requires other cofactors, such as calcium or magnesium ions, and sometimes also the energy-carrying molecule adenosine triphosphate (ATP). In evolution, luciferins vary little: one in particular, coelenterazine, is found in 11 different animal phyla, though in some of these, the animals obtain it through their diet. Conversely, luciferases vary widely between different species. Bioluminescence has arisen over 40 times in evolutionary history.\nBoth Aristotle and Pliny the Elder mention that damp wood sometimes gives off a glow.",
+                      "start": 1217,
+                      "end": 1843
+                    },
+                    {
+                      "passage_id": "p4",
+                      "text": "Many centuries later Robert Boyle showed that oxygen was involved in the process, in wood, fish, and glowworms. It was not until the late nineteenth century that bioluminescence was properly investigated. The phenomenon is widely distributed among animal groups, especially in marine environments. On land it occurs in fungi, bacteria and some groups of invertebrates, including insects.\nThe uses of bioluminescence by animals include counterillumination camouflage, mimicry of other animals, for example to lure prey, and signaling to other individuals of the same species, such as to attract mates.",
+                      "start": 1844,
+                      "end": 2444
+                    },
+                    {
+                      "passage_id": "p5",
+                      "text": "In the laboratory, luciferase-based systems are used in genetic engineering and biomedical research.\nHistory\nBefore the development of the safety lamp for use in coal mines, dried fish skins were used in Britain and Europe as a weak source of light. This experimental form of illumination avoided the necessity of using candles which risked sparking explosions of firedamp. In 1920, the American zoologist E. Newton Harvey published a monograph, The Nature of Animal Light, summarizing early work on bioluminescence. Harvey notes that Aristotle mentions l",
+                      "start": 2445,
+                      "end": 3000
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "next_action": "finalize",
+          "final": {
+            "direction": "从 demo-ocean 这颗\"想知道发光用途\"的星星出发，聚焦一个具体切口：深海生物的光不是照明工具，而是一套通信与伪装系统——尤其是\"反照明隐身\"和\"防盗警报\"这两种机制，解释为什么在几乎全黑的水层里，光反而能让人看不见你。",
+            "star_ids": [
+              "demo-ocean"
+            ],
+            "knowledge": {
+              "takeaway": "海洋里的光首先是一种\"社交语言\"和\"防身术\"，而不是照明灯。Haddock 等人整理的海洋生物发光的确定用途可以分成两类：防守性的（吓阻、反照明伪装、烟幕误导、身体部位分散注意力、防盗警报、警告信号）和进攻性的（诱饵、震晕或迷惑猎物、照亮猎物、同种间的求偶识别）。也就是说，同一套荧光素—荧光酶化学反应，被不同物种改造成了完全不同的功能模块。\n\n最有意思的是反照明（counterillumination）：这其实是被动的隐身。深海中仍有一丝微弱的天光从上方透下来，任何从下方往上看的东西都会看到一个剪影；能自己控制背部发光强度的动物，就把自己发出的光调成和背景一样的亮度，轮廓于是消失了。会发光不是为了被看见，恰恰是为了不被看见——这是把\"亮\"当成\"隐形衣\"用。\n\n另一种同样巧妙的是\"防盗警报\"假说。被攻击的小型甲壳类打不过捕食者，但它一闪光，等于替攻击者打了追光灯，把更大的捕食者招来吃掉那个捕食者，自己（或自己的近亲）反而有了活路。像 Atolla 水母那样在被抓住时甩出一圈旋转的蓝光，就是这种间接策略的典型表现。\n\n化学层面则相当保守：多数情况是荧光素在荧光酶催化下被氧化，生成激发态的氧荧光素，回到基态时放出可见光；有的物种还需要钙、镁离子甚至 ATP 参与。有趣的是底物出奇地通用——腔肠素（coelenterazine）在 11 个动物门里都能找到，有些还是从食物里获取的；变化大的是荧光酶本身。这套系统独立演化了至少几十次，说明在黑暗的海水里，光是被反复发明出来的解决方案。",
+              "interest_relevance": "这个方向直接回应你在 demo-ocean 里提出的\"这些生物发出的光有哪些用途\"：先给出用途清单，再挑反照明和防盗警报两个机制讲透。它保留了低精力友好的阅读方式——不需要连续追踪整条演化线索，只要理解\"光既能用来藏起来，也能用来告状\"这一层反转就够了。后续如果想动手，可以从一段夜潜视频或一段发光浮游生物的实拍入手观察闪光触发条件，但那属于延伸，不是这次的方向前提。",
+              "follow_up_question": "反照明需要动物实时感知并匹配来自上方的背景光强度——在没有眼睛或只有简单感光结构的物种里，这种反馈回路是怎么建立的？哪些类群已经证实具备这种调节能力，哪些只是推测？",
+              "uncertainties": [
+                "本次只读到一份综述性来源的实际正文，用途清单的具体原始文献（Haddock 等 2010）未逐条核对原文。",
+                "\"防盗警报\"仍是假说性质，实际野外观测证据的强度和适用范围没有在本次资料中确认。",
+                "Atolla 水母的旋转闪光行为来自搜索摘要，未进入已读正文，因此不作为引文支撑。",
+                "反照明机制的细节描述基于该来源对 counterillumination camouflage 的归类，具体生理调控证据未展开。"
+              ],
+              "citations": [
+                {
+                  "source_note": null,
+                  "source_id": "src-8978d925b54d43e1",
+                  "passage_id": "p4",
+                  "quote": null
+                },
+                {
+                  "source_note": null,
+                  "source_id": "src-8978d925b54d43e1",
+                  "passage_id": "p2",
+                  "quote": null
+                },
+                {
+                  "source_note": null,
+                  "source_id": "src-8978d925b54d43e1",
+                  "passage_id": "p3",
+                  "quote": null
+                }
+              ]
+            }
+          },
+          "safe_error": null,
+          "stop_reason": "completed",
+          "usage": {
+            "input_tokens": 7795,
+            "output_tokens": 1129,
+            "total_tokens": 8924
+          },
+          "mode": "live",
+          "explicit_preferences": {
+            "categories": [],
+            "min_minutes": 1,
+            "max_minutes": 30,
+            "max_budget": null,
+            "energy_level": null,
+            "constraints": []
+          },
+          "request_limit": 3
+        },
+        "external_sources": [
+          {
+            "source_id": "src-8978d925b54d43e1",
+            "url": "https://en.wikipedia.org/wiki/Bioluminescence",
+            "title": "Bioluminescence",
+            "summary": "Bioluminescence has several functions in different taxa. Steven Haddock et al. (2010) list as more or less definite functions in marine organisms the following: defensive functions of startle, counterillumination (camouflage), misdirection (smoke screen), distractive body parts, burglar alarm (making predators easier for higher predators to see), and warning to deter settlers; offensive functions of lure, stun or confuse prey, illuminate prey, and mate attraction/recognition. It is much easier [...] The defense mechanisms for bioluminescent organisms can come in multiple forms; startling prey, counter-illumination, smoke screen or misdirection, distractive body parts, burglar alarm, sacrificial tag or warning coloration. The shrimp family Oplophoridae Dana use their bioluminescence as a way of startling the predator that is after them. Acanthephyra purpurea, within the Oplophoridae family, uses its photophores to emit light, and can secrete a bioluminescent substance when in the presence",
+            "text": "Bioluminescence\nEmission of light by a living organism\nFlying and glowing firefly, Photinus pyralis\nFemale glowworm, Lampyris noctiluca\nBioluminescence is the production of light by an organism as the result of a chemiluminescence reaction. It occurs in a wide variety of organisms, including marine vertebrates and invertebrates, terrestrial arthropods such as fireflies, some fungi, and microorganisms such as some bacteria and dinoflagellates. In some animals, the light is bacteriogenic, produced by symbiotic bacteria such as those from the genus Vibrio; in others, it is autogenic, produced by the animals themselves. Bioluminescence has evolved independently at least 94 times, first emerging in octocorals some 540 million years ago.\nIn most cases, the principal chemical reaction in bioluminescence involves the reaction of a substrate called luciferin and an enzyme, called luciferase. Because these are generic names, luciferins and luciferases are often distinguished by the species or group, e.g. firefly luciferin or cypridina luciferin. In all characterized cases, the enzyme catalyzes the oxidation of the luciferin resulting in excited state oxyluciferin, which is the light emitter of the reaction. Upon their decay to the ground state they emit visible light.\nIn some species, the luciferase requires other cofactors, such as calcium or magnesium ions, and sometimes also the energy-carrying molecule adenosine triphosphate (ATP). In evolution, luciferins vary little: one in particular, coelenterazine, is found in 11 different animal phyla, though in some of these, the animals obtain it through their diet. Conversely, luciferases vary widely between different species. Bioluminescence has arisen over 40 times in evolutionary history.\nBoth Aristotle and Pliny the Elder mention that damp wood sometimes gives off a glow. Many centuries later Robert Boyle showed that oxygen was involved in the process, in wood, fish, and glowworms. It was not until the late nineteenth century that bioluminescence was properly investigated. The phenomenon is widely distributed among animal groups, especially in marine environments. On land it occurs in fungi, bacteria and some groups of invertebrates, including insects.\nThe uses of bioluminescence by animals include counterillumination camouflage, mimicry of other animals, for example to lure prey, and signaling to other individuals of the same species, such as to attract mates. In the laboratory, luciferase-based systems are used in genetic engineering and biomedical research.\nHistory\nBefore the development of the safety lamp for use in coal mines, dried fish skins were used in Britain and Europe as a weak source of light. This experimental form of illumination avoided the necessity of using candles which risked sparking explosions of firedamp. In 1920, the American zoologist E. Newton Harvey published a monograph, The Nature of Animal Light, summarizing early work on bioluminescence. Harvey notes that Aristotle mentions light produced by dead fish and flesh, and that both Aristotle and Pliny the Elder (in his Natural History) mention light from damp wood. He records that Robert Boyle experimented on these light sources, and showed that both they and the glowworm require air for light to be produced. Harvey notes that in 1753, J. Baker identified the flagellate Noctiluca \"as a luminous animal\" \"just visible to the naked eye\", and in 1854 Johann Florian Heller (1813–1871) identified strands (hyphae) of fungi as the source of light in dead wood.\nJames Hingston Tuckey, in his posthumous 1818 Narrative of the Expedition to the Zaire, described catching the animals responsible for luminescence. He mentions pellucida, crustaceans (to which he ascribes the milky whiteness of the water), and cancers (shrimps and crabs). Under the microscope he described the \"luminous property\" to be in the brain, resembling \"a most brilliant amethyst about the size of a large pin's head\".\nCharles Darwin noticed bioluminescence in the sea, describing it in his Journal:\n> While sailing in these latitudes on one very dark night, the sea presented a wonderful and most beautiful spectacle. There was a fresh breeze, and every part of the surface, which during the day is seen as foam, now glowed with a pale light. The vessel drove before her bows two billows of liquid phosphorus, and in her wake she was followed by a milky train. As far as the eye reached, the crest of every wave was bright, and the sky above the horizon, from the reflected glare of these livid flames, was not so utterly obscure, as over the rest of the heavens.\nDarwin also observed a luminous \"jelly-fish of the genus Dianaea\", noting that: \"When the waves scintillate with bright green sparks, I believe it is generally owing to minute crustacea. But there can be no doubt that very many other pelagic animals, when alive, are phosphorescent.\" He guessed that \"a disturbed electrical condition of the atmosphere\" was probably responsible. Daniel Pauly c",
+            "text_kind": "extracted_excerpt",
+            "read": true,
+            "retrieved_at": "2026-12-02T06:46:21.951834+00:00",
+            "passages": [
+              {
+                "passage_id": "p1",
+                "text": "Bioluminescence\nEmission of light by a living organism\nFlying and glowing firefly, Photinus pyralis\nFemale glowworm, Lampyris noctiluca\nBioluminescence is the production of light by an organism as the result of a chemiluminescence reaction. It occurs in a wide variety of organisms, including marine vertebrates and invertebrates, terrestrial arthropods such as fireflies, some fungi, and microorganisms such as some bacteria and dinoflagellates. In some animals, the light is bacteriogenic, produced by symbiotic bacteria such as those from the genus Vibrio; in others, it is autogenic, produced by the animals themselves.",
+                "start": 0,
+                "end": 623
+              },
+              {
+                "passage_id": "p2",
+                "text": "Bioluminescence has evolved independently at least 94 times, first emerging in octocorals some 540 million years ago.\nIn most cases, the principal chemical reaction in bioluminescence involves the reaction of a substrate called luciferin and an enzyme, called luciferase. Because these are generic names, luciferins and luciferases are often distinguished by the species or group, e.g. firefly luciferin or cypridina luciferin. In all characterized cases, the enzyme catalyzes the oxidation of the luciferin resulting in excited state oxyluciferin, which is the light emitter of the reaction.",
+                "start": 624,
+                "end": 1216
+              },
+              {
+                "passage_id": "p3",
+                "text": "Upon their decay to the ground state they emit visible light.\nIn some species, the luciferase requires other cofactors, such as calcium or magnesium ions, and sometimes also the energy-carrying molecule adenosine triphosphate (ATP). In evolution, luciferins vary little: one in particular, coelenterazine, is found in 11 different animal phyla, though in some of these, the animals obtain it through their diet. Conversely, luciferases vary widely between different species. Bioluminescence has arisen over 40 times in evolutionary history.\nBoth Aristotle and Pliny the Elder mention that damp wood sometimes gives off a glow.",
+                "start": 1217,
+                "end": 1843
+              },
+              {
+                "passage_id": "p4",
+                "text": "Many centuries later Robert Boyle showed that oxygen was involved in the process, in wood, fish, and glowworms. It was not until the late nineteenth century that bioluminescence was properly investigated. The phenomenon is widely distributed among animal groups, especially in marine environments. On land it occurs in fungi, bacteria and some groups of invertebrates, including insects.\nThe uses of bioluminescence by animals include counterillumination camouflage, mimicry of other animals, for example to lure prey, and signaling to other individuals of the same species, such as to attract mates.",
+                "start": 1844,
+                "end": 2444
+              },
+              {
+                "passage_id": "p5",
+                "text": "In the laboratory, luciferase-based systems are used in genetic engineering and biomedical research.\nHistory\nBefore the development of the safety lamp for use in coal mines, dried fish skins were used in Britain and Europe as a weak source of light. This experimental form of illumination avoided the necessity of using candles which risked sparking explosions of firedamp. In 1920, the American zoologist E. Newton Harvey published a monograph, The Nature of Animal Light, summarizing early work on bioluminescence. Harvey notes that Aristotle mentions l",
+                "start": 2445,
+                "end": 3000
+              }
+            ]
+          },
+          {
+            "source_id": "src-2b7f85c3ac0e472e",
+            "url": "https://biologyinsights.com/deep-ocean-bioluminescence-how-and-why-animals-glow",
+            "title": "Deep Ocean Bioluminescence: How and Why Animals Glow - Biology Insights",
+            "summary": "Counterillumination is passive camouflage, but bioluminescence also serves as an active alarm system. The “burglar alarm” hypothesis proposes that some organisms flash light when attacked not to scare the attacker directly, but to attract something bigger that might eat the attacker. The logic is indirect: if a copepod is being eaten by a small predator, the copepod cannot fight back, but a bright flash could draw a fish that eats the small predator, giving the copepod’s surviving kin a better",
+            "text": "In the deep ocean, where sunlight fades to nothing within the first few hundred meters, the dominant source of light is biological. Animals produce their own glow through bioluminescence, a chemical reaction that converts stored energy into photons without heat. The process has evolved independently at least 27 times in ray-finned fishes alone, and it shows up in everything from single-celled plankton to six-foot squid. The reasons animals invest in this ability range from camouflage to communication to hunting, and the chemistry behind it turns out to be surprisingly elegant.\nThe Chemistry Behind the Glow\nEvery bioluminescent reaction shares a few basic ingredients: a light-emitting molecule called a luciferin, an enzyme called a luciferase that catalyzes the reaction, and molecular oxygen. When luciferase acts on luciferin in the presence of oxygen, a high-energy intermediate forms. A critical oxygen-oxygen bond in that intermediate breaks apart, releasing carbon dioxide and leaving behind an excited-state molecule. As that molecule relaxes back to its normal energy state, it sheds the excess energy as a photon of visible light.1PubMed Central. Deep Ocean Bioluminescence: How and Why Animals Glow\nWhat makes this reaction remarkable is that the light-emitting capacity is inherent to the luciferin itself. You can take a luciferin compound, dissolve it in the right solvent, add a base and some oxygen, and it will glow on its own without any living cell involved. The enzyme speeds things up enormously and gives the organism control over when and where light appears, but the fundamental chemistry is baked into the molecule’s structure.\nNot all luciferins are the same. The deep sea’s most common one is coelenterazine, a molecule found across an astonishing range of organisms including jellyfish, shrimp, and fish. When the deep-sea shrimp Oplophorus gracilorostris uses its luciferase to oxidize coelenterazine, the reaction produces blue light peaking at 462 nanometers, plus carbon dioxide and a spent product called coelenteramide.2PubMed. Properties and reaction mechanism of the bioluminescence system of the deep-sea shrimp Oplophorus gracilorostris That blue wavelength is no coincidence. Blue light travels farther in seawater than any other color, so deep-sea animals have converged on it as the most efficient option for being seen.\nMaking Your Own Light Versus Borrowing Bacteria\nDeep-sea animals get their glow one of two ways. Some produce light entirely on their own, synthesizing or acquiring luciferin and manufacturing the necessary enzyme in specialized cells. Others outsource the job to bioluminescent bacteria that take up residence inside dedicated light organs. The distinction matters because it shapes everything from how the animal controls its glow to how quickly it can evolve new light patterns.\nAnglerfishes are the most famous example of the bacterial strategy. The glowing lure dangling in front of a female anglerfish’s mouth houses symbiotic bacteria that produce light continuously. A study of the anglerfish suborder found that most species share a single bacterial species, Enterovibrio escacola, as their luminous symbiont. These bacteria are picked up from the surrounding seawater rather than inherited from parent to offspring. Researchers compared the evolutionary family trees of the fish and their bacteria and found very little overlap, meaning the bacteria have not been co-evolving in lockstep with specific anglerfish lineages.3eLife. Diverse deep-sea anglerfishes share a genetically reduced luminous symbiont that is acquired from the environment One exception stood out: a second bacterial species, Enterovibrio luxaltus, appeared exclusively in the anglerfish Cryptopsaras couesii, hinting at a tighter, more specific partnership in that particular case.\nThe tradeoff is control. Animals that make their own light can switch it on and off rapidly, adjust brightness, and even change the color or direction of their glow. Bacterial light tends to be always-on, requiring the host to use physical shutters, chromatophore screens, or rotating the light organ to modulate output. For organisms that need split-second control over their luminescence, self-produced light has clear advantages.\nDisappearing Into Downwelling Light\nThe most widespread use of bioluminescence in the deep sea is defensive, and the most common defensive strategy is counterillumination. In the mesopelagic zone, roughly 200 to 1,000 meters deep, faint sunlight still filters down from above. Any animal swimming in this zone is visible as a dark silhouette to predators lurking below. Counterillumination solves this problem by placing photophores on the belly that emit light matching the intensity and color of the dim light above, effectively erasing the animal’s shadow.\nGetting this right is surprisingly difficult. The animal has to match the brightness of downwelling light without being able to see its own belly. Research on a group of dee",
+            "text_kind": "extracted_excerpt",
+            "read": false,
+            "retrieved_at": "2026-12-02T06:46:21.953199+00:00"
+          },
+          {
+            "source_id": "src-255a71efd38541cf",
+            "url": "https://historyrise.com/how-bioluminescence-works-in-marine-creatures",
+            "title": "How Bioluminescence Works in Marine Creatures | History Rise",
+            "summary": "The Atolla jellyfish employs the \"burglar alarm\" defense strategy with particular effectiveness. When attacked, it produces a spectacular pinwheel display of blue light that can attract larger predators to attack its attacker. This defensive strategy has proven so effective that it has been observed and studied extensively by deep-sea researchers.\nResearch Methods and Technological Applications [...] Dinoflagellates employ what scientists call a \"burglar alarm\" strategy. Some dinoflagellates use an especially bright light as a burglar alarm where it's a scream for help with light—if something is attacking them, they make this light that will attract larger predators that will attack their attacker. This clever adaptation turns the tables on predators by making them vulnerable to their own predators.\nCommunication and Mate Attraction [...] Some shark species, such as the deepwater velvet belly lanternshark (Etmopterus spinax), use counter-illumination to remain hidden from their prey, with other well-studied examples including the cookiecutter shark (Isistius brasiliensis). These sharks demonstrate that bioluminescence serves predators as effectively as it serves prey.\nThe Multiple ",
+            "text": "Table of Contents\nBioluminescence stands as one of the ocean's most captivating phenomena, illuminating the mysterious depths with an ethereal glow that has fascinated scientists and ocean enthusiasts for centuries. This remarkable ability—the production of light through chemical reactions within living organisms—serves as a testament to the incredible adaptability and evolutionary ingenuity of marine life. From the shimmering waves created by microscopic plankton to the haunting lures of deep-sea predators, bioluminescence plays crucial roles in survival, communication, and the intricate balance of marine ecosystems.\nBioluminescence is particularly widespread in marine animals, especially in the deep sea, where three quarters of the animals in Monterey Bay waters between the surface and 4,000 meters deep can produce their own light. Understanding how this natural light works provides profound insights into the adaptability and survival strategies of these remarkable creatures, revealing a hidden world of biological innovation that continues to inspire scientific research and technological advancement.\nThe Biochemical Magic: Understanding the Science Behind Bioluminescence\nAt its fundamental level, bioluminescence involves a sophisticated chemical reaction that occurs within specialized cells or organelles. This biological light production represents one of nature's most elegant solutions to the challenges of life in dark environments. The process relies on several key molecular components working in precise coordination to generate visible light.\nThe Essential Components of Light Production\nThe bioluminescent reaction centers on three primary elements that work together to create light:\nLuciferin – A generic term for the light-emitting compound found in organisms that generate bioluminescence, which typically undergoes an enzyme-catalyzed reaction with molecular oxygen. These substrate molecules emit light when they undergo oxidation, and different species possess distinct types of luciferins tailored to their specific needs.\nLuciferase – An enzyme that catalyzes a light-producing biochemical reaction when it is in the presence of oxygen, ATP, magnesium, and luciferin. This enzyme facilitates the oxidation reaction, allowing luciferins to produce light efficiently.\nOxygen – All luciferins require molecular oxygen for the oxidation process to occur. This universal requirement was first discovered centuries ago and remains a fundamental principle of bioluminescence.\nThe Molecular Mechanism of Light Emission\nThe luciferin-luciferase reaction is actually an enzyme-substrate reaction in which luciferin, the substrate, is oxidized by molecular oxygen, the reaction being catalyzed by the enzyme luciferase, with the consequent emission of light. The process follows a precise sequence of molecular transformations.\nLuciferase catalyzes this reaction using oxygen alongside certain cofactors like ATP or Mg²⁺, and the oxidized luciferin then enters a transition state, undergoes decarboxylation to reach an excited state, then relaxes to its ground state after a few nanoseconds and emits a photon. This rapid transformation—occurring in mere nanoseconds—represents one of the fastest cellular processes known to science.\nIn firefly bioluminescence, which has been extensively studied, adenosine triphosphate (ATP) initially reacts with firefly luciferase, ionic magnesium, and firefly luciferin to form a complex (luciferase-luciferyl-adenylate) and pyrophosphate, and that complex then reacts with molecular oxygen to emit light. The energy liberated in this process is sufficient to convert the molecular complex from a low-energy ground state to a high-energy excited state, which then releases a photon of visible light as it returns to its ground state.\nDiversity of Bioluminescent Systems\nThe biochemical diversity of bioluminescent systems across marine species is remarkable. A total of 65% of bioluminescent marine eukaryotes use coelenterazine or a derivative as the substrate for light production, while 18 and 14% use vargulin and dinoflagellate luciferin respectively. This widespread occurrence of coelenterazine across many taxonomic levels suggests fascinating ecological relationships.\nThe large occurrence of coelenterazine across many taxonomic levels suggests that it may be acquired by trophic transfer rather than intrinsic production. This means many organisms may obtain their light-producing molecules through their diet rather than synthesizing them internally—a remarkable example of biochemical recycling in marine food webs.\nThe colors produced by bioluminescent reactions vary depending on the specific molecular structures involved. Most marine bioluminescence appears blue or green because these wavelengths travel farthest through seawater. The most common coloured light produced by marine organisms is blue, which is also the colour that penetrates furthest through water. However, some species have evolved the ability to",
+            "text_kind": "extracted_excerpt",
+            "read": false,
+            "retrieved_at": "2026-12-02T06:46:21.953199+00:00"
+          }
+        ],
+        "citations": [
+          {
+            "source_note": null,
+            "source_id": "src-8978d925b54d43e1",
+            "passage_id": "p4",
+            "quote": "Many centuries later Robert Boyle showed that oxygen was involved in the process, in wood, fish, and glowworms. It was not until the late nineteenth century that bioluminescence was properly investigated. The phenomenon is widely distributed among animal groups, especially in marine environments. On land it occurs in fungi, bacteria and some groups of invertebrates, including insects.\nThe uses of bioluminescence by animals include counterillumination camouflage, mimicry of other animals, for example to lure prey, and signaling to other individuals of the same species, such as to attract mates.",
+            "url": "https://en.wikipedia.org/wiki/Bioluminescence",
+            "title": "Bioluminescence",
+            "text_kind": "extracted_excerpt",
+            "quote_start": 1844,
+            "quote_end": 2444
+          },
+          {
+            "source_note": null,
+            "source_id": "src-8978d925b54d43e1",
+            "passage_id": "p2",
+            "quote": "Bioluminescence has evolved independently at least 94 times, first emerging in octocorals some 540 million years ago.\nIn most cases, the principal chemical reaction in bioluminescence involves the reaction of a substrate called luciferin and an enzyme, called luciferase. Because these are generic names, luciferins and luciferases are often distinguished by the species or group, e.g. firefly luciferin or cypridina luciferin. In all characterized cases, the enzyme catalyzes the oxidation of the luciferin resulting in excited state oxyluciferin, which is the light emitter of the reaction.",
+            "url": "https://en.wikipedia.org/wiki/Bioluminescence",
+            "title": "Bioluminescence",
+            "text_kind": "extracted_excerpt",
+            "quote_start": 624,
+            "quote_end": 1216
+          },
+          {
+            "source_note": null,
+            "source_id": "src-8978d925b54d43e1",
+            "passage_id": "p3",
+            "quote": "Upon their decay to the ground state they emit visible light.\nIn some species, the luciferase requires other cofactors, such as calcium or magnesium ions, and sometimes also the energy-carrying molecule adenosine triphosphate (ATP). In evolution, luciferins vary little: one in particular, coelenterazine, is found in 11 different animal phyla, though in some of these, the animals obtain it through their diet. Conversely, luciferases vary widely between different species. Bioluminescence has arisen over 40 times in evolutionary history.\nBoth Aristotle and Pliny the Elder mention that damp wood sometimes gives off a glow.",
+            "url": "https://en.wikipedia.org/wiki/Bioluminescence",
+            "title": "Bioluminescence",
+            "text_kind": "extracted_excerpt",
+            "quote_start": 1217,
+            "quote_end": 1843
+          }
+        ],
+        "learning_card": {
+          "evidence_quote": "Many centuries later Robert Boyle showed that oxygen was involved in the process, in wood, fish, and glowworms. It was not until the late nineteenth century that bioluminescence was properly investigated. The phenomenon is widely distributed among animal groups, especially in marine environments. On land it occurs in fungi, bacteria and some groups of invertebrates, including insects.\nThe uses of bioluminescence by animals include counterillumination camouflage, mimicry of other animals, for example to lure prey, and signaling to other individuals of the same species, such as to attract mates.",
+          "quote_start": 1844,
+          "quote_end": 2444,
+          "discovery": null,
+          "takeaway": "海洋里的光首先是一种\"社交语言\"和\"防身术\"，而不是照明灯。Haddock 等人整理的海洋生物发光的确定用途可以分成两类：防守性的（吓阻、反照明伪装、烟幕误导、身体部位分散注意力、防盗警报、警告信号）和进攻性的（诱饵、震晕或迷惑猎物、照亮猎物、同种间的求偶识别）。也就是说，同一套荧光素—荧光酶化学反应，被不同物种改造成了完全不同的功能模块。\n\n最有意思的是反照明（counterillumination）：这其实是被动的隐身。深海中仍有一丝微弱的天光从上方透下来，任何从下方往上看的东西都会看到一个剪影；能自己控制背部发光强度的动物，就把自己发出的光调成和背景一样的亮度，轮廓于是消失了。会发光不是为了被看见，恰恰是为了不被看见——这是把\"亮\"当成\"隐形衣\"用。\n\n另一种同样巧妙的是\"防盗警报\"假说。被攻击的小型甲壳类打不过捕食者，但它一闪光，等于替攻击者打了追光灯，把更大的捕食者招来吃掉那个捕食者，自己（或自己的近亲）反而有了活路。像 Atolla 水母那样在被抓住时甩出一圈旋转的蓝光，就是这种间接策略的典型表现。\n\n化学层面则相当保守：多数情况是荧光素在荧光酶催化下被氧化，生成激发态的氧荧光素，回到基态时放出可见光；有的物种还需要钙、镁离子甚至 ATP 参与。有趣的是底物出奇地通用——腔肠素（coelenterazine）在 11 个动物门里都能找到，有些还是从食物里获取的；变化大的是荧光酶本身。这套系统独立演化了至少几十次，说明在黑暗的海水里，光是被反复发明出来的解决方案。",
+          "interest_relevance": "这个方向直接回应你在 demo-ocean 里提出的\"这些生物发出的光有哪些用途\"：先给出用途清单，再挑反照明和防盗警报两个机制讲透。它保留了低精力友好的阅读方式——不需要连续追踪整条演化线索，只要理解\"光既能用来藏起来，也能用来告状\"这一层反转就够了。后续如果想动手，可以从一段夜潜视频或一段发光浮游生物的实拍入手观察闪光触发条件，但那属于延伸，不是这次的方向前提。",
+          "follow_up_question": "反照明需要动物实时感知并匹配来自上方的背景光强度——在没有眼睛或只有简单感光结构的物种里，这种反馈回路是怎么建立的？哪些类群已经证实具备这种调节能力，哪些只是推测？",
+          "uncertainties": [
+            "本次只读到一份综述性来源的实际正文，用途清单的具体原始文献（Haddock 等 2010）未逐条核对原文。",
+            "\"防盗警报\"仍是假说性质，实际野外观测证据的强度和适用范围没有在本次资料中确认。",
+            "Atolla 水母的旋转闪光行为来自搜索摘要，未进入已读正文，因此不作为引文支撑。",
+            "反照明机制的细节描述基于该来源对 counterillumination camouflage 的归类，具体生理调控证据未展开。"
+          ],
+          "source_kind": "external_retrieved_unverified",
+          "source_label": "Bioluminescence",
+          "source_url": "https://en.wikipedia.org/wiki/Bioluminescence"
+        },
+        "search_usage": {
+          "searches": 1,
+          "extracts": 0,
+          "credits": 1
+        }
+      },
+      "elapsed_ms": 18217,
+      "error_type": null,
+      "summary": "completed",
+      "decisions": {}
+    },
+    {
+      "run_id": "6c8e2e09-7373-42ae-b2d4-3c56d25bc303",
+      "request_key": "corefix-A2-95e31a30-39a8-49a2-8186-5559bcecc360",
+      "request_hash": "24d0c1b06531914743ee35c7a3c1daac86df7655be2f1d72c31285a82aa201a9",
+      "request_type": "autonomous",
+      "status": "succeeded",
+      "started_at": "2026-12-02T06:46:35.070861+00:00",
+      "ended_at": "2026-12-02T06:46:39.717687+00:00",
+      "model_name": "qwen3.8-flash",
+      "mode": "live",
+      "events": [
+        {
+          "kind": "model",
+          "name": "qwen_request",
+          "status": "succeeded",
+          "usage": {
+            "input_tokens": 1590,
+            "output_tokens": 38,
+            "total_tokens": 1628
+          },
+          "elapsed_ms": 1139
+        },
+        {
+          "kind": "decision",
+          "name": "browse_stars",
+          "stage": "exploration",
+          "request_number": 1,
+          "context_characters": 4253,
+          "status": "succeeded",
+          "elapsed_ms": 1165,
+          "arguments": {
+            "limit": 5
+          },
+          "model_tool_name": "choose_next_action",
+          "usage": {
+            "input_tokens": 1590,
+            "output_tokens": 38,
+            "total_tokens": 1628
+          }
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 1171
+        },
+        {
+          "kind": "tool",
+          "name": "browse_stars",
+          "arguments": {
+            "limit": 5
+          },
+          "result": [
+            {
+              "star_id": "demo-drawing",
+              "title": "画一张窗边的云",
+              "category": "创作",
+              "tags": [
+                "创作"
+              ],
+              "text": "合成用户希望探索：画一张窗边的云",
+              "estimated_minutes": 5,
+              "estimated_budget": 0.0,
+              "status": "exploring",
+              "source_kind": "interest_archive_unverified"
+            },
+            {
+              "star_id": "demo-music",
+              "title": "听一首陌生风格的器乐曲",
+              "category": "音乐",
+              "tags": [
+                "音乐"
+              ],
+              "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+              "estimated_minutes": 8,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            },
+            {
+              "star_id": "demo-ocean",
+              "title": "海洋微光：想知道发光的用途",
+              "category": "自然",
+              "tags": [
+                "自然"
+              ],
+              "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+              "estimated_minutes": 10,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            }
+          ],
+          "status": "succeeded",
+          "elapsed_ms": 6
+        },
+        {
+          "kind": "node",
+          "name": "execute_tool",
+          "status": "succeeded",
+          "elapsed_ms": 6
+        },
+        {
+          "kind": "model",
+          "name": "qwen_request",
+          "status": "succeeded",
+          "usage": {
+            "input_tokens": 2020,
+            "output_tokens": 245,
+            "total_tokens": 2265
+          },
+          "elapsed_ms": 3392
+        },
+        {
+          "kind": "decision",
+          "name": "finish_exploration",
+          "stage": "exploration",
+          "request_number": 2,
+          "context_characters": 5396,
+          "status": "succeeded",
+          "elapsed_ms": 3421,
+          "arguments": {
+            "direction": "十分钟、零花费、最有意思的切口：从你已收藏的『海洋微光：想知道发光的用途』出发，把它变成一个今晚就能做的小观察——找一个全黑的房间或阳台，闭眼静坐一分钟让眼睛适应黑暗，再睁眼看三十秒：你会先看到漂浮的暗红小点和游走的亮丝（这是自己视网膜里的血液与细胞在动），和夜里海浪被踩出的蓝色荧光用的是同一类原理——生物并不需要灯，而是靠体内微小运动的散射让自己『发光』。如果还想再多花两分钟，把刚才看到的两种东西写进这张星里：一种是外面世界的信号，一种其实是你自己的身体。这条线还能自然接到另外两颗星：画一张窗边的云（用同样『先看三十秒再动笔』的方式画云的边缘），以及听一首陌生风格的器乐曲（关灯听，视觉一关听觉会立刻变细）。",
+            "star_ids": [
+              "demo-ocean",
+              "demo-drawing",
+              "demo-music"
+            ]
+          },
+          "model_tool_name": "choose_next_action",
+          "usage": {
+            "input_tokens": 2020,
+            "output_tokens": 245,
+            "total_tokens": 2265
+          }
+        },
+        {
+          "kind": "node",
+          "name": "decide",
+          "status": "succeeded",
+          "elapsed_ms": 3433
+        },
+        {
+          "kind": "node",
+          "name": "finalize",
+          "status": "succeeded",
+          "elapsed_ms": 2
+        }
+      ],
+      "state": {
+        "request": {
+          "exploration_mode": "inspiration",
+          "text": "今天只有十分钟，不想花钱，帮我找点有意思的东西。",
+          "available_minutes": 10,
+          "budget": 0.0
+        },
+        "model_requests": 2,
+        "request_limit": 3,
+        "usage": {
+          "input_tokens": 3610,
+          "output_tokens": 283,
+          "total_tokens": 3893
+        },
+        "autonomous": {
+          "goal": {
+            "exploration_mode": "inspiration",
+            "text": "今天只有十分钟，不想花钱，帮我找点有意思的东西。",
+            "available_minutes": 10,
+            "budget": 0.0
+          },
+          "constraints": {
+            "available_minutes": 10,
+            "min_minutes": 1,
+            "energy_level": null,
+            "unverified_constraints": [],
+            "budget": 0.0
+          },
+          "evidence": [
+            {
+              "star_id": "demo-drawing",
+              "title": "画一张窗边的云",
+              "category": "创作",
+              "tags": [
+                "创作"
+              ],
+              "text": "合成用户希望探索：画一张窗边的云",
+              "estimated_minutes": 5,
+              "estimated_budget": 0.0,
+              "status": "exploring",
+              "source_kind": "interest_archive_unverified"
+            },
+            {
+              "star_id": "demo-music",
+              "title": "听一首陌生风格的器乐曲",
+              "category": "音乐",
+              "tags": [
+                "音乐"
+              ],
+              "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+              "estimated_minutes": 8,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            },
+            {
+              "star_id": "demo-ocean",
+              "title": "海洋微光：想知道发光的用途",
+              "category": "自然",
+              "tags": [
+                "自然"
+              ],
+              "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+              "estimated_minutes": 10,
+              "estimated_budget": 0.0,
+              "status": "collected",
+              "source_kind": "interest_archive_unverified"
+            }
+          ],
+          "selected_context": [],
+          "model_requests": 2,
+          "tool_executions": 1,
+          "tool_results": [
+            {
+              "name": "browse_stars",
+              "rows": [
+                {
+                  "star_id": "demo-drawing",
+                  "title": "画一张窗边的云",
+                  "category": "创作",
+                  "tags": [
+                    "创作"
+                  ],
+                  "text": "合成用户希望探索：画一张窗边的云",
+                  "estimated_minutes": 5,
+                  "estimated_budget": 0.0,
+                  "status": "exploring",
+                  "source_kind": "interest_archive_unverified"
+                },
+                {
+                  "star_id": "demo-music",
+                  "title": "听一首陌生风格的器乐曲",
+                  "category": "音乐",
+                  "tags": [
+                    "音乐"
+                  ],
+                  "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+                  "estimated_minutes": 8,
+                  "estimated_budget": 0.0,
+                  "status": "collected",
+                  "source_kind": "interest_archive_unverified"
+                },
+                {
+                  "star_id": "demo-ocean",
+                  "title": "海洋微光：想知道发光的用途",
+                  "category": "自然",
+                  "tags": [
+                    "自然"
+                  ],
+                  "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+                  "estimated_minutes": 10,
+                  "estimated_budget": 0.0,
+                  "status": "collected",
+                  "source_kind": "interest_archive_unverified"
+                }
+              ]
+            }
+          ],
+          "next_action": "finalize",
+          "final": {
+            "direction": "十分钟、零花费、最有意思的切口：从你已收藏的『海洋微光：想知道发光的用途』出发，把它变成一个今晚就能做的小观察——找一个全黑的房间或阳台，闭眼静坐一分钟让眼睛适应黑暗，再睁眼看三十秒：你会先看到漂浮的暗红小点和游走的亮丝（这是自己视网膜里的血液与细胞在动），和夜里海浪被踩出的蓝色荧光用的是同一类原理——生物并不需要灯，而是靠体内微小运动的散射让自己『发光』。如果还想再多花两分钟，把刚才看到的两种东西写进这张星里：一种是外面世界的信号，一种其实是你自己的身体。这条线还能自然接到另外两颗星：画一张窗边的云（用同样『先看三十秒再动笔』的方式画云的边缘），以及听一首陌生风格的器乐曲（关灯听，视觉一关听觉会立刻变细）。",
+            "star_ids": [
+              "demo-ocean",
+              "demo-drawing",
+              "demo-music"
+            ]
+          },
+          "safe_error": null,
+          "stop_reason": "completed",
+          "usage": {
+            "input_tokens": 3610,
+            "output_tokens": 283,
+            "total_tokens": 3893
+          },
+          "mode": "live",
+          "explicit_preferences": {
+            "categories": [],
+            "min_minutes": 1,
+            "max_minutes": 30,
+            "max_budget": null,
+            "energy_level": null,
+            "constraints": []
+          },
+          "request_limit": 3
+        },
+        "external_sources": [],
+        "citations": [],
+        "learning_card": null,
+        "search_usage": {
+          "searches": 0,
+          "extracts": 0,
+          "credits": 0
+        }
+      },
+      "elapsed_ms": 4641,
+      "error_type": null,
+      "summary": "completed",
+      "decisions": {}
+    }
+  ],
+  "final_budget": {
+    "status": "ok",
+    "mock_mode": false,
+    "version": "0.1.0",
+    "autonomous_mode": "live",
+    "unified_live": true,
+    "request_limit": 5,
+    "tavily_budget": {
+      "requests": 2,
+      "credits_reserved_or_actual": 2,
+      "max_requests": 3,
+      "max_credits": 6,
+      "stopped": false
+    },
+    "web_search_available": true,
+    "historical_evidence": false,
+    "live_budget": {
+      "runs": 2,
+      "requests": 5,
+      "max_runs": 6,
+      "max_requests": 12,
+      "resets_on_restart": true,
+      "development_batch": {
+        "limit": 12,
+        "token_limit": 50000,
+        "requests": 11,
+        "remaining": 1,
+        "input_tokens": 25342,
+        "output_tokens": 2517,
+        "total_tokens": 27859,
+        "unknown_usage_requests": 0,
+        "resets_on_restart": false
+      }
+    }
+  },
+  "offline_browser": [
+    {
+      "width": 1440,
+      "posts": 4,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "posts": 4,
+      "errors": []
+    }
+  ],
+  "result_browser": {
+    "report": [
+      {
+        "scenario": "A2",
+        "run_id": "6c8e2e09-7373-42ae-b2d4-3c56d25bc303",
+        "rendered": true
+      },
+      {
+        "scenario": "B2",
+        "run_id": "42ebac35-43bd-4acd-b24a-5c9953e090a9",
+        "rendered": true
+      },
+      {
+        "mock_real_http": true
+      }
+    ],
+    "errors": []
+  },
+  "semantic_review": {
+    "A2": "interest direction returned; suggests dark-room observation and links drawing/music, usefulness and scientific analogies not user-validated",
+    "B2": "Star selection and search/read/citation gates passed, but several mechanism details exceed direct support of chosen quotes; scientific quality acceptance incomplete",
+    "historical_28661_token_failure": "user-reported; exact matching protocol diagnostics not located in public checked-in evidence; root cause remains unknown"
+  }
+}
