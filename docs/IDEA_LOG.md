@@ -404,3 +404,6 @@
 
 ## 2026-12-03 完整闭环与Live收尾（用户本轮任务书，合并IDEA-006/016/017）
 认可既有九张截图与阶段成果，要求保留Embedding、八页面及架构；精简重复入口、轻时间线、原始收藏意图优先、自主短路径、来源严格校验和输入Token压缩。绘画收藏默认被转为云科普3请求14463Token，灵感接续缺引用22258Token是本轮证据来源。关联AGENT-010/004、RETR-001。独立新开发窗口Qwen20/Run5/实际50000Token停新请求、Tavily5请求10Credits、零重试；普通产品Live独立合成库和预算，仅用户主动使用。授权正常分组commit/push origin/main与CI，不部署、不改.env、不访问个人库。
+
+## 2026-12-03 核心体验统一与RC候选（用户任务书，合并IDEA-006/016/017）
+首页灵感仅跳转统一微型探索；三模式上置、完整少量卡片、主题优先、分型结果复用真实Star操作。普通Live真实Run a3da510d的事件证实finish_exploration缺star_ids且related_star_ids额外字段（2请求3443Token），不是根据State猜测。阶段契约/DTO分离与有限可审计适配，保留严格来源/费用/审批。新隔离开发批Qwen12/Run5/30000Token停新请求，Tavily3请求6Credits，零重试；旧账本不补用，普通Live不借采样。授权分组commit/push main，核心验收通过才标v0.1.0-rc.1。

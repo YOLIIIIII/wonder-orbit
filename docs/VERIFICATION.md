@@ -2663,3 +2663,29 @@ Agent系统解决什么：真实选星上下文、工具观察、最终兴趣引
 为什么用户需要：更少重复入口、看见兴趣历史，并能主动开始Live。UI精简属于普通UX工程。Agent解决什么：原意图上下文、按阶段原生参数、严格证据与审批及独立预算，减少把创作误当知识的路径；不新增记忆平台。学到什么：一次绘画短路径2708Token有价值，但不能据此承诺稳定；描述中的Schema与原生参数、末轮剩余权限必须一起校验。科学依据、语义价值和结构成功仍需分别验收。剩余P1与推荐仅见Backlog及交付，不宣称完整MVP完成。
 
 阶段Git/CI补充：0a782a9（Embedding）、c1c98bd（后端/入口）、3202478（UI）、26d5d02（公开证据/文档）已正常push origin/main，无force。远程main SHA确认为26d5d02ffc28fde142f486c4d6191649183e3ab1。[Actions 46950558090](https://github.com/YOLIIIIII/wonder-orbit/actions/runs/46950558090)对应本SHA，REST run和backend/frontend两job conclusion均success；连接器返回的job状态滞后，REST步骤列表仍有不完整/旧in_progress条目，不能据此逐项宣称独立PG步骤通过。原始公开job元数据存本机`.cache/closure-20261203/ci-jobs.json`。重启最终后端后普通Live product_session仍0请求/0Token、Tavily0；开发20请求/50511Token/remaining0，无新增SDK调用。最后只追加CI证据文档，不重跑应用测试。
+
+
+<a id="rc-unified-20261203"></a>
+## 2026-12-03 核心统一与RC验收（AGENT-010 / RETR-001 / AGENT-004 / UX-003 / INFRA-001/002 / EVAL-001）
+
+基线76703132，旧证据未改。用户授权分组正常commit/push main，禁止force与部署。当前M3穿插M2；未标记RC。用户来源/全未完成含deferred复评与任务状态见IDEA_LOG/PRODUCT_BACKLOG。
+
+### 自动化与浏览器
+
+- `.venv/Scripts/python.exe -m pytest backend/tests -q --tb=short --basetemp=.cache/rc-20261203/pytest-release`实际642 passed/1 skipped/1既有warning，96.29s；PG因TEST_POSTGRES_URL未配跳过。此前641为中间版本，新JSON包裹回归增加一项。最后补生成契约Fake转换覆盖后的最终重跑另存pytest-final-release.txt，结果待本段下方补录，不冒充旧测试。
+- 前端项目Node22：npm run lint/typecheck/test/build/format:check；此前102 passed，最后历史恢复兼容修订后最终重跑frontend-release.txt，下方补录结果。Ruff check backend/evals/scripts通过，format已执行所改Python文件；无依赖修改。
+- `PYTHONPATH=backend DATABASE_URL=sqlite:///./.cache/rc-20261203/migration.db`隔离执行alembic upgrade head/check/downgrade base/upgrade head/check均exit0，两次No new upgrade operations detected。无业务数据结构修改，不新增空迁移。本机Get-Command docker/psql/pg_ctl无可用结果，PG/Compose运行未执行；未连接个人库。
+- PLAYWRIGHT_BROWSERS_PATH指向项目.cache/browsers，以项目Node执行frontend/e2e/rc-review.mjs与rc-results.mjs。1440/390共12真实截图，0POST/0pageerror/无横向溢出。首轮结果脚本按重复summary误定位，改为run_id后发现真实autonomous待审批结果未被旧UI判定为可恢复，修复后只读重跑通过；失败未引发模型请求。
+
+### 真实模型与安全边界
+
+仅session-rc-20261203.db，独立rc-20261203/{budget,tavily}.sqlite3：10 Qwen，26370 input+2194 output=28564Token；2 Search/2Credits，0 Extract/0未知usage/零自动重试，未达到停止线，主动不再使用剩余2槽。完整各场景输出/事件在[本批JSON](evidence/rc-20261203.json)，启动与截图见[交付](CORE_EXPLORATION_DELIVERY.md)。不借普通Live补采样。普通Live重启后只读健康确认product_session原6请求/10011Token、剩14，Tavily0；本轮开发新增0。
+
+普通公开隔离Run a3da510d事件证实缺star_ids/额外related_star_ids。新海洋首轮model_type失败，旧代码未记录原始非法值，不能断言是JSON包裹；最终新增参数类型白名单诊断。海洋复验混合检索→联网→已读知识合法终态，但4请求13680Token超目标且未交短兴趣方向。聆听1请求2558Token、后续1请求2634Token，审批→合成skipped反馈→确认明确偏好→下一次上下文与输出实际提及偏好，成功；不代表用户真实执行。新月球知识3请求7490Token，finish_knowledge额外knowledge.take失败，无知识卡。最终改KnowledgeAnswer扁平生成契约，来源仍服务器核验，仅离线验证，未删除take吞错误，不修改旧Run。
+
+### 复盘与候选边界
+
+用户需要统一入口及可理解结果；UI优化不宣称模型能力提升。Agent改进是动作参数绑定、阶段契约/业务DTO分离与确定性已知ID组装，保留LangGraph、ToolMessage、严格引用/审批/事务/幂等。学到：入口代表起点而非真实意图，但放开路由后仍需验短灵感与外部知识的成本/价值；结构正确不等于科学可靠。AGENT-010/RETR-001及EVAL-001不因本批开发完成记done，PG/Compose/UX人工缺口仍留；阻断RC的是最新知识Live和短灵感语义/效率，下一项只推荐新授权定向复验。
+
+
+最终收尾实际结果：补充扁平生成→业务转换Fake覆盖后，全量pytest-final-release.txt **642 passed/1 skipped/1既有warning，83.01s**。前端最终frontend-release.txt **102 passed/5 files，18.47s**，lint/typecheck/build/format:check通过；最后仅手机模式按钮换行和两列方向样式微调，重新构建/格式并重跑两只读浏览器通过，未重复业务测试。Ruff check及format --check backend/evals/scripts均通过（73文件）。910本地链接0失效，公开JSON解析、实际.env凭据内存比对0匹配，git diff --check通过；CRLF提示非错误。无.env/依赖/旧证据修改，无数据库/模型/缓存提交。普通Live已重启至最终业务代码，Mock服务已恢复；本批开发不继续采样，不将余量重置或记耗尽。

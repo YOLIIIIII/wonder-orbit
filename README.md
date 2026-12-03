@@ -1,9 +1,9 @@
 # WonderOrbit · 星屿
 **A Personal Curiosity Agent · 个人好奇心档案馆与微型体验 Agent**
 
-## 当前本地探索整合（2026-12-03）
+## 当前统一探索（2026-12-03）
 
-Star卡片、选星上下文、灵感接续与直接关联历史已接入。本地离线检查与真实成功/失败见[本轮交付](docs/CORE_EXPLORATION_DELIVERY.md)和[验证记录](docs/VERIFICATION.md#core-integration-20261203)。本批12次Qwen累计51825 Token后停止，音乐/自由创作Live尚未验收；不将离线夹具当作真实成功。保留上一轮Embedding本地成果，未提交推送。
+首页灵感直接进入微型探索，三种方式统一选星/灵感/新好奇，点击开始才消耗额度。最新普通Live为[127.0.0.1:5173](http://127.0.0.1:5173)，根目录两个终端分别执行`.venv/Scripts/python.exe scripts/explore_demo.py --mode live`及同命令追加`--web`；Mock改为`--mode mock`（5193）。独立合成库，不改.env。依赖、素材、真实输出、截图与剩余阻断见[最新交付](docs/CORE_EXPLORATION_DELIVERY.md)。本轮10请求28564Token，聆听/审批/合成反馈/偏好成功，新知识终态失败；最终新契约仅离线验过，**未标记v0.1.0-rc.1**。
 
 ## Live + RAG 阶段性基线（2026-12-01）
 
@@ -32,7 +32,7 @@ Set-Location D:\Projects\wonder-orbit
 powershell -NoProfile -File .\scripts\demo.ps1 -Web
 ```
 
-打开 [本机首页](http://127.0.0.1:5173)，确认“全功能 Live”；展开灵感入口后显示“实时 Live · Qwen”。脚本读取现有本地 `.env` 或环境变量中的 `MODEL_PROVIDER=bailian`、`MODEL_API_BASE_URL`、`MODEL_API_KEY`、`MODEL_NAME`、`TAVILY_API_KEY`，不修改 `.env` 或打印凭据。缺少模型配置时启动失败，不回退 Mock。首次安装用 `uv sync --frozen`，并在 `frontend` 执行 `npm ci`；所需字段见 [.env.example](.env.example)，真实 Key 只填在本机。
+打开 [本机首页](http://127.0.0.1:5173)，确认“全功能 Live”；首页灵感进入微型探索，不自动请求模型。脚本读取现有本地 `.env` 或环境变量中的 `MODEL_PROVIDER=bailian`、`MODEL_API_BASE_URL`、`MODEL_API_KEY`、`MODEL_NAME`、`TAVILY_API_KEY`，不修改 `.env` 或打印凭据。缺少模型配置时启动失败，不回退 Mock。首次安装用 `uv sync --frozen`，并在 `frontend` 执行 `npm ci`；所需字段见 [.env.example](.env.example)，真实 Key 只填在本机。
 
 Live 启动器每次创建并迁移新的 `.cache/live-demo/session-<ID>.db`，填充公开合成兴趣，仅监听本机、单 worker，不访问个人数据库。它是隔离体验入口；需要保留的会话库请留在本机，不能提交到 Git。
 

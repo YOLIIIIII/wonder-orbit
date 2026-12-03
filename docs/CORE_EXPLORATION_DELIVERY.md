@@ -1,3 +1,60 @@
+# 核心探索统一交付 · 2026-12-03
+
+**阶段交付，未标记 v0.1.0-rc.1。** 仍M3穿插M2；新知识合法终态和短灵感语义/效率存在实质验收阻断。任务状态见[Backlog](PRODUCT_BACKLOG.md)，本轮证据见[验证](VERIFICATION.md#rc-unified-20261203)。下面旧批记录均为历史，不覆盖或美化失败。
+
+## 入口与操作
+
+- [普通Live](http://127.0.0.1:5173)：API8000，原公开合成session-product.db与独立持久账本，已重启加载最终契约；本轮开发未用它采样。只读核实已用6请求/10011Token（用户旧体验），余14请求，非旧开发账本。启动/切页零模型请求。
+- [Mock](http://127.0.0.1:5193)：API8041，独立Mock库；[本批真实足迹](http://127.0.0.1:5195)：API8042，session-rc-20261203.db，仅建议查看，开发本轮不再采样；旧5194/8040历史仍可按evidence启动。
+
+根目录两个终端分别运行：
+
+```powershell
+.venv/Scripts/python.exe scripts/explore_demo.py --mode live
+.venv/Scripts/python.exe scripts/explore_demo.py --mode live --web
+```
+
+Mock两处换为mock，旧证据换为evidence；本批换candidate（沿用同一12请求/30000Token账本，不能重开窗口）。端口已占用先停止对应旧服务。首次依赖用项目uv sync --frozen；Embedding另加--extra semantic并按scripts/prepare_embedding.py的--help显式初始化/核验素材，缺素材会降级关键词；frontend执行npm ci（Node22）。不修改.env。
+
+## 本批实现与实际边界
+
+首页欢迎区、插画、三入口、统计和最近收藏保留；灵感直接进入微型探索的“帮我找点灵感”，不生成。自主大表单移到足迹显式诊断。三模式上置，真实Star三张完整卡片/查看更多与搜索/名称无障碍选择保留；移除内部限高滚动，搜索并排，统一选中与按钮样式。知识、创意、活动审批保留，兴趣方向复用真实Star查看/继续/放下（继续仅预填，主动开始才消耗额度）。历史标题显示原问题，修复autonomous待审批结果不能从历史恢复的兼容缺口。
+
+动作与参数通过oneOf绑定，知识只生成扁平KnowledgeAnswer，由服务器组装业务DTO；活动已选Star时不再生成已知ID。有限JSON对象字符串/单字段别名适配有事件审计，冲突/未知字段拒绝；未知费用不补0，rationale仍必填。末槽与实际生成契约同步，明确动手/创意不暴露知识终态；灵感入口允许知识真实意图，不按主题类别硬编码。最终扁平契约及灵感主题提示仅离线验证，不能称Live稳定。
+
+本地普通库Run a3da510d-40cc-49fd-ab32-c64752bf6aac事件明确：finish_exploration缺star_ids、related_star_ids额外字段；2请求3443Token、零联网。新批首次检索model_type失败没有保存原始非法参数，不能断言其具体类型；补argument_type诊断及JSON包裹对象的严格适配，不重写该失败。
+
+## 真实链路与消耗
+
+完整公开输出：[rc-20261203.json](evidence/rc-20261203.json)。所有反馈为明确合成、未实际执行，不代表用户满意度。未重跑Collect、绘画或自由故事。
+
+| 场景 | 结果 | Qwen / SDK Token |
+| --- | --- | --- |
+| 海洋灵感首轮 | 检索参数类型失败，保留 | 1 / 2202 |
+| 海洋修订复验 | 真实混合search_stars→web_search→read_source→知识；关联demo-ocean，但转成长知识，超效率目标 | 4 / 13680 |
+| 原公开聆听Star，5分钟/0元/低精力 | 单次真实候选→确认Quest→合成skipped反馈→历史→偏好确认 | 1 / 2558 |
+| 已确认偏好后续探索 | 单次新候选，明确提及安静聆听与上一体验；偏好实际在请求上下文 | 1 / 2634 |
+| 新题：月球脚印 | 搜索→读取航天来源→knowledge.take多字段拒收，无最终卡片 | 3 / 7490 |
+
+累计 **10请求，26370输入+2194输出=28564Token**；Tavily **2 Search/2Credits，0 Extract**，无未知usage、零重试。未触30000停止线，但余2槽和1436Token不足以稳妥完成新知识链，本批主动停止；不是额度已耗尽。未估算货币费用。海洋知识结构成功不等于全部科学准确：包含细节、比喻及未经独立核验的扩写，不能作为短灵感通过。
+
+## 截图与检查
+
+- [首页](assets/rc/home-1440.png) · [手机](assets/rc/home-390.png)
+- [我的星星](assets/rc/stars-1440.png) · [手机](assets/rc/stars-390.png)
+- [帮我找点灵感](assets/rc/inspiration-1440.png) · [手机](assets/rc/inspiration-390.png)
+- [新的好奇](assets/rc/free-1440.png) · [手机](assets/rc/free-390.png)
+- [真实聆听候选](assets/rc/listening-result-1440.png) · [手机](assets/rc/listening-result-390.png)
+- [真实海洋知识历史](assets/rc/ocean-knowledge-history-1440.png) · [手机](assets/rc/ocean-knowledge-history-390.png)
+
+后端642 passed/1 skipped（本机PG未配）、前端102项与lint/typecheck/build/格式、Ruff通过；SQLite隔离库upgrade/check/downgrade base/upgrade/check通过。浏览器两尺寸12截图，0POST/0页面错误/无溢出。PG与完整Compose因本机没有对应工具未执行，不由配置存在或旧CI代替。
+
+为什么用户需要：入口一致，收藏能直接成为探索起点，结果有真实关联与操作；属于产品交互工程。Agent解决什么：动作参数绑定、阶段生成契约与业务DTO分开、已知ID服务器补齐，减少结构漂移且保留来源与审批。学到什么：灵感入口放开知识意图后，单主题仍可能被模型过度扩写；正确检索、合法结构、语义价值、成本达标需要分别验证。聆听短路径可用，不代表知识稳定。下一项只推荐新授权后验最终知识契约与短灵感；其余P1 UX-003/INFRA-001/002/EVAL-001及RETR-001/AGENT-010原质量边界保留。
+
+---
+
+## 上一批历史快照
+
 # Live MVP 收尾阶段交付 · 2026-12-03
 
 仍为M3穿插M2，**本轮不是完整MVP验收通过**。保留原未提交Embedding与整合成果；旧记录在下方，不修改失败历史。任务状态只看[Backlog](PRODUCT_BACKLOG.md)。

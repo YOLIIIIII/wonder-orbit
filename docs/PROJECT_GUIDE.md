@@ -1,6 +1,14 @@
 # WonderOrbit 逐文件项目导航手册
 
-## 2026-12-01 当前导航：统一 Live / Agentic RAG
+## 2026-12-03 统一探索导航
+
+首页灵感按钮调用beginExploration(inspiration)，只切页；普通首页不含自主大表单。诊断表单保留在Agent足迹显式展开。App.tsx微型探索按我的星星/帮我找点灵感/新的好奇切换，完整三卡/查看更多、真实/search、结果关联操作保留。rc-review.mjs/rc-results.mjs是只读浏览器验收，不发生成请求。
+
+autonomous.py的phase_contracts用oneOf绑定action和arguments；每次allowed_tools及末槽契约共同裁剪。已选Star的活动生成省略based_on_star_ids，解析时从服务器上下文补齐并审计；Proposal业务校验不变。rag.py新增KnowledgeAnswer生成契约（answer/citations/follow_up_question/uncertainties），服务器转换为KnowledgeTerminal/RagTerminal业务结果，来源与引用严格验证。兼容旧合法形状；只适配related_star_ids单别名、take单别名、JSON包裹对象，冲突及未知字段仍拒绝。最终扁平契约仅离线验过，不修改历史Run。
+
+scripts/explore_demo.py新增candidate：API8042/web5195、session-rc-20261203.db、rc-20261203持久Qwen12/30000Token停止线、Tavily3/6；live/mock/evidence原隔离语义不变。启动无模型请求。无表变动/无新迁移/无依赖变更。
+
+## 2026-12-01 历史导航：统一 Live / Agentic RAG
 
 阶段性交付补充：`.env.example`列出Live/Search/预算字段，Tavily适配器直接依赖的既有httpx已声明为运行时依赖（锁定版本未变）。`frontend/e2e/live-product.mjs`沿用隔离Mock保护，按当前灵感入口展开，并将本轮截图写入.cache；`agentic-live.mjs`保持显式Live授权保护，只修正定位与历史截图保护，本轮禁止执行真实分支。
 
