@@ -2743,3 +2743,5 @@ B2新切口涉及柔边/硬边技法，但把exploring状态推断为“没找�
 为什么用户需要：核心内容不再以辅助提示字号呈现，减少阅读负担；灵感应提供新切口，用户反馈说明“能运行”不足以说明“值得用”。Agent解决什么：把确定性读取/过滤交给程序，让普通灵感单次专用工具只选择真实档案支持的方向，保留LangGraph/RAG/Embedding、证据和审批。学到什么：即便要求引用户原话，模型也可能把生成的未来方向当当前意图；移除不必要权限比继续扩Prompt可靠。单请求与真实ID仍不能证明推荐价值或无推断；本轮结果必须与用户后续真实反馈分开验收。剩余P1仍AGENT-010/RETR-001、UX-003、INFRA-001/002、EVAL-001；无新增已证实P0。不以追求完美继续采样，下一项仅用户真实试用反馈。
 
 本批工程收尾：779个本地文档链接0失效，新增公开JSON均解析通过，本机实际凭据内存比对0匹配，git diff --check通过（CRLF提示非失败）。普通Live重启最终源码后只读health：product_session仍7请求/12385Token、余13，Tavily0；开发仍6请求/12773Token/余0，没有新增SDK请求。前端最终全范围Prettier通过。未连接Cloud、未部署，未提交数据库/缓存/模型素材。
+
+Git/CI收尾：实现与公开证据提交`9858dfc42073e2980f889342c91ce8e9e7b44380`已正常push origin/main。[Actions 47122246456](https://github.com/YOLIIIIII/wonder-orbit/actions/runs/47122246456)对应本SHA与push事件，run/backend/frontend均completed/success，独立PG测试步骤success；这不替代完整PG回滚/Compose待办。Live5173、Mock5193、旧历史5196、本批历史5197均实际GET200。以下仅文档补录CI，不重跑应用测试、不新增模型请求；完成后转用户真实使用。

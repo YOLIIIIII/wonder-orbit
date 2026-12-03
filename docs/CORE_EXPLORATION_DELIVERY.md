@@ -1,5 +1,7 @@
 # 最新：2026-12-03 探索内容与阅读开发预览
 
+实现SHA：`9858dfc42073e2980f889342c91ce8e9e7b44380`，已正常push；[本SHA新CI](https://github.com/YOLIIIIII/wonder-orbit/actions/runs/47122246456)两个Job及独立PG测试步骤通过。当前仍M3穿插M2，未标RC。
+
 - 普通用户入口：[Live](http://127.0.0.1:5173)、[Mock](http://127.0.0.1:5193)；[本批历史](http://127.0.0.1:5197)、[上一批历史](http://127.0.0.1:5196)。仅本机；普通Live提交会消耗用户独立账本，查看历史不调用模型。
 - 启动：根目录`.venv/Scripts/python.exe scripts/explore_demo.py --mode live`，另一终端同命令加`--web`；Mock用`--mode mock`；本批只读历史用`--mode content`及`--web`，额度已停不得开发补采。未改.env，未重置product旧账本。
 - 阅读规范与浏览器实测：主标题23px、小节18px、正文/步骤16px、按钮14px、辅助13px；正文#39314f、行高1.8、宽度68ch，1440/390无溢出。关联Star不重复大段原文。[真实B2桌面](assets/content/B2-1440.png)、[移动](assets/content/B2-390.png)；其他历史结果为只读回放，非本轮生成。
