@@ -2781,3 +2781,6 @@ Git/CI收尾：实现与公开证据提交`9858dfc42073e2980f889342c91ce8e9e7b44
 为什么用户需要：合成演示库不能承担长期个人档案，缓存也不适合保存个人预算。Agent解决什么：把真实执行预算与开发实验隔离，持久预扣/未知停止、显式授权及审批边界继续有效；这是Agent运行安全工程，不是模型生成质量提升。学到什么：档案恢复与消费账本不能一起回滚；单SQLite一致快照还需服务停止/互斥保证多文件业务静止。空状态与标识属于UI/UX工程。
 
 无新增已证实P0。AGENT-010/RETR-001、UX-003、INFRA-001/002、EVAL-001等P1和长期质量/素材/规模依赖保留，不因进入试用宣称M2/M3整体完成。下一项是用户日常使用反馈与自行明确预算，不继续集中调优或真实采样。
+
+
+Git/CI交付：实现提交 `a89a555bb5230d0a9173841b4c323abfb73e9968` 已正常push origin/main；[Actions 47131929411](https://github.com/YOLIIIIII/wonder-orbit/actions/runs/47131929411) 精确对应此SHA/push，run、backend、frontend均completed/success，独立PG测试步骤success（不替代完整PG回滚/Compose验收）。最终源码个人服务再次重启，GET健康/统计/足迹及5180网页200；正式个人统计全0、Run空、Qwen0/Token0/Tavily0/预算0，记录.cache/personal-tests/final-runtime.json。临时浏览器服务已停止。INFRA-008状态收尾只在Backlog维护；以下文档提交只更新真实证据和任务状态，未重跑应用测试。
