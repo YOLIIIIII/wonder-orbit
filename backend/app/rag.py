@@ -52,6 +52,17 @@ class Knowledge(StrictModel):
     citations: list[Citation] = Field(min_length=1, max_length=8)
 
 
+class KnowledgeAnswer(StrictModel):
+    """Generation-only contract. Server owns interest links and business DTO assembly."""
+
+    answer: str = Field(min_length=1, max_length=2400)
+    citations: list[Citation] = Field(min_length=1, max_length=8)
+    follow_up_question: str = Field(min_length=1, max_length=500)
+    uncertainties: list[str] = Field(
+        default_factory=lambda: ["公开资料未经独立核实。"], min_length=1, max_length=5
+    )
+
+
 class KnowledgeTerminal(StrictModel):
     star_ids: list[str] = Field(default_factory=list, max_length=3)
     knowledge: Knowledge | None = None

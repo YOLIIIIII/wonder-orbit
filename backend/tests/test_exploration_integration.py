@@ -1,4 +1,5 @@
 import json
+import pytest
 from types import SimpleNamespace
 from langchain_core.messages import AIMessage
 from app import main, autonomous
@@ -14,7 +15,7 @@ def test_knowledge_contract_is_small_and_forced():
     contract = phase_contracts(True, ["finish_knowledge"])["exploration"]
     assert contract["tool_choice"] == "finish_knowledge"
     schema = contract["tools"][0]["function"]["parameters"]
-    assert set(schema["properties"]) == {"star_ids", "knowledge", "insufficient_reason"}
+    assert set(schema["properties"]) == {"answer", "citations", "follow_up_question", "uncertainties"}
 
 
 def test_compact_activity_schema_preserves_required_title_field():
@@ -161,12 +162,12 @@ def test_free_creation_does_not_invent_star_or_quest(client, product, monkeypatc
     assert client.get("/api/quests").json() == []
 
 
-def test_inspiration_terminal_cannot_smuggle_activity():
-    explorer = object.__new__(autonomous.AutonomousExplorer)
-    explorer.product = True
-    explorer.pending = {"args": {"star_ids": [], "activity": {"title": "not a direction"}}}
-    result = explorer.finalize({"goal": {"exploration_mode": "inspiration"}})
-    assert result["safe_error"] == "invalid_arguments"
+def test_inspiration_can_follow_real_knowledge_intent():
+    contract = phase_contracts(True, ["web_search", "finish_exploration"])["exploration"]
+    schema = contract["tools"][0]["function"]["parameters"]
+    branches = [b for b in schema["oneOf"] if b["properties"]["action"]["const"] == "web_search"]
+    assert branches[0]["properties"]["action"] == {"const": "web_search"}
+    assert "query" in branches[0]["properties"]["arguments"]["properties"]
 
 
 def test_zero_budget_schema_requires_explicit_free_activity():
@@ -185,7 +186,7 @@ def test_last_request_activity_contract_cannot_offer_knowledge():
 
 def test_native_action_arguments_preserve_required_proposal_fields():
     schema = phase_contracts(True, ["finish_activity"])["exploration"]["tools"][0]["function"]["parameters"]
-    assert "anyOf" in schema["properties"]["arguments"]
+    assert schema["oneOf"][0]["properties"]["action"] == {"const": "finish_activity"}
     assert "rationale" in schema["$defs"]["Proposal"]["required"]
 
 
@@ -205,3 +206,108 @@ def test_product_ledger_is_separate_and_survives_recreation(tmp_path, monkeypatc
     assert live_budget.development_budget(config).snapshot()["requests"] == 1
     assert ledger.path.name == "product-budget.sqlite3"
     assert not live_budget.BATCH_PATH.exists()
+
+
+def test_selected_generation_contract_omits_server_ids():
+    contract = phase_contracts(True, ["finish_activity"], zero_budget=True, selected_ids=["real"])
+    schema = contract["exploration"]["tools"][0]["function"]["parameters"]
+    assert "based_on_star_ids" not in schema["$defs"]["Proposal"]["properties"]
+    assert "rationale" in schema["$defs"]["Proposal"]["required"]
+
+
+@pytest.mark.parametrize("encoded", [False, True])
+def test_real_failure_alias_is_audited(client, star, product, monkeypatch, encoded):  # noqa: F811
+    class SDK:
+        def invoke(self, messages):
+            args = {"direction": "沿着真实收藏追问发光的用途", "related_star_ids": [star["id"]]}
+            return call(
+                "choose_next_action",
+                {"action": "finish_exploration", "arguments": json.dumps(args) if encoded else args},
+            )
+
+    monkeypatch.setattr(main, "decision_client", lambda _: SDK())
+    response = client.post(
+        "/api/agent/runs",
+        json={
+            "request_type": "explore",
+            "text": "从此出发",
+            "exploration_mode": "star",
+            "selected_star_id": star["id"],
+        },
+    )
+    run = response.json()
+    assert run["status"] == "succeeded", run
+    assert any(e["kind"] == "adapter" for e in run["events"])
+    assert run["state"]["autonomous"]["final"]["star_ids"] == [star["id"]]
+
+
+def test_installed_sdk_sends_bound_action_schema(monkeypatch):
+    import httpx
+    from langchain_core.messages import SystemMessage
+
+    sdk = autonomous.ChatOpenAI
+    bodies = []
+
+    def transport(request):
+        body = json.loads(request.content)
+        bodies.append(body)
+        return httpx.Response(
+            200,
+            json={
+                "id": "fake",
+                "object": "chat.completion",
+                "created": 0,
+                "model": "fake",
+                "choices": [
+                    {
+                        "index": 0,
+                        "finish_reason": "tool_calls",
+                        "message": {
+                            "role": "assistant",
+                            "content": "",
+                            "tool_calls": [
+                                {
+                                    "id": "one",
+                                    "type": "function",
+                                    "function": {
+                                        "name": "choose_next_action",
+                                        "arguments": json.dumps(
+                                            {"action": "search_stars", "arguments": {"query": "海洋"}}
+                                        ),
+                                    },
+                                }
+                            ],
+                        },
+                    }
+                ],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 2, "total_tokens": 12},
+            },
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(transport)) as http:
+        monkeypatch.setattr(autonomous, "ChatOpenAI", lambda **kw: sdk(**kw, http_client=http))
+        client = autonomous.live_client(
+            SimpleNamespace(
+                model_provider="bailian",
+                model_name="fake",
+                model_api_key="fake",
+                model_api_base_url="https://example.invalid/v1",
+                live_mode=True,
+            )
+        )
+        result = client.invoke(
+            [
+                SystemMessage(
+                    content="\nRUN_CONTROL="
+                    + json.dumps(
+                        {"stage": "exploration", "allowed_tools": ["search_stars", "finish_exploration"]}
+                    )
+                )
+            ]
+        )
+    schema = bodies[0]["tools"][0]["function"]["parameters"]
+    branches = {b["properties"]["action"]["const"]: b["properties"]["arguments"] for b in schema["oneOf"]}
+    assert "query" in branches["search_stars"]["required"]
+    assert "star_ids" in branches["finish_exploration"]["required"]
+    assert bodies[0]["parallel_tool_calls"] is False
+    assert result.tool_calls[0]["args"]["action"] == "search_stars"

@@ -165,7 +165,18 @@ def test_rag_http_and_citation_gate(client, product, monkeypatch, bad, summary_o
                 call("read_source", {"source_id": "src-real"}, "2"),
                 call(
                     "finish_knowledge",
-                    dict(direction="了解化学发光", star_ids=[], knowledge=knowledge),
+                    (
+                        {
+                            "answer": knowledge["takeaway"],
+                            **{
+                                k: v
+                                for k, v in knowledge.items()
+                                if k not in {"takeaway", "interest_relevance"}
+                            },
+                        }
+                        if not bad
+                        else dict(star_ids=[], knowledge=knowledge)
+                    ),
                     "3",
                 ),
             ][n - 1]
