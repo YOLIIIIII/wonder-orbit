@@ -1,0 +1,531 @@
+{
+  "source": "Read-only replay of preserved public Live runs; not new generation evidence",
+  "writes": 0,
+  "errors": [],
+  "checks": [
+    {
+      "kind": "creative-history",
+      "width": 1440,
+      "computed": [
+        {
+          "tag": "P",
+          "text": "夜里打烊，一颗星星溜进旧唱片店，怕冷便钻进一张爵士唱片的音槽里。指针落下，沙沙声",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        }
+      ]
+    },
+    {
+      "kind": "creative-history",
+      "width": 390,
+      "computed": [
+        {
+          "tag": "P",
+          "text": "夜里打烊，一颗星星溜进旧唱片店，怕冷便钻进一张爵士唱片的音槽里。指针落下，沙沙声",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        }
+      ]
+    },
+    {
+      "kind": "activity",
+      "width": 1440,
+      "computed": [
+        {
+          "tag": "H3",
+          "text": "闭眼数声音：五分钟里的重复与缺席",
+          "size": "23px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "32.2px"
+        },
+        {
+          "tag": "P",
+          "text": "换一个和窗边聆听同样安静的入口：坐着闭上眼，只挑一种今天反复出现的声音（风声、空",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "LI",
+          "text": "找个能坐下的地方，轻轻闭上眼，先做三次慢呼吸让身体松下来",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "LI",
+          "text": "听一遍周围，挑出一种你预计会重复出现的声音，把它当成今天的“主角”",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "LI",
+          "text": "开始数：每响一次在心里记一下，间隔长短不管，走神了就重新回到这个声音",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "LI",
+          "text": "时间到后睁眼，回想两件事——它大约响了几次；哪一段它一直没出现",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "P",
+          "text": "你确认过喜欢安静聆听环境声音，也愿意用五分钟这种低门槛方式，所以这次不换方向，只",
+          "size": "13px",
+          "color": "rgb(97, 88, 112)",
+          "lineHeight": "22.75px"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "c8b41de1-6369-490e-90f2-564467d9c897",
+          "size": "14px",
+          "color": "rgb(123, 92, 145)",
+          "lineHeight": "21px"
+        },
+        {
+          "tag": "P",
+          "text": "具体环境里是否有稳定重复的声音，若没有可换成持续音（如空调）观察它的强弱起伏",
+          "size": "13px",
+          "color": "rgb(97, 88, 112)",
+          "lineHeight": "22.75px"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "接受这个体验",
+          "size": "14px",
+          "color": "rgb(255, 255, 255)",
+          "lineHeight": "21px"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "修改",
+          "size": "14px",
+          "color": "rgb(139, 112, 158)",
+          "lineHeight": "25.2px"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "放下",
+          "size": "14px",
+          "color": "rgb(139, 112, 158)",
+          "lineHeight": "25.2px"
+        }
+      ]
+    },
+    {
+      "kind": "activity",
+      "width": 390,
+      "computed": [
+        {
+          "tag": "H3",
+          "text": "闭眼数声音：五分钟里的重复与缺席",
+          "size": "23px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "32.2px"
+        },
+        {
+          "tag": "P",
+          "text": "换一个和窗边聆听同样安静的入口：坐着闭上眼，只挑一种今天反复出现的声音（风声、空",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "LI",
+          "text": "找个能坐下的地方，轻轻闭上眼，先做三次慢呼吸让身体松下来",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "LI",
+          "text": "听一遍周围，挑出一种你预计会重复出现的声音，把它当成今天的“主角”",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "LI",
+          "text": "开始数：每响一次在心里记一下，间隔长短不管，走神了就重新回到这个声音",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "LI",
+          "text": "时间到后睁眼，回想两件事——它大约响了几次；哪一段它一直没出现",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "P",
+          "text": "你确认过喜欢安静聆听环境声音，也愿意用五分钟这种低门槛方式，所以这次不换方向，只",
+          "size": "13px",
+          "color": "rgb(97, 88, 112)",
+          "lineHeight": "22.75px"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "c8b41de1-6369-490e-90f2-564467d9c897",
+          "size": "14px",
+          "color": "rgb(123, 92, 145)",
+          "lineHeight": "21px"
+        },
+        {
+          "tag": "P",
+          "text": "具体环境里是否有稳定重复的声音，若没有可换成持续音（如空调）观察它的强弱起伏",
+          "size": "13px",
+          "color": "rgb(97, 88, 112)",
+          "lineHeight": "22.75px"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "接受这个体验",
+          "size": "14px",
+          "color": "rgb(255, 255, 255)",
+          "lineHeight": "21px"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "修改",
+          "size": "14px",
+          "color": "rgb(139, 112, 158)",
+          "lineHeight": "25.2px"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "放下",
+          "size": "14px",
+          "color": "rgb(139, 112, 158)",
+          "lineHeight": "25.2px"
+        }
+      ]
+    },
+    {
+      "kind": "knowledge-history",
+      "width": 1440,
+      "computed": [
+        {
+          "tag": "P",
+          "text": "回答本次知识问题",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "H3",
+          "text": "从公开资料中发现",
+          "size": "23px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "32.2px"
+        },
+        {
+          "tag": "H4",
+          "text": "核心原因：光球太亮，把日冕盖住了",
+          "size": "18px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "27px"
+        },
+        {
+          "tag": "P",
+          "text": "日冕是太阳的大气外层，但它非常暗淡——维基百科《日食》条目指出，日全食的食甚阶段",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "H4",
+          "text": "日全食做了什么",
+          "size": "18px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "27px"
+        },
+        {
+          "tag": "P",
+          "text": "月球恰好能遮住太阳圆盘强烈的光芒。同一份资料说明，日全食发生时\"月球完全遮掩太阳",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "H4",
+          "text": "为什么平时不行、偏食也不行",
+          "size": "18px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "27px"
+        },
+        {
+          "tag": "P",
+          "text": "关键在于遮挡必须彻底。日偏食时太阳圆盘只被遮住一部分，亮度下降并不明显；即使覆盖",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "P",
+          "text": "顺带一提，只有在日全食的食甚期间才能安全地用肉眼直视太阳，其他阶段都必须使用专门",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "H4",
+          "text": "还可以好奇",
+          "size": "18px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "27px"
+        },
+        {
+          "tag": "P",
+          "text": "想了解为什么月球的角直径刚好和太阳差不多、从而能完美遮住光球吗？还是想知道除了日",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "接着探索",
+          "size": "14px",
+          "color": "rgb(119, 91, 148)",
+          "lineHeight": "21px"
+        },
+        {
+          "tag": "P",
+          "text": "来源：日食 - 维基百科，自由的百科全书 · 联网检索，未经独立核实",
+          "size": "13px",
+          "color": "rgb(97, 88, 112)",
+          "lineHeight": "22.75px"
+        },
+        {
+          "tag": "LI",
+          "text": "日食 - 维基百科，自由的百科全书",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "H4",
+          "text": "日食 - 维基百科，自由的百科全书",
+          "size": "18px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "27px"
+        },
+        {
+          "tag": "P",
+          "text": "来源原文节选，与中文解释分开保留。",
+          "size": "13px",
+          "color": "rgb(97, 88, 112)",
+          "lineHeight": "22.75px"
+        },
+        {
+          "tag": "H4",
+          "text": "关键未知与限制",
+          "size": "18px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "27px"
+        },
+        {
+          "tag": "LI",
+          "text": "“日冕比光球暗约一百万倍”这一具体倍数来自搜索结果摘要中未完整读取的来源，正文未",
+          "size": "13px",
+          "color": "rgb(97, 88, 112)",
+          "lineHeight": "23.4px"
+        },
+        {
+          "tag": "P",
+          "text": "来源由搜索服务实际返回，引用与已读文本逐字匹配；可能仅为摘要或节选，不等于全文，",
+          "size": "13px",
+          "color": "rgb(97, 88, 112)",
+          "lineHeight": "22.75px"
+        },
+        {
+          "tag": "P",
+          "text": "卡片仅随本次运行保存。批准体验不会将卡片存入体验手记。",
+          "size": "13px",
+          "color": "rgb(97, 88, 112)",
+          "lineHeight": "22.75px"
+        }
+      ]
+    },
+    {
+      "kind": "knowledge-history",
+      "width": 390,
+      "computed": [
+        {
+          "tag": "P",
+          "text": "回答本次知识问题",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "H3",
+          "text": "从公开资料中发现",
+          "size": "23px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "32.2px"
+        },
+        {
+          "tag": "H4",
+          "text": "核心原因：光球太亮，把日冕盖住了",
+          "size": "18px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "27px"
+        },
+        {
+          "tag": "P",
+          "text": "日冕是太阳的大气外层，但它非常暗淡——维基百科《日食》条目指出，日全食的食甚阶段",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "H4",
+          "text": "日全食做了什么",
+          "size": "18px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "27px"
+        },
+        {
+          "tag": "P",
+          "text": "月球恰好能遮住太阳圆盘强烈的光芒。同一份资料说明，日全食发生时\"月球完全遮掩太阳",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "H4",
+          "text": "为什么平时不行、偏食也不行",
+          "size": "18px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "27px"
+        },
+        {
+          "tag": "P",
+          "text": "关键在于遮挡必须彻底。日偏食时太阳圆盘只被遮住一部分，亮度下降并不明显；即使覆盖",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "P",
+          "text": "顺带一提，只有在日全食的食甚期间才能安全地用肉眼直视太阳，其他阶段都必须使用专门",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "H4",
+          "text": "还可以好奇",
+          "size": "18px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "27px"
+        },
+        {
+          "tag": "P",
+          "text": "想了解为什么月球的角直径刚好和太阳差不多、从而能完美遮住光球吗？还是想知道除了日",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "接着探索",
+          "size": "14px",
+          "color": "rgb(119, 91, 148)",
+          "lineHeight": "21px"
+        },
+        {
+          "tag": "P",
+          "text": "来源：日食 - 维基百科，自由的百科全书 · 联网检索，未经独立核实",
+          "size": "13px",
+          "color": "rgb(97, 88, 112)",
+          "lineHeight": "22.75px"
+        },
+        {
+          "tag": "LI",
+          "text": "日食 - 维基百科，自由的百科全书",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        },
+        {
+          "tag": "H4",
+          "text": "日食 - 维基百科，自由的百科全书",
+          "size": "18px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "27px"
+        },
+        {
+          "tag": "P",
+          "text": "来源原文节选，与中文解释分开保留。",
+          "size": "13px",
+          "color": "rgb(97, 88, 112)",
+          "lineHeight": "22.75px"
+        },
+        {
+          "tag": "H4",
+          "text": "关键未知与限制",
+          "size": "18px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "27px"
+        },
+        {
+          "tag": "LI",
+          "text": "“日冕比光球暗约一百万倍”这一具体倍数来自搜索结果摘要中未完整读取的来源，正文未",
+          "size": "13px",
+          "color": "rgb(97, 88, 112)",
+          "lineHeight": "23.4px"
+        },
+        {
+          "tag": "P",
+          "text": "来源由搜索服务实际返回，引用与已读文本逐字匹配；可能仅为摘要或节选，不等于全文，",
+          "size": "13px",
+          "color": "rgb(97, 88, 112)",
+          "lineHeight": "22.75px"
+        },
+        {
+          "tag": "P",
+          "text": "卡片仅随本次运行保存。批准体验不会将卡片存入体验手记。",
+          "size": "13px",
+          "color": "rgb(97, 88, 112)",
+          "lineHeight": "22.75px"
+        }
+      ]
+    },
+    {
+      "kind": "inspiration-history",
+      "width": 1440,
+      "computed": [
+        {
+          "tag": "P",
+          "text": "把窗边的云画成\"正在变化的一刻\"，而不是\"云的样子\"\n\n你档案里\"画一张窗边的云",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        }
+      ]
+    },
+    {
+      "kind": "inspiration-history",
+      "width": 390,
+      "computed": [
+        {
+          "tag": "P",
+          "text": "把窗边的云画成\"正在变化的一刻\"，而不是\"云的样子\"\n\n你档案里\"画一张窗边的云",
+          "size": "16px",
+          "color": "rgb(57, 49, 79)",
+          "lineHeight": "28.8px"
+        }
+      ]
+    }
+  ]
+}

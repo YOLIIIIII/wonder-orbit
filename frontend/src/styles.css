@@ -1901,3 +1901,81 @@ button:not([class]) {
     padding: 12px;
   }
 }
+
+/* Primary exploration content, shared by current and restored results. */
+.exploration-result {
+  color: #39314f;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-block: 20px;
+  overflow-wrap: anywhere;
+}
+.exploration-result h3 {
+  font-size: 23px;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+.exploration-result h4,
+.exploration-result .learning-takeaway h4 {
+  font-size: 18px;
+  line-height: 1.5;
+}
+.exploration-result p,
+.exploration-result .learning-takeaway,
+.exploration-result .learning-extension p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #39314f;
+  max-width: 68ch;
+}
+.exploration-result li {
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 68ch;
+  margin-block: 8px;
+}
+.result-prose {
+  white-space: pre-wrap;
+  max-width: 68ch;
+}
+.exploration-result button {
+  font-size: 14px;
+  margin: 6px 10px 6px 0;
+  min-height: 40px;
+}
+.exploration-result .field-hint,
+.exploration-result .result-meta,
+.exploration-result .learning-source,
+.exploration-result .learning-relevance,
+.exploration-result details p,
+.exploration-result .rationale p {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #615870;
+}
+.exploration-result .explore-stars h4 {
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.exploration-result .explore-stars {
+  margin-block: 20px;
+}
+
+.panel > p.exploration-result,
+p.exploration-result {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #39314f;
+}
+
+.exploration-result li,
+.exploration-result h4 {
+  color: #39314f;
+}
+.exploration-result .button-row button {
+  font-size: 14px;
+}
+.exploration-result details li {
+  font-size: 13px;
+  color: #615870;
+}

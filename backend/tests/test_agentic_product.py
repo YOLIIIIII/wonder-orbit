@@ -382,8 +382,8 @@ def test_product_sdk_envelope_preserves_model_choice(db, product):
         provider=TavilyProvider(product),
     ).execute(autonomous.ExploreGoal(text="找灵感"))
     assert result["stop_reason"] == "clarification_required"
-    assert run.events[0]["model_tool_name"] == "choose_next_action"
-    assert run.events[0]["name"] == "browse_stars"
+    assert next(e for e in run.events if e["kind"] == "decision")["model_tool_name"] == "choose_next_action"
+    assert next(e for e in run.events if e["kind"] == "decision")["name"] == "browse_stars"
     assert seen[1][2].tool_calls[0]["name"] == "choose_next_action"
 
 

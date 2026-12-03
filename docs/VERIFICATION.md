@@ -2718,3 +2718,28 @@ PYTHONUTF8=1、PYTHONPATH=backend、DATABASE_URL=sqlite:///./.cache/stability-20
 最终静态检查：本轮改动文档719个本地链接0失效，公开JSON解析通过；实际.env敏感字段内存比对0匹配，git diff --check通过（CRLF提示非失败）。健康核对8000/8041/8042/8043均ok；普通Live仍6请求/10011Token、开发8/22379/remaining0，重启未新增调用。
 
 Git/CI实际结果：修复及全部公开证据提交b2c40cf21512472f87047f20757cdb721e3539a9已正常push main，工作区检查干净；[Actions 47111873705](https://github.com/YOLIIIIII/wonder-orbit/actions/runs/47111873705) REST run及backend/frontend两job均completed/success，head_sha精确匹配。GitHub连接器对已知基线也返回空列表，故使用GitHub REST回退核对。此段仅补交付元数据，未重跑应用测试；无RC tag、无发布。
+
+<a id="content-value-20261203"></a>
+## 2026-12-03 内容价值、阅读与MVP试用（AGENT-010 / RETR-001 / AGENT-004 / EVAL-001）
+
+基线06e17907，未改.env、个人库、旧账本和旧证据。仍M3穿插M2，本批交付开发预览，不标RC；任务状态与完整未完成/deferred复评只见Backlog。用户需要可读且有实际新发现的结果；排版属于UX工程，程序候选读取/契约权限收敛属于Agent调用链改进，不能混称模型能力提升。
+
+### 后端检查
+最终源码实际执行`.venv/Scripts/python.exe -m pytest backend/tests -q --tb=short --basetemp=.cache/content-20261203/pytest-final-source`：**650 passed / 1 skipped / 1 warning，95.06s**，日志pytest-final-source.txt。PG因本机无TEST_POSTGRES_URL跳过，warning为既有非法quote_end夹具。Ruff check backend/evals/scripts及format --check通过73文件。无结构变更，不新增空Alembic迁移；本批启动隔离库实际upgrade head通过。完整PG/Compose未执行，独立待办；没有连接个人库。
+离线覆盖有主题/无主题/末槽单请求、真实候选ID、结构失败明示降级、空库零调用、120分钟档案不符合30分钟、明确知识意图仍走原Agent、历史扁平KnowledgeAnswer拒额外take等。初轮2失败、次轮1失败分别是旧调用链断言和事件固定下标预期，已修正并完整重跑；中间测试不替代最终。明确需求语言识别为有限规则，非通用语义分类器。
+
+### 前端与阅读检查
+项目Node22.23.3直接运行package scripts等价eslint .、tsc --noEmit、vitest run（**105 passed / 5 files，16.94s**）、tsc -b、vite build（1582模块）均通过，日志frontend-final.txt；Prettier覆盖src/e2e/配置检查。无依赖变更。
+CONTENT_LIVE_ALLOW=true、PLAYWRIGHT_BROWSERS_PATH项目.cache/browsers运行`frontend/e2e/content-value.mjs A/B/B2`，真实UI提交及1440/390截图；公开[结果与computed](evidence/content-20261203.json)。最终B2主标题23px，正文16px/#39314f/行高28.8px，按钮14px，辅助13px；两尺寸无溢出/pageerror。查看过实际移动图片，分段/按钮间距清晰，长文68ch限宽。
+`frontend/e2e/content-reading.mjs`只读回放既有closure创意、rc活动、stability知识和本轮B2，共8张双尺寸截图，[computed证据](evidence/content-reading-20261203.json)。零POST、零pageerror、无溢出；历史结果不是本轮新生成或质量成功证据。初次检查揭示历史创意13px、步骤浅色和按钮11px，针对语义样式修复后重跑通过：正文/步骤16px深色、小节18px、按钮14px、辅助13px。前两次脚本断言失败已留本地输出，不冒称首轮通过。旧内容科学缺口仍保留，不能由阅读改善修复。
+
+### 新开发额度与实际失败
+仅session-content-20261203与content-20261203持久账本，Qwen **6请求，11166输入+1607输出=12773Token**；Tavily **0请求/0Credits/0Extract**，未知usage0，零重试，无切模型或普通Live借用。
+A器乐曲：真实混合检索demo-music（hybrid，无降级）→模型误把自己的后续知识方向当用户要求→2请求tool_not_available_in_stage失败，3569Token。B无主题：程序浏览→模型误把“选一个方向”视为明确创作→3请求invalid_arguments失败，7911Token。字面引句校验不足以证明真实用户意图。最终移除灵感契约转交权限，只由用户当前明确语言或方向字段进入原Agent。B2最终1请求1293Token完成、真实demo-drawing、零联网。保留全部失败输出，不改旧Run制造成功，不再复验。
+B2新切口涉及柔边/硬边技法，但把exploring状态推断为“没找到抓手”没有原文依据，内容语义仅部分通过。最终有主题路径仅离线验；C新月亮知识因仅余一槽无法完成检索/阅读/回答而**未执行**，不把旧扁平协议成功当本轮重跑。KnowledgeAnswer仍扁平，只加强逐事实段落来源字段描述；不额外核查模型，不称科学充分性已解决。
+
+### 交付边界与复盘
+开发请求已耗尽，停止采样。普通Live启动前product账本7请求/12385Token（用户实际使用所留），不得重置；重启后的只读核验另记下方。Live5173、Mock5193、本批历史5197可用；启动见CORE_EXPLORATION_DELIVERY。正常提交推送与新CI结果在后续补录，不用基线CI冒称。
+为什么用户需要：核心内容不再以辅助提示字号呈现，减少阅读负担；灵感应提供新切口，用户反馈说明“能运行”不足以说明“值得用”。Agent解决什么：把确定性读取/过滤交给程序，让普通灵感单次专用工具只选择真实档案支持的方向，保留LangGraph/RAG/Embedding、证据和审批。学到什么：即便要求引用户原话，模型也可能把生成的未来方向当当前意图；移除不必要权限比继续扩Prompt可靠。单请求与真实ID仍不能证明推荐价值或无推断；本轮结果必须与用户后续真实反馈分开验收。剩余P1仍AGENT-010/RETR-001、UX-003、INFRA-001/002、EVAL-001；无新增已证实P0。不以追求完美继续采样，下一项仅用户真实试用反馈。
+
+本批工程收尾：779个本地文档链接0失效，新增公开JSON均解析通过，本机实际凭据内存比对0匹配，git diff --check通过（CRLF提示非失败）。普通Live重启最终源码后只读health：product_session仍7请求/12385Token、余13，Tavily0；开发仍6请求/12773Token/余0，没有新增SDK请求。前端最终全范围Prettier通过。未连接Cloud、未部署，未提交数据库/缓存/模型素材。

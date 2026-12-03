@@ -55,7 +55,11 @@ class Knowledge(StrictModel):
 class KnowledgeAnswer(StrictModel):
     """Generation-only contract. Server owns interest links and business DTO assembly."""
 
-    answer: str = Field(min_length=1, max_length=2400)
+    answer: str = Field(
+        min_length=1,
+        max_length=2400,
+        description="直接回答，按事实自然分段；每段贴近标明来源名称，并在citations选择直接支持该段关键结论的已读片段。没有片段支持的机制、数字、专名不扩写；不确定性不能替代证据。",
+    )
     citations: list[Citation] = Field(min_length=1, max_length=8)
     follow_up_question: str = Field(min_length=1, max_length=500)
     uncertainties: list[str] = Field(

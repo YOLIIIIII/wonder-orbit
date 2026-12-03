@@ -1006,7 +1006,7 @@ export default function App() {
                       .map((s) => (
                         <article key={s.id}>
                           <h3>{s.title}</h3>
-                          <p>{s.description}</p>
+                          <p className="result-meta">关联档案</p>
                           <button onClick={() => viewStar(s.id)}>
                             查看这颗星星
                           </button>
@@ -2015,9 +2015,34 @@ export default function App() {
                     !exploreRun.state.autonomous?.final?.activity &&
                     !exploreRun.state.autonomous?.final?.creative_response &&
                     exploreRun.state.autonomous?.final?.direction && (
-                      <section className="soft-note" aria-label="兴趣探索方向">
-                        <h3>值得靠近的方向</h3>
-                        <p>{exploreRun.state.autonomous.final.direction}</p>
+                      <section
+                        className="exploration-result"
+                        aria-label="兴趣探索方向"
+                      >
+                        <h3>
+                          {exploreRun.state.autonomous.final.direction.includes(
+                            "\n\n",
+                          )
+                            ? exploreRun.state.autonomous.final.direction.split(
+                                "\n\n",
+                              )[0]
+                            : "值得靠近的方向"}
+                        </h3>
+                        <div className="result-prose">
+                          {exploreRun.state.autonomous.final.direction
+                            .split(/\n\s*\n/)
+                            .slice(
+                              exploreRun.state.autonomous.final.direction.includes(
+                                "\n\n",
+                              )
+                                ? 1
+                                : 0,
+                            )
+                            .filter(Boolean)
+                            .map((part, i) => (
+                              <p key={i}>{part}</p>
+                            ))}
+                        </div>
                         <div className="explore-stars">
                           {exploreRun.state.autonomous.final.star_ids
                             .map((id) => stars.find((s) => s.id === id))
@@ -2027,7 +2052,7 @@ export default function App() {
                             .map((s) => (
                               <article key={s.id}>
                                 <h4>{s.title}</h4>
-                                <p>{s.description}</p>
+                                <p className="result-meta">关联档案</p>
                                 <button onClick={() => viewStar(s.id)}>
                                   查看这颗星星
                                 </button>
@@ -2059,7 +2084,7 @@ export default function App() {
                     </p>
                   )}
                   {exploreRun.state.autonomous?.final?.creative_response && (
-                    <p className="soft-note">
+                    <p className="exploration-result result-prose">
                       {exploreRun.state.autonomous.final.creative_response}
                     </p>
                   )}
@@ -2129,7 +2154,10 @@ export default function App() {
                     )}
                   <div className="proposal-grid">
                     {exploreRun.state.proposals?.map((proposal, i) => (
-                      <section className="panel proposal" key={i}>
+                      <section
+                        className="panel proposal exploration-result"
+                        key={i}
+                      >
                         <span className="eyebrow">
                           EXPLORATION {String(i + 1).padStart(2, "0")}
                         </span>
@@ -2449,8 +2477,10 @@ export default function App() {
                                 )
                               : "unknown"}
                           </p>
-                          <p>
-                            {selectedRun.state.autonomous.final?.direction ??
+                          <p className="exploration-result result-prose">
+                            {selectedRun.state.autonomous.final
+                              ?.creative_response ??
+                              selectedRun.state.autonomous.final?.direction ??
                               selectedRun.state.autonomous.question ??
                               "本次安全停止，没有建议。"}
                           </p>
@@ -3358,7 +3388,10 @@ export function LearningResult({
   )
     return null;
   return (
-    <section className="panel learning-card" aria-label="基于材料的知识微探索">
+    <section
+      className="panel learning-card exploration-result"
+      aria-label="基于材料的知识微探索"
+    >
       <h3>
         {card.source_kind === "external_retrieved_unverified"
           ? "从公开资料中发现"

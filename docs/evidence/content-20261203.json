@@ -1,0 +1,1262 @@
+{
+  "results": [
+    {
+      "scenario": "A",
+      "http_status": 201,
+      "result": {
+        "run_id": "d93c3db8-e28f-4e4e-8c5a-dac2196aad3d",
+        "request_key": "266e8adb-bc5b-4869-a6f0-d8902744c14e",
+        "request_hash": "5d6e1793a5d5ec7ab8b26817e04754091a50f4ef9608cdc98b9c6082204d5b9f",
+        "request_type": "autonomous",
+        "status": "failed",
+        "started_at": "2026-12-03T13:49:37.830875+00:00",
+        "ended_at": "2026-12-03T13:49:47.152203+00:00",
+        "model_name": "qwen3.8-flash",
+        "mode": "live",
+        "events": [
+          {
+            "kind": "tool",
+            "name": "search_stars",
+            "arguments": {
+              "query": "器乐曲"
+            },
+            "retrieval": {
+              "mode": "hybrid",
+              "fallback_reason": null,
+              "embedding_model": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3/int8"
+            },
+            "result": [
+              {
+                "star_id": "demo-music",
+                "title": "听一首陌生风格的器乐曲",
+                "category": "音乐",
+                "tags": [
+                  "音乐"
+                ],
+                "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+                "original_text": "公开合成演示兴趣：听一首陌生风格的器乐曲，不是科学资料。",
+                "interest_reason": "",
+                "estimated_minutes": 8,
+                "estimated_budget": 0,
+                "status": "collected",
+                "source_kind": "interest_archive_unverified",
+                "retrieval_mode": "hybrid",
+                "semantic_score": 0.8996446212741577,
+                "match_basis": [
+                  "乐曲",
+                  "器乐",
+                  "本地多语言语义相似"
+                ],
+                "fallback_reason": null,
+                "personalization_adjustment": 0
+              }
+            ],
+            "status": "succeeded",
+            "elapsed_ms": 2365
+          },
+          {
+            "kind": "node",
+            "name": "prepare_inspiration",
+            "status": "succeeded",
+            "elapsed_ms": 2365
+          },
+          {
+            "kind": "model",
+            "name": "qwen_request",
+            "status": "succeeded",
+            "usage": {
+              "input_tokens": 965,
+              "output_tokens": 161,
+              "total_tokens": 1126
+            },
+            "elapsed_ms": 3296
+          },
+          {
+            "kind": "decision",
+            "name": "recommend_inspiration",
+            "status": "succeeded",
+            "arguments": {
+              "title": "器乐曲：没有歌词时，音乐靠什么\"说话\"",
+              "reason": "档案里只有\"听一首陌生风格的器乐曲\"这一条未验证的兴趣记录。与其泛泛去听，不如换一个切入点：注意器乐如何用乐器音色、旋律走向和节奏替代歌词来传达情绪——这是把被动收听变成主动辨别的最小入口。",
+              "next_direction": "待了解：不同文化器乐各自的音色语法（如弹拨与拉弦的表现差异），再挑一首对照试听",
+              "star_id": "demo-music",
+              "requested_direction": "knowledge"
+            },
+            "usage": {
+              "input_tokens": 965,
+              "output_tokens": 161,
+              "total_tokens": 1126,
+              "input_token_details": {
+                "cache_read": 0
+              },
+              "output_token_details": {}
+            }
+          },
+          {
+            "kind": "node",
+            "name": "decide",
+            "status": "succeeded",
+            "elapsed_ms": 3330
+          },
+          {
+            "kind": "tool",
+            "name": "get_star_details",
+            "arguments": {
+              "star_id": "demo-music"
+            },
+            "result": [
+              {
+                "star_id": "demo-music",
+                "title": "听一首陌生风格的器乐曲",
+                "category": "音乐",
+                "tags": [
+                  "音乐"
+                ],
+                "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+                "original_text": "公开合成演示兴趣：听一首陌生风格的器乐曲，不是科学资料。",
+                "interest_reason": "",
+                "estimated_minutes": 8,
+                "estimated_budget": 0,
+                "status": "collected",
+                "source_kind": "interest_archive_unverified"
+              }
+            ],
+            "status": "succeeded",
+            "elapsed_ms": 5
+          },
+          {
+            "kind": "node",
+            "name": "execute_tool",
+            "status": "succeeded",
+            "elapsed_ms": 5
+          },
+          {
+            "kind": "model",
+            "name": "qwen_request",
+            "status": "succeeded",
+            "usage": {
+              "input_tokens": 2212,
+              "output_tokens": 231,
+              "total_tokens": 2443
+            },
+            "elapsed_ms": 3539
+          },
+          {
+            "kind": "node",
+            "name": "decide",
+            "status": "failed",
+            "elapsed_ms": 3578
+          },
+          {
+            "kind": "node",
+            "name": "stop",
+            "status": "succeeded",
+            "elapsed_ms": 0
+          }
+        ],
+        "state": {
+          "request": {
+            "exploration_mode": "inspiration",
+            "request_type": "explore",
+            "text": "器乐曲",
+            "available_minutes": null,
+            "budget": null,
+            "energy_level": null,
+            "source_type": "paste",
+            "source_reference": null
+          },
+          "model_requests": 2,
+          "request_limit": 5,
+          "usage": {
+            "input_tokens": 3177,
+            "output_tokens": 392,
+            "total_tokens": 3569
+          },
+          "autonomous": {
+            "goal": {
+              "exploration_mode": "inspiration",
+              "text": "器乐曲",
+              "available_minutes": null,
+              "budget": null,
+              "exploration_direction": "knowledge"
+            },
+            "constraints": {
+              "available_minutes": 30,
+              "min_minutes": 1,
+              "energy_level": null,
+              "unverified_constraints": [],
+              "budget": null
+            },
+            "evidence": [
+              {
+                "star_id": "demo-music",
+                "title": "听一首陌生风格的器乐曲",
+                "category": "音乐",
+                "tags": [
+                  "音乐"
+                ],
+                "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+                "original_text": "公开合成演示兴趣：听一首陌生风格的器乐曲，不是科学资料。",
+                "interest_reason": "",
+                "estimated_minutes": 8,
+                "estimated_budget": 0,
+                "status": "collected",
+                "source_kind": "interest_archive_unverified"
+              }
+            ],
+            "selected_context": [],
+            "model_requests": 2,
+            "tool_executions": 2,
+            "tool_results": [
+              {
+                "name": "search_stars",
+                "rows": [
+                  {
+                    "star_id": "demo-music",
+                    "title": "听一首陌生风格的器乐曲",
+                    "category": "音乐",
+                    "tags": [
+                      "音乐"
+                    ],
+                    "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+                    "original_text": "公开合成演示兴趣：听一首陌生风格的器乐曲，不是科学资料。",
+                    "interest_reason": "",
+                    "estimated_minutes": 8,
+                    "estimated_budget": 0,
+                    "status": "collected",
+                    "source_kind": "interest_archive_unverified",
+                    "retrieval_mode": "hybrid",
+                    "semantic_score": 0.8996446212741577,
+                    "match_basis": [
+                      "乐曲",
+                      "器乐",
+                      "本地多语言语义相似"
+                    ],
+                    "fallback_reason": null,
+                    "personalization_adjustment": 0
+                  }
+                ]
+              },
+              {
+                "name": "get_star_details",
+                "rows": [
+                  {
+                    "star_id": "demo-music",
+                    "title": "听一首陌生风格的器乐曲",
+                    "category": "音乐",
+                    "tags": [
+                      "音乐"
+                    ],
+                    "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+                    "original_text": "公开合成演示兴趣：听一首陌生风格的器乐曲，不是科学资料。",
+                    "interest_reason": "",
+                    "estimated_minutes": 8,
+                    "estimated_budget": 0,
+                    "status": "collected",
+                    "source_kind": "interest_archive_unverified"
+                  }
+                ]
+              }
+            ],
+            "next_action": "stop",
+            "final": null,
+            "safe_error": "tool_not_available_in_stage",
+            "stop_reason": "tool_not_available_in_stage",
+            "usage": {
+              "input_tokens": 3177,
+              "output_tokens": 392,
+              "total_tokens": 3569
+            },
+            "mode": "live",
+            "explicit_preferences": {
+              "categories": [],
+              "min_minutes": 1,
+              "max_minutes": 30,
+              "max_budget": null,
+              "energy_level": null,
+              "constraints": []
+            },
+            "request_limit": 5
+          },
+          "external_sources": [],
+          "citations": [],
+          "learning_card": null,
+          "search_usage": {
+            "searches": 0,
+            "extracts": 0,
+            "credits": 0
+          }
+        },
+        "elapsed_ms": 9322,
+        "error_type": "tool_not_available_in_stage",
+        "summary": "tool_not_available_in_stage",
+        "decisions": {}
+      },
+      "browser": {
+        "errors": [],
+        "checks": [
+          {
+            "width": 1440,
+            "overflow": false,
+            "typography": []
+          },
+          {
+            "width": 390,
+            "overflow": false,
+            "typography": []
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "B",
+      "http_status": 201,
+      "result": {
+        "run_id": "31dc321e-2607-4791-8777-c40b9e98141c",
+        "request_key": "209ae1d2-136b-41ea-9645-2df0ebfb761f",
+        "request_hash": "b78c3001e297209afea53502212f4c6f43b0b25ac61c201efc73128da203cbfe",
+        "request_type": "autonomous",
+        "status": "failed",
+        "started_at": "2026-12-03T13:51:00.688279+00:00",
+        "ended_at": "2026-12-03T13:51:18.802431+00:00",
+        "model_name": "qwen3.8-flash",
+        "mode": "live",
+        "events": [
+          {
+            "kind": "tool",
+            "name": "browse_stars",
+            "arguments": {
+              "limit": 8
+            },
+            "result": [
+              {
+                "star_id": "demo-drawing",
+                "title": "画一张窗边的云",
+                "category": "创作",
+                "tags": [
+                  "创作"
+                ],
+                "text": "合成用户希望探索：画一张窗边的云",
+                "original_text": "公开合成演示兴趣：画一张窗边的云，不是科学资料。",
+                "interest_reason": "",
+                "estimated_minutes": 5,
+                "estimated_budget": 0,
+                "status": "exploring",
+                "source_kind": "interest_archive_unverified"
+              },
+              {
+                "star_id": "demo-music",
+                "title": "听一首陌生风格的器乐曲",
+                "category": "音乐",
+                "tags": [
+                  "音乐"
+                ],
+                "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+                "original_text": "公开合成演示兴趣：听一首陌生风格的器乐曲，不是科学资料。",
+                "interest_reason": "",
+                "estimated_minutes": 8,
+                "estimated_budget": 0,
+                "status": "collected",
+                "source_kind": "interest_archive_unverified"
+              },
+              {
+                "star_id": "demo-ocean",
+                "title": "海洋微光：想知道发光的用途",
+                "category": "自然",
+                "tags": [
+                  "自然"
+                ],
+                "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+                "original_text": "公开合成演示兴趣：海洋微光：想知道发光的用途，不是科学资料。",
+                "interest_reason": "",
+                "estimated_minutes": 10,
+                "estimated_budget": 0,
+                "status": "collected",
+                "source_kind": "interest_archive_unverified"
+              }
+            ],
+            "status": "succeeded",
+            "elapsed_ms": 2
+          },
+          {
+            "kind": "node",
+            "name": "prepare_inspiration",
+            "status": "succeeded",
+            "elapsed_ms": 2
+          },
+          {
+            "kind": "model",
+            "name": "qwen_request",
+            "status": "succeeded",
+            "usage": {
+              "input_tokens": 1225,
+              "output_tokens": 174,
+              "total_tokens": 1399
+            },
+            "elapsed_ms": 3140
+          },
+          {
+            "kind": "decision",
+            "name": "recommend_inspiration",
+            "status": "succeeded",
+            "arguments": {
+              "title": "把窗边的云拆成三层形状来画",
+              "reason": "你的档案里已有“画一张窗边的云”这个创作方向；与其只描轮廓，不如先观察云的厚薄分层，再决定哪层留白、哪层压暗，让同一张画有更明确的空间感。",
+              "next_direction": "选一种媒介试画亮层与暗层，或先了解积云边缘为什么常显得发亮",
+              "star_id": "demo-drawing",
+              "requested_direction": "creative",
+              "explicit_request_quote": "请从我的兴趣档案选一个有意思的探索方向。"
+            },
+            "usage": {
+              "input_tokens": 1225,
+              "output_tokens": 174,
+              "total_tokens": 1399,
+              "input_token_details": {
+                "cache_read": 0
+              },
+              "output_token_details": {}
+            }
+          },
+          {
+            "kind": "node",
+            "name": "decide",
+            "status": "succeeded",
+            "elapsed_ms": 3169
+          },
+          {
+            "kind": "tool",
+            "name": "get_star_details",
+            "arguments": {
+              "star_id": "demo-drawing"
+            },
+            "result": [
+              {
+                "star_id": "demo-drawing",
+                "title": "画一张窗边的云",
+                "category": "创作",
+                "tags": [
+                  "创作"
+                ],
+                "text": "合成用户希望探索：画一张窗边的云",
+                "original_text": "公开合成演示兴趣：画一张窗边的云，不是科学资料。",
+                "interest_reason": "",
+                "estimated_minutes": 5,
+                "estimated_budget": 0,
+                "status": "exploring",
+                "source_kind": "interest_archive_unverified"
+              }
+            ],
+            "status": "succeeded",
+            "elapsed_ms": 5
+          },
+          {
+            "kind": "node",
+            "name": "execute_tool",
+            "status": "succeeded",
+            "elapsed_ms": 5
+          },
+          {
+            "kind": "model",
+            "name": "qwen_request",
+            "status": "succeeded",
+            "usage": {
+              "input_tokens": 2734,
+              "output_tokens": 41,
+              "total_tokens": 2775
+            },
+            "elapsed_ms": 1353
+          },
+          {
+            "kind": "decision",
+            "name": "get_star_details",
+            "stage": "exploration",
+            "request_number": 2,
+            "context_characters": 7023,
+            "tool_schema_count": 1,
+            "allowed_action_count": 5,
+            "status": "succeeded",
+            "elapsed_ms": 1376,
+            "arguments": {
+              "star_id": "demo-ocean"
+            },
+            "model_tool_name": "choose_next_action",
+            "usage": {
+              "input_tokens": 2734,
+              "output_tokens": 41,
+              "total_tokens": 2775
+            }
+          },
+          {
+            "kind": "node",
+            "name": "decide",
+            "status": "succeeded",
+            "elapsed_ms": 1381
+          },
+          {
+            "kind": "tool",
+            "name": "get_star_details",
+            "arguments": {
+              "star_id": "demo-ocean"
+            },
+            "result": [
+              {
+                "star_id": "demo-ocean",
+                "title": "海洋微光：想知道发光的用途",
+                "category": "自然",
+                "tags": [
+                  "自然"
+                ],
+                "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+                "original_text": "公开合成演示兴趣：海洋微光：想知道发光的用途，不是科学资料。",
+                "interest_reason": "",
+                "estimated_minutes": 10,
+                "estimated_budget": 0,
+                "status": "collected",
+                "source_kind": "interest_archive_unverified"
+              }
+            ],
+            "status": "succeeded",
+            "elapsed_ms": 5
+          },
+          {
+            "kind": "node",
+            "name": "execute_tool",
+            "status": "succeeded",
+            "elapsed_ms": 5
+          },
+          {
+            "kind": "model",
+            "name": "qwen_request",
+            "status": "succeeded",
+            "usage": {
+              "input_tokens": 2922,
+              "output_tokens": 815,
+              "total_tokens": 3737
+            },
+            "elapsed_ms": 13479
+          },
+          {
+            "kind": "decision",
+            "name": "finish_activity",
+            "status": "failed",
+            "elapsed_ms": 13508,
+            "validation_errors": [
+              {
+                "path": [],
+                "type": "value_error"
+              }
+            ],
+            "argument_type": "dict"
+          },
+          {
+            "kind": "node",
+            "name": "decide",
+            "status": "failed",
+            "elapsed_ms": 13515
+          },
+          {
+            "kind": "node",
+            "name": "stop",
+            "status": "succeeded",
+            "elapsed_ms": 0
+          }
+        ],
+        "state": {
+          "request": {
+            "exploration_mode": "inspiration",
+            "request_type": "explore",
+            "text": "请从我的兴趣档案选一个有意思的探索方向。",
+            "available_minutes": null,
+            "budget": null,
+            "energy_level": null,
+            "source_type": "paste",
+            "source_reference": null
+          },
+          "model_requests": 3,
+          "request_limit": 4,
+          "usage": {
+            "input_tokens": 6881,
+            "output_tokens": 1030,
+            "total_tokens": 7911
+          },
+          "autonomous": {
+            "goal": {
+              "exploration_mode": "inspiration",
+              "text": "请从我的兴趣档案选一个有意思的探索方向。",
+              "available_minutes": null,
+              "budget": null,
+              "exploration_direction": "creative"
+            },
+            "constraints": {
+              "available_minutes": 30,
+              "min_minutes": 1,
+              "energy_level": null,
+              "unverified_constraints": [],
+              "budget": null
+            },
+            "evidence": [
+              {
+                "star_id": "demo-drawing",
+                "title": "画一张窗边的云",
+                "category": "创作",
+                "tags": [
+                  "创作"
+                ],
+                "text": "合成用户希望探索：画一张窗边的云",
+                "original_text": "公开合成演示兴趣：画一张窗边的云，不是科学资料。",
+                "interest_reason": "",
+                "estimated_minutes": 5,
+                "estimated_budget": 0,
+                "status": "exploring",
+                "source_kind": "interest_archive_unverified"
+              },
+              {
+                "star_id": "demo-music",
+                "title": "听一首陌生风格的器乐曲",
+                "category": "音乐",
+                "tags": [
+                  "音乐"
+                ],
+                "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+                "original_text": "公开合成演示兴趣：听一首陌生风格的器乐曲，不是科学资料。",
+                "interest_reason": "",
+                "estimated_minutes": 8,
+                "estimated_budget": 0,
+                "status": "collected",
+                "source_kind": "interest_archive_unverified"
+              },
+              {
+                "star_id": "demo-ocean",
+                "title": "海洋微光：想知道发光的用途",
+                "category": "自然",
+                "tags": [
+                  "自然"
+                ],
+                "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+                "original_text": "公开合成演示兴趣：海洋微光：想知道发光的用途，不是科学资料。",
+                "interest_reason": "",
+                "estimated_minutes": 10,
+                "estimated_budget": 0,
+                "status": "collected",
+                "source_kind": "interest_archive_unverified"
+              }
+            ],
+            "selected_context": [],
+            "model_requests": 3,
+            "tool_executions": 3,
+            "tool_results": [
+              {
+                "name": "browse_stars",
+                "rows": [
+                  {
+                    "star_id": "demo-drawing",
+                    "title": "画一张窗边的云",
+                    "category": "创作",
+                    "tags": [
+                      "创作"
+                    ],
+                    "text": "合成用户希望探索：画一张窗边的云",
+                    "original_text": "公开合成演示兴趣：画一张窗边的云，不是科学资料。",
+                    "interest_reason": "",
+                    "estimated_minutes": 5,
+                    "estimated_budget": 0,
+                    "status": "exploring",
+                    "source_kind": "interest_archive_unverified"
+                  },
+                  {
+                    "star_id": "demo-music",
+                    "title": "听一首陌生风格的器乐曲",
+                    "category": "音乐",
+                    "tags": [
+                      "音乐"
+                    ],
+                    "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+                    "original_text": "公开合成演示兴趣：听一首陌生风格的器乐曲，不是科学资料。",
+                    "interest_reason": "",
+                    "estimated_minutes": 8,
+                    "estimated_budget": 0,
+                    "status": "collected",
+                    "source_kind": "interest_archive_unverified"
+                  },
+                  {
+                    "star_id": "demo-ocean",
+                    "title": "海洋微光：想知道发光的用途",
+                    "category": "自然",
+                    "tags": [
+                      "自然"
+                    ],
+                    "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+                    "original_text": "公开合成演示兴趣：海洋微光：想知道发光的用途，不是科学资料。",
+                    "interest_reason": "",
+                    "estimated_minutes": 10,
+                    "estimated_budget": 0,
+                    "status": "collected",
+                    "source_kind": "interest_archive_unverified"
+                  }
+                ]
+              },
+              {
+                "name": "get_star_details",
+                "rows": [
+                  {
+                    "star_id": "demo-drawing",
+                    "title": "画一张窗边的云",
+                    "category": "创作",
+                    "tags": [
+                      "创作"
+                    ],
+                    "text": "合成用户希望探索：画一张窗边的云",
+                    "original_text": "公开合成演示兴趣：画一张窗边的云，不是科学资料。",
+                    "interest_reason": "",
+                    "estimated_minutes": 5,
+                    "estimated_budget": 0,
+                    "status": "exploring",
+                    "source_kind": "interest_archive_unverified"
+                  }
+                ]
+              },
+              {
+                "name": "get_star_details",
+                "rows": [
+                  {
+                    "star_id": "demo-ocean",
+                    "title": "海洋微光：想知道发光的用途",
+                    "category": "自然",
+                    "tags": [
+                      "自然"
+                    ],
+                    "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+                    "original_text": "公开合成演示兴趣：海洋微光：想知道发光的用途，不是科学资料。",
+                    "interest_reason": "",
+                    "estimated_minutes": 10,
+                    "estimated_budget": 0,
+                    "status": "collected",
+                    "source_kind": "interest_archive_unverified"
+                  }
+                ]
+              }
+            ],
+            "next_action": "stop",
+            "final": null,
+            "safe_error": "invalid_arguments",
+            "stop_reason": "invalid_arguments",
+            "usage": {
+              "input_tokens": 6881,
+              "output_tokens": 1030,
+              "total_tokens": 7911
+            },
+            "mode": "live",
+            "explicit_preferences": {
+              "categories": [],
+              "min_minutes": 1,
+              "max_minutes": 30,
+              "max_budget": null,
+              "energy_level": null,
+              "constraints": []
+            },
+            "request_limit": 4
+          },
+          "external_sources": [],
+          "citations": [],
+          "learning_card": null,
+          "search_usage": {
+            "searches": 0,
+            "extracts": 0,
+            "credits": 0
+          }
+        },
+        "elapsed_ms": 18112,
+        "error_type": "invalid_arguments",
+        "summary": "invalid_arguments",
+        "decisions": {}
+      },
+      "browser": {
+        "errors": [],
+        "checks": [
+          {
+            "width": 1440,
+            "overflow": false,
+            "typography": []
+          },
+          {
+            "width": 390,
+            "overflow": false,
+            "typography": []
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "B2",
+      "http_status": 201,
+      "result": {
+        "run_id": "eb81959e-9459-4fa6-b85c-886bf4ba12d0",
+        "request_key": "27579045-82f9-427c-9156-d7b2c61fac03",
+        "request_hash": "b78c3001e297209afea53502212f4c6f43b0b25ac61c201efc73128da203cbfe",
+        "request_type": "autonomous",
+        "status": "succeeded",
+        "started_at": "2026-12-03T13:53:48.649772+00:00",
+        "ended_at": "2026-12-03T13:53:54.314037+00:00",
+        "model_name": "qwen3.8-flash",
+        "mode": "live",
+        "events": [
+          {
+            "kind": "tool",
+            "name": "browse_stars",
+            "arguments": {
+              "limit": 8
+            },
+            "result": [
+              {
+                "star_id": "demo-drawing",
+                "title": "画一张窗边的云",
+                "category": "创作",
+                "tags": [
+                  "创作"
+                ],
+                "text": "合成用户希望探索：画一张窗边的云",
+                "original_text": "公开合成演示兴趣：画一张窗边的云，不是科学资料。",
+                "interest_reason": "",
+                "estimated_minutes": 5,
+                "estimated_budget": 0,
+                "status": "exploring",
+                "source_kind": "interest_archive_unverified"
+              },
+              {
+                "star_id": "demo-music",
+                "title": "听一首陌生风格的器乐曲",
+                "category": "音乐",
+                "tags": [
+                  "音乐"
+                ],
+                "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+                "original_text": "公开合成演示兴趣：听一首陌生风格的器乐曲，不是科学资料。",
+                "interest_reason": "",
+                "estimated_minutes": 8,
+                "estimated_budget": 0,
+                "status": "collected",
+                "source_kind": "interest_archive_unverified"
+              },
+              {
+                "star_id": "demo-ocean",
+                "title": "海洋微光：想知道发光的用途",
+                "category": "自然",
+                "tags": [
+                  "自然"
+                ],
+                "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+                "original_text": "公开合成演示兴趣：海洋微光：想知道发光的用途，不是科学资料。",
+                "interest_reason": "",
+                "estimated_minutes": 10,
+                "estimated_budget": 0,
+                "status": "collected",
+                "source_kind": "interest_archive_unverified"
+              }
+            ],
+            "status": "succeeded",
+            "elapsed_ms": 3
+          },
+          {
+            "kind": "node",
+            "name": "prepare_inspiration",
+            "status": "succeeded",
+            "elapsed_ms": 4
+          },
+          {
+            "kind": "model",
+            "name": "qwen_request",
+            "status": "succeeded",
+            "usage": {
+              "input_tokens": 1108,
+              "output_tokens": 185,
+              "total_tokens": 1293
+            },
+            "elapsed_ms": 5566
+          },
+          {
+            "kind": "decision",
+            "name": "recommend_inspiration",
+            "status": "succeeded",
+            "arguments": {
+              "title": "把窗边的云画成\"正在变化的一刻\"，而不是\"云的样子\"",
+              "reason": "你档案里\"画一张窗边的云\"还在探索中，说明这件事已经起了头但没找到抓手。更有意思的切入点是放弃描摹云的形状，转而记录边缘的虚实与明暗如何流动——同一扇窗、不同时间会给出完全不同的画面，这让一次五分钟的小练习变成可以反复回去的观察线索。",
+              "next_direction": "待了解：柔边与硬边在素描或水彩里分别怎么做到；以及同一主题连续画三五张速写时，可以比较哪些变量（光线方向、停留时长、笔触速度）。",
+              "star_id": "demo-drawing"
+            },
+            "usage": {
+              "input_tokens": 1108,
+              "output_tokens": 185,
+              "total_tokens": 1293,
+              "input_token_details": {
+                "cache_read": 0
+              },
+              "output_token_details": {}
+            }
+          },
+          {
+            "kind": "node",
+            "name": "decide",
+            "status": "succeeded",
+            "elapsed_ms": 5604
+          },
+          {
+            "kind": "node",
+            "name": "finalize",
+            "status": "succeeded",
+            "elapsed_ms": 4
+          }
+        ],
+        "state": {
+          "request": {
+            "exploration_mode": "inspiration",
+            "request_type": "explore",
+            "text": "请从我的兴趣档案选一个有意思的探索方向。",
+            "available_minutes": null,
+            "budget": null,
+            "energy_level": null,
+            "source_type": "paste",
+            "source_reference": null
+          },
+          "model_requests": 1,
+          "request_limit": 1,
+          "usage": {
+            "input_tokens": 1108,
+            "output_tokens": 185,
+            "total_tokens": 1293
+          },
+          "autonomous": {
+            "goal": {
+              "exploration_mode": "inspiration",
+              "text": "请从我的兴趣档案选一个有意思的探索方向。",
+              "available_minutes": null,
+              "budget": null
+            },
+            "constraints": {
+              "available_minutes": 30,
+              "min_minutes": 1,
+              "energy_level": null,
+              "unverified_constraints": [],
+              "budget": null
+            },
+            "evidence": [
+              {
+                "star_id": "demo-drawing",
+                "title": "画一张窗边的云",
+                "category": "创作",
+                "tags": [
+                  "创作"
+                ],
+                "text": "合成用户希望探索：画一张窗边的云",
+                "original_text": "公开合成演示兴趣：画一张窗边的云，不是科学资料。",
+                "interest_reason": "",
+                "estimated_minutes": 5,
+                "estimated_budget": 0,
+                "status": "exploring",
+                "source_kind": "interest_archive_unverified"
+              },
+              {
+                "star_id": "demo-music",
+                "title": "听一首陌生风格的器乐曲",
+                "category": "音乐",
+                "tags": [
+                  "音乐"
+                ],
+                "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+                "original_text": "公开合成演示兴趣：听一首陌生风格的器乐曲，不是科学资料。",
+                "interest_reason": "",
+                "estimated_minutes": 8,
+                "estimated_budget": 0,
+                "status": "collected",
+                "source_kind": "interest_archive_unverified"
+              },
+              {
+                "star_id": "demo-ocean",
+                "title": "海洋微光：想知道发光的用途",
+                "category": "自然",
+                "tags": [
+                  "自然"
+                ],
+                "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+                "original_text": "公开合成演示兴趣：海洋微光：想知道发光的用途，不是科学资料。",
+                "interest_reason": "",
+                "estimated_minutes": 10,
+                "estimated_budget": 0,
+                "status": "collected",
+                "source_kind": "interest_archive_unverified"
+              }
+            ],
+            "selected_context": [],
+            "model_requests": 1,
+            "tool_executions": 1,
+            "tool_results": [
+              {
+                "name": "browse_stars",
+                "rows": [
+                  {
+                    "star_id": "demo-drawing",
+                    "title": "画一张窗边的云",
+                    "category": "创作",
+                    "tags": [
+                      "创作"
+                    ],
+                    "text": "合成用户希望探索：画一张窗边的云",
+                    "original_text": "公开合成演示兴趣：画一张窗边的云，不是科学资料。",
+                    "interest_reason": "",
+                    "estimated_minutes": 5,
+                    "estimated_budget": 0,
+                    "status": "exploring",
+                    "source_kind": "interest_archive_unverified"
+                  },
+                  {
+                    "star_id": "demo-music",
+                    "title": "听一首陌生风格的器乐曲",
+                    "category": "音乐",
+                    "tags": [
+                      "音乐"
+                    ],
+                    "text": "合成用户希望探索：听一首陌生风格的器乐曲",
+                    "original_text": "公开合成演示兴趣：听一首陌生风格的器乐曲，不是科学资料。",
+                    "interest_reason": "",
+                    "estimated_minutes": 8,
+                    "estimated_budget": 0,
+                    "status": "collected",
+                    "source_kind": "interest_archive_unverified"
+                  },
+                  {
+                    "star_id": "demo-ocean",
+                    "title": "海洋微光：想知道发光的用途",
+                    "category": "自然",
+                    "tags": [
+                      "自然"
+                    ],
+                    "text": "合成用户希望探索：海洋微光：想知道发光的用途",
+                    "original_text": "公开合成演示兴趣：海洋微光：想知道发光的用途，不是科学资料。",
+                    "interest_reason": "",
+                    "estimated_minutes": 10,
+                    "estimated_budget": 0,
+                    "status": "collected",
+                    "source_kind": "interest_archive_unverified"
+                  }
+                ]
+              }
+            ],
+            "next_action": "finalize",
+            "final": {
+              "direction": "把窗边的云画成\"正在变化的一刻\"，而不是\"云的样子\"\n\n你档案里\"画一张窗边的云\"还在探索中，说明这件事已经起了头但没找到抓手。更有意思的切入点是放弃描摹云的形状，转而记录边缘的虚实与明暗如何流动——同一扇窗、不同时间会给出完全不同的画面，这让一次五分钟的小练习变成可以反复回去的观察线索。\n\n待了解：柔边与硬边在素描或水彩里分别怎么做到；以及同一主题连续画三五张速写时，可以比较哪些变量（光线方向、停留时长、笔触速度）。",
+              "star_ids": [
+                "demo-drawing"
+              ]
+            },
+            "safe_error": null,
+            "stop_reason": "completed",
+            "usage": {
+              "input_tokens": 1108,
+              "output_tokens": 185,
+              "total_tokens": 1293
+            },
+            "mode": "live",
+            "explicit_preferences": {
+              "categories": [],
+              "min_minutes": 1,
+              "max_minutes": 30,
+              "max_budget": null,
+              "energy_level": null,
+              "constraints": []
+            },
+            "request_limit": 1
+          },
+          "external_sources": [],
+          "citations": [],
+          "learning_card": null,
+          "search_usage": {
+            "searches": 0,
+            "extracts": 0,
+            "credits": 0
+          }
+        },
+        "elapsed_ms": 5648,
+        "error_type": null,
+        "summary": "completed",
+        "decisions": {}
+      },
+      "browser": {
+        "errors": [],
+        "checks": [
+          {
+            "width": 1440,
+            "overflow": false,
+            "typography": [
+              {
+                "tag": "H3",
+                "text": "把窗边的云画成\"正在变化的一刻\"，而不是\"云的样子\"",
+                "size": "23px",
+                "color": "rgb(57, 49, 79)",
+                "lineHeight": "32.2px"
+              },
+              {
+                "tag": "P",
+                "text": "你档案里\"画一张窗边的云\"还在探索中，说明这件事已经起了头但没找到抓手。更有意思的切入点是放弃描摹云的形状，转而记录边缘的虚实与明暗如何流动——同一扇窗、不同时",
+                "size": "16px",
+                "color": "rgb(57, 49, 79)",
+                "lineHeight": "28.8px"
+              },
+              {
+                "tag": "P",
+                "text": "待了解：柔边与硬边在素描或水彩里分别怎么做到；以及同一主题连续画三五张速写时，可以比较哪些变量（光线方向、停留时长、笔触速度）。",
+                "size": "16px",
+                "color": "rgb(57, 49, 79)",
+                "lineHeight": "28.8px"
+              },
+              {
+                "tag": "H4",
+                "text": "画一张窗边的云",
+                "size": "13px",
+                "color": "rgb(57, 49, 79)",
+                "lineHeight": "19.5px"
+              },
+              {
+                "tag": "P",
+                "text": "关联档案",
+                "size": "13px",
+                "color": "rgb(97, 88, 112)",
+                "lineHeight": "22.75px"
+              },
+              {
+                "tag": "BUTTON",
+                "text": "查看这颗星星",
+                "size": "14px",
+                "color": "rgb(64, 52, 81)",
+                "lineHeight": "25.2px"
+              },
+              {
+                "tag": "BUTTON",
+                "text": "继续探索",
+                "size": "14px",
+                "color": "rgb(64, 52, 81)",
+                "lineHeight": "25.2px"
+              },
+              {
+                "tag": "BUTTON",
+                "text": "暂时放下",
+                "size": "14px",
+                "color": "rgb(64, 52, 81)",
+                "lineHeight": "25.2px"
+              },
+              {
+                "tag": "P",
+                "text": "继续探索会预填问题；主动点击开始才消耗模型额度。",
+                "size": "13px",
+                "color": "rgb(97, 88, 112)",
+                "lineHeight": "22.75px"
+              }
+            ]
+          },
+          {
+            "width": 390,
+            "overflow": false,
+            "typography": [
+              {
+                "tag": "H3",
+                "text": "把窗边的云画成\"正在变化的一刻\"，而不是\"云的样子\"",
+                "size": "23px",
+                "color": "rgb(57, 49, 79)",
+                "lineHeight": "32.2px"
+              },
+              {
+                "tag": "P",
+                "text": "你档案里\"画一张窗边的云\"还在探索中，说明这件事已经起了头但没找到抓手。更有意思的切入点是放弃描摹云的形状，转而记录边缘的虚实与明暗如何流动——同一扇窗、不同时",
+                "size": "16px",
+                "color": "rgb(57, 49, 79)",
+                "lineHeight": "28.8px"
+              },
+              {
+                "tag": "P",
+                "text": "待了解：柔边与硬边在素描或水彩里分别怎么做到；以及同一主题连续画三五张速写时，可以比较哪些变量（光线方向、停留时长、笔触速度）。",
+                "size": "16px",
+                "color": "rgb(57, 49, 79)",
+                "lineHeight": "28.8px"
+              },
+              {
+                "tag": "H4",
+                "text": "画一张窗边的云",
+                "size": "13px",
+                "color": "rgb(57, 49, 79)",
+                "lineHeight": "19.5px"
+              },
+              {
+                "tag": "P",
+                "text": "关联档案",
+                "size": "13px",
+                "color": "rgb(97, 88, 112)",
+                "lineHeight": "22.75px"
+              },
+              {
+                "tag": "BUTTON",
+                "text": "查看这颗星星",
+                "size": "14px",
+                "color": "rgb(64, 52, 81)",
+                "lineHeight": "25.2px"
+              },
+              {
+                "tag": "BUTTON",
+                "text": "继续探索",
+                "size": "14px",
+                "color": "rgb(64, 52, 81)",
+                "lineHeight": "25.2px"
+              },
+              {
+                "tag": "BUTTON",
+                "text": "暂时放下",
+                "size": "14px",
+                "color": "rgb(64, 52, 81)",
+                "lineHeight": "25.2px"
+              },
+              {
+                "tag": "P",
+                "text": "继续探索会预填问题；主动点击开始才消耗模型额度。",
+                "size": "13px",
+                "color": "rgb(97, 88, 112)",
+                "lineHeight": "22.75px"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "health": {
+    "status": "ok",
+    "mock_mode": false,
+    "version": "0.1.0",
+    "autonomous_mode": "live",
+    "unified_live": true,
+    "request_limit": 5,
+    "tavily_budget": {
+      "requests": 0,
+      "credits_reserved_or_actual": 0,
+      "max_requests": 2,
+      "max_credits": 4,
+      "stopped": false
+    },
+    "web_search_available": true,
+    "historical_evidence": false,
+    "live_budget": {
+      "runs": 1,
+      "requests": 1,
+      "max_runs": 20,
+      "max_requests": 20,
+      "resets_on_restart": true,
+      "development_batch": {
+        "limit": 6,
+        "token_limit": 15000,
+        "requests": 6,
+        "remaining": 0,
+        "input_tokens": 11166,
+        "output_tokens": 1607,
+        "total_tokens": 12773,
+        "unknown_usage_requests": 0,
+        "resets_on_restart": false
+      }
+    }
+  }
+}

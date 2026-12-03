@@ -18,7 +18,9 @@ def test_knowledge_contract_is_small_and_forced():
     assert set(schema["properties"]) == {"answer", "citations", "follow_up_question", "uncertainties"}
 
 
-def test_archive_inspiration_last_slot_uses_matching_interest_contract(db, star):
+@pytest.mark.parametrize("theme", ["深海", "请从我的兴趣档案选一个有意思的探索方向。"])
+@pytest.mark.parametrize("malformed", [False, True])
+def test_archive_inspiration_one_request_and_explicit_fallback(db, star, theme, malformed):
     from test_autonomous import FakeSDK
     from app.models import Star
 
@@ -27,31 +29,50 @@ def test_archive_inspiration_last_slot_uses_matching_interest_contract(db, star)
     observed.estimated_budget = 0
     observed.energy_level = "low"
     db.commit()
-
-    sdk = FakeSDK(
-        [
-            call("search_stars", {"query": star["title"]}),
-            call(
-                "submit_exploration_result",
-                {"direction": "从收藏中的好奇心出发，想先了解哪一点？", "star_ids": [star["id"]]},
-                "2",
-            ),
-        ]
+    reply = call(
+        "recommend_inspiration",
+        {
+            "title": "发光的视觉语言",
+            "reason": "从收藏里的微光延伸到光的表现方式",
+            "next_direction": "可以进一步了解相关艺术技法",
+            "star_id": star["id"],
+        },
     )
+    if malformed:
+        reply = call("recommend_inspiration", {"title": "缺字段", "star_id": "invented"})
+    sdk = FakeSDK([reply])
     run = SimpleNamespace(events=[], state={})
     result = autonomous.AutonomousExplorer(
         db,
         run,
         sdk,
         product=True,
-        max_requests=2,
+        max_requests=1,
         provider=SimpleNamespace(searches=0, extracts=0, credits=0, remaining_searches=0),
-    ).execute(autonomous.ExploreGoal(text="寻找切入点", exploration_mode="inspiration"))
-    assert result["stop_reason"] == "completed", json.dumps(run.events, ensure_ascii=False)
-    control = autonomous.request_control(sdk.contexts[-1])
-    assert control["allowed_tools"] == ["finish_exploration", "ask_clarification"]
-    schema = phase_contracts(True, control["allowed_tools"])["final"]["tools"][0]["function"]["parameters"]
-    assert "direction" in schema["properties"] and "activity" not in schema["properties"]
+    ).execute(autonomous.ExploreGoal(text=theme, exploration_mode="inspiration"))
+    assert result["stop_reason"] == "completed", run.events
+    assert result["model_requests"] == 1
+    assert result["final"]["star_ids"] == [star["id"]]
+    assert ("程序降级" in result["final"]["direction"]) == malformed
+    assert autonomous.request_control(sdk.contexts[0])["allowed_tools"] == ["recommend_inspiration"]
+    assert [e["name"] for e in run.events if e["kind"] == "tool"] == [
+        "browse_stars" if theme.startswith("请从") else "search_stars"
+    ]
+
+
+def test_inspiration_empty_archive_has_no_model_request(db):
+    from test_autonomous import FakeSDK
+
+    sdk = FakeSDK([])
+    result = autonomous.AutonomousExplorer(
+        db,
+        SimpleNamespace(events=[], state={}),
+        sdk,
+        product=True,
+        provider=SimpleNamespace(searches=0, extracts=0, credits=0, remaining_searches=0),
+    ).execute(autonomous.ExploreGoal(text="版画", exploration_mode="inspiration"))
+    assert result["model_requests"] == 0 and result["stop_reason"] == "clarification_required"
+    assert not sdk.contexts
 
 
 def test_flat_knowledge_rejects_historical_extra_take():
@@ -363,3 +384,38 @@ def test_installed_sdk_sends_bound_action_schema(monkeypatch):
     assert "star_ids" in branches["finish_exploration"]["required"]
     assert bodies[0]["parallel_tool_calls"] is False
     assert result.tool_calls[0]["args"]["action"] == "search_stars"
+
+
+def test_inspiration_handoff_preserves_explicit_knowledge_intent(db, star):
+    from test_autonomous import FakeSDK
+
+    sdk = FakeSDK([call("ask_clarification", {"question": "请提供可靠材料"})])
+    result = autonomous.AutonomousExplorer(
+        db,
+        SimpleNamespace(events=[], state={}),
+        sdk,
+        product=True,
+        provider=SimpleNamespace(searches=0, extracts=0, credits=0, remaining_searches=0),
+    ).execute(autonomous.ExploreGoal(text="深海为什么会发光？", exploration_mode="inspiration"))
+    assert result["goal"]["exploration_direction"] == "knowledge"
+    assert result["model_requests"] == 1
+    assert "finish_exploration" not in autonomous.request_control(sdk.contexts[-1])["allowed_tools"]
+
+
+def test_inspiration_filters_activity_over_current_time(db, star):
+    from test_autonomous import FakeSDK
+    from app.models import Star
+
+    row = db.get(Star, star["id"])
+    row.estimated_minutes = 120
+    db.commit()
+    sdk = FakeSDK([])
+    result = autonomous.AutonomousExplorer(
+        db,
+        SimpleNamespace(events=[], state={}),
+        sdk,
+        product=True,
+        provider=SimpleNamespace(searches=0, extracts=0, credits=0, remaining_searches=0),
+    ).execute(autonomous.ExploreGoal(text="深海", exploration_mode="inspiration", available_minutes=30))
+    assert result["model_requests"] == 0
+    assert not result["evidence"]

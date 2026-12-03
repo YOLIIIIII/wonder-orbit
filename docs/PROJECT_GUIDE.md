@@ -815,3 +815,9 @@ PhaseDecisionClient按RUN_CONTROL绑定必要工具：初始无来源不发送�
 ## 2026-12-03 稳定性入口与末槽
 [explore_demo.py](../scripts/explore_demo.py)新增--mode stability（8043/5196，--web启动前端），固定session-stability-20261203隔离库及同名持久账本，8请求/Run5/20000Token停止线、Tavily2/4，旧candidate8042/5195保持。启动不调用模型。
 autonomous.py实际动作契约为action/arguments绑定oneOf；KnowledgeAnswer扁平生成后服务器组装知识业务DTO并校验已读片段。inspiration无明确方向且已有档案证据/无外部来源的最后槽使用兴趣终态，前序仍可自主知识/创意。App主要结果已有learning_card/proposals/activity/creative_response时隐藏重复方向卡；类型补activity，审批流程不变。详见[本轮交付](CORE_EXPLORATION_DELIVERY.md)。
+
+## 2026-12-03 内容价值批调用链（覆盖此前普通灵感末槽策略）
+`autonomous.py`在现有LangGraph增加prepare_inspiration：仅当前用户明确解释/创作/动手语言或显式方向进入既有Agent；普通inspiration有主题经ToolRegistry真实混合检索、无主题浏览，程序沿用eligible筛约束。零匹配零模型；非空由InspirationAnswer专用原生工具一次选择标题/理由/延伸/真实ID，普通灵感无联网或知识终态权限。结构失败只可显式程序档案推荐降级，finalize重新核验真实ID/归档/约束；无自动重试或写入。自然语言路由是有限规则，不能宣称通用意图理解。
+`rag.py`保留扁平KnowledgeAnswer，仅answer字段描述加强逐段来源对应；没有额外核查模型或Schema放宽。App.tsx/styles.css以exploration-result复用主要知识/灵感/创意/活动与历史正文；关联Star仅辅助标题，不再重复整段描述。
+`explore_demo.py --mode content`固定8044/5197及session-content-20261203，独立Qwen6/Run5/15000Token停线、Tavily2/4持久账本；--web启动前端。普通Live的product账本和Mock/旧evidence不变。
+`frontend/e2e/content-value.mjs`显式CONTENT_LIVE_ALLOW=true才允许新批生成，按scenario拒绝重放；`content-reading.mjs`仅GET回放历史公开结果并记录computed字号/颜色、按钮和步骤断言，不是新增Live质量证据。数据结构未改，无新增迁移。
