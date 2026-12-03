@@ -168,33 +168,20 @@ describe("后端数据与操作边界", () => {
     ).toBeVisible();
     expect(screen.queryByText("深海的微光")).not.toBeInTheDocument();
   });
-  it("空档案建议可忽略、重开并进入收集，不询问资源或写入", async () => {
+  it("首页灵感进入微型探索且不自动请求，空档案仍可收藏", async () => {
     backend();
     render(<App />);
     await screen.findByText("Mock 模式 · 规则生成");
-    const help = screen.getByRole("button", { name: "今天想找点灵感" });
-    fireEvent.click(help);
-    expect(help).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(screen.getByRole("button", { name: "今天想找点灵感" }));
     expect(
-      screen.getByRole("region", { name: "一点小建议" }),
-    ).toHaveTextContent("还没有正式保存的星星");
+      screen.getByRole("heading", { name: "一次刚刚好的微型探索" }),
+    ).toBeVisible();
     expect(
-      within(screen.getByRole("region", { name: "一点小建议" })).queryByRole(
-        "textbox",
-      ),
+      screen.getByRole("button", { name: "帮我找点灵感" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(
+      screen.queryByRole("region", { name: "自主探索" }),
     ).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "先放一放" }));
-    expect(help).toHaveFocus();
-    expect(help).toHaveAttribute("aria-expanded", "false");
-    fireEvent.click(help);
-    fireEvent.click(screen.getByRole("button", { name: "记下一点好奇" }));
-    expect(screen.getByLabelText("你最近对什么感到好奇？")).toBeVisible();
-    fireEvent.click(screen.getByRole("button", { name: "我的星屿" }));
-    expect(
-      screen.queryByRole("region", { name: "一点小建议" }),
-    ).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "我想看看以前的星星" }));
-    expect(screen.getByRole("heading", { name: "星星档案" })).toBeVisible();
     expect(
       mockedApi.mock.calls.every(([, method]) => !method || method === "GET"),
     ).toBe(true);
@@ -219,10 +206,16 @@ describe("后端数据与操作边界", () => {
     render(<App />);
     await screen.findByText("Mock 模式 · 规则生成");
     fireEvent.click(screen.getByRole("button", { name: "今天想找点灵感" }));
-    const suggestion = screen.getByRole("region", { name: "一点小建议" });
-    expect(suggestion).toHaveTextContent("最近的好奇");
-    expect(suggestion).not.toHaveTextContent("旧收藏");
-    expect(suggestion).not.toHaveTextContent("新归档");
+    expect(
+      screen.getByRole("button", { name: "帮我找点灵感" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: "我的星星" }));
+    expect(screen.getByLabelText("探索星星卡片")).toHaveTextContent(
+      "最近的好奇",
+    );
+    expect(screen.getByLabelText("探索星星卡片")).not.toHaveTextContent(
+      "新归档",
+    );
     expect(
       mockedApi.mock.calls.every(([, method]) => !method || method === "GET"),
     ).toBe(true);
@@ -242,8 +235,8 @@ describe("后端数据与操作边界", () => {
     }
     fireEvent.click(screen.getByRole("button", { name: "今天想找点灵感" }));
     expect(
-      screen.getByRole("region", { name: "一点小建议" }),
-    ).toHaveTextContent("只按保存时间回看已有星星");
+      screen.getByRole("button", { name: "帮我找点灵感" }),
+    ).toHaveAttribute("aria-pressed", "true");
     expect(
       mockedApi.mock.calls.every(([, method]) => !method || method === "GET"),
     ).toBe(true);
@@ -332,9 +325,10 @@ describe("后端数据与操作边界", () => {
     fireEvent.click(
       within(actions).getByRole("button", { name: "今天想找点灵感" }),
     );
+    expect(screen.getByText("等待后端连接")).toBeInTheDocument();
     expect(
-      screen.getByRole("region", { name: "一点小建议" }),
-    ).toHaveTextContent("暂时还读不到档案");
+      screen.getByRole("heading", { name: "一次刚刚好的微型探索" }),
+    ).toBeVisible();
     expect(
       screen.queryByText("还没有正式保存的星星。"),
     ).not.toBeInTheDocument();
@@ -532,14 +526,10 @@ describe("后端数据与操作边界", () => {
         within(actions).getByRole("button", { name: "今天想找点灵感" }),
       );
       expect(
-        screen.getByRole("region", { name: "一点小建议" }),
-      ).toHaveTextContent("海洋");
-      fireEvent.click(screen.getByRole("button", { name: "看看这颗星星" }));
-      expect(screen.getByRole("dialog")).toBeVisible();
-      expect(screen.getByRole("button", { name: "编辑星星" })).toBeVisible();
-      expect(
-        screen.queryByRole("button", { name: "确认保存星星" }),
-      ).not.toBeInTheDocument();
+        screen.getByRole("button", { name: "帮我找点灵感" }),
+      ).toHaveAttribute("aria-pressed", "true");
+      fireEvent.click(screen.getByRole("button", { name: "我的星星" }));
+      expect(screen.getByLabelText("探索星星卡片")).toHaveTextContent("海洋");
       expect(
         mockedApi.mock.calls.every(([, method]) => !method || method === "GET"),
       ).toBe(true);
@@ -550,14 +540,8 @@ describe("后端数据与操作边界", () => {
     render(<App />);
     await screen.findByText("Mock 模式 · 规则生成");
     fireEvent.click(screen.getByRole("button", { name: "今天想找点灵感" }));
-    expect(
-      screen.getByRole("region", { name: "一点小建议" }),
-    ).toHaveTextContent("归档星星不参与推荐");
-    expect(
-      screen.queryByRole("button", { name: "看看这颗星星" }),
-    ).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "去档案看看" }));
-    expect(screen.getByRole("heading", { name: "星星档案" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "我的星星" }));
+    expect(screen.getByLabelText("探索星星卡片")).not.toHaveTextContent("海洋");
     expect(
       mockedApi.mock.calls.every(([, method]) => !method || method === "GET"),
     ).toBe(true);
@@ -1000,7 +984,8 @@ it("实时Live额度用完给出明确提示并禁用提交，其他生成仍Moc
   );
   render(<App />);
   await screen.findByRole("button", { name: "今天想找点灵感" });
-  fireEvent.click(screen.getByRole("button", { name: "今天想找点灵感" }));
+  fireEvent.click(screen.getByRole("button", { name: "Agent 足迹" }));
+  fireEvent.click(screen.getByRole("button", { name: "自主 Agent 诊断" }));
   fireEvent.click(screen.getByText("额度与技术说明"));
   await screen.findByText("实时 Live · Qwen");
   expect(

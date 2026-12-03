@@ -1837,3 +1837,53 @@ button:not([class]) {
   max-height: 240px;
   overflow-y: auto;
 }
+
+/* Complete cards, compact search and a single mode hierarchy. */
+.explore-stars,
+[aria-label="探索星星卡片"] {
+  max-height: none;
+  overflow: visible;
+}
+.explore-search {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+}
+.explore-search label {
+  flex: 1;
+  margin-bottom: 0;
+}
+.explore-search button {
+  width: auto;
+  margin-bottom: 0;
+}
+.exploration-modes {
+  margin-bottom: 18px;
+  gap: 8px;
+}
+.exploration-modes button {
+  font: inherit;
+  flex: 1;
+  border: 1px solid #ddd2ec;
+}
+.exploration-modes button[aria-pressed="true"] {
+  background: #7953ad;
+  color: white;
+  border-color: #7953ad;
+}
+
+@media (max-width: 600px) {
+  .exploration-modes button {
+    font-size: 0.875rem;
+    padding: 0.6rem 0.4rem;
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+  .direction-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .direction-options label {
+    padding: 12px;
+  }
+}

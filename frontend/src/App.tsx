@@ -153,7 +153,7 @@ function hasPendingResult(run: Run) {
   if (run.request_type === "collect")
     return !!run.state.draft && !run.decisions.star;
   return (
-    run.request_type === "explore" &&
+    ["explore", "autonomous"].includes(run.request_type) &&
     !!run.state.proposals?.some((_, i) => !run.decisions[String(i)])
   );
 }
@@ -231,6 +231,7 @@ export default function App() {
   const [savedStarId, setSavedStarId] = useState<string | null>(null);
   const [exploreRun, updateExploreRun] = useState<Run | null>(null);
   const [selectedRun, updateSelectedRun] = useState<Run | null>(null);
+  const [visibleStars, setVisibleStars] = useState(3);
   const [autonomousRun, setAutonomousRun] = useState<Run | null>(null);
   const [historicalEvidence, setHistoricalEvidence] = useState(false);
   const [unifiedLive, setUnifiedLive] = useState(false);
@@ -646,13 +647,6 @@ export default function App() {
   const connected = mock !== null;
   const hasStars = stars.length > 0;
   const canExplore = stars.some((star) => star.status !== "archived");
-  // 只从真实、未归档的收藏中按保存时间选择，不推测适合程度。
-  const suggestedStar = stars
-    .filter((star) => star.status !== "archived")
-    .sort(
-      (a, b) =>
-        b.created_at.localeCompare(a.created_at) || a.id.localeCompare(b.id),
-    )[0];
   const draftDecision = draftRun?.decisions.star;
   const draftPending =
     draftRun?.request_type === "collect" &&
@@ -790,6 +784,266 @@ export default function App() {
               正在处理，请稍候…
             </div>
           )}
+          {page === "runs" && (
+            <button
+              className="secondary"
+              onClick={() => setHomeHelpOpen(!homeHelpOpen)}
+            >
+              自主 Agent 诊断
+            </button>
+          )}
+          {page === "runs" && homeHelpOpen && (
+            <section
+              className="panel autonomous-home"
+              id="inspiration-agent"
+              aria-label="自主探索"
+            >
+              {connected && (
+                <form
+                  className="autonomous-form"
+                  aria-busy={busy}
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    void act(async () => {
+                      const run = await api<Run>(
+                        "/agent/autonomous",
+                        "POST",
+                        {
+                          text: autonomousGoal,
+                          exploration_mode: "inspiration",
+                          available_minutes:
+                            autonomousMinutes === ""
+                              ? null
+                              : Number(autonomousMinutes),
+                          budget:
+                            autonomousBudget === ""
+                              ? null
+                              : Number(autonomousBudget),
+                        },
+                        (autonomousKey.current ??= crypto.randomUUID()),
+                      );
+                      setAutonomousRun(run);
+                      autonomousKey.current = null;
+                    });
+                  }}
+                >
+                  <h2>从一个好奇，开始自主探索</h2>
+                  <strong>
+                    {autonomousMode === "live"
+                      ? "实时 Live · Qwen"
+                      : "Mock 模拟 · 非真实模型"}
+                  </strong>
+                  <p className="field-hint">
+                    {webAvailable
+                      ? "可自主搜索公开资料；来源仍需核实。"
+                      : "联网搜索不可用：需要Tavily Key及启动时启用；不会伪造搜索结果。"}
+                  </p>
+                  <details>
+                    <summary>额度与技术说明</summary>
+                    {liveBudget?.development_batch && (
+                      <p className="field-hint">
+                        开发批次：已用
+                        {liveBudget.development_batch.requests}/
+                        {liveBudget.development_batch.limit}次Qwen，剩余
+                        {liveBudget.development_batch.remaining}
+                        次；重启不恢复。
+                      </p>
+                    )}
+                    {liveBudget && (
+                      <p>
+                        本次启动：已用 {liveBudget.runs}/{liveBudget.max_runs}{" "}
+                        个 Run，{liveBudget.requests}/{liveBudget.max_requests}{" "}
+                        次模型请求。可能产生费用；重启服务会重置额度。
+                        {(liveBudget.runs >= liveBudget.max_runs ||
+                          liveBudget.requests >= liveBudget.max_requests) &&
+                          "本次启动额度已用完，已停止真实模型调用。"}
+                      </p>
+                    )}
+                  </details>
+                  <div className="button-row">
+                    {[
+                      "想从音乐兴趣找一个放松的方向",
+                      "想了解海洋发光，档案里有什么线索？",
+                      "没想好主题，帮我发现一个创作方向",
+                    ].map((example) => (
+                      <button
+                        type="button"
+                        className="secondary"
+                        disabled={busy}
+                        key={example}
+                        onClick={() => {
+                          setAutonomousGoal(example);
+                          autonomousKey.current = null;
+                        }}
+                      >
+                        {example}
+                      </button>
+                    ))}
+                  </div>
+
+                  <label>
+                    本次开放目标
+                    <textarea
+                      aria-label="本次开放目标"
+                      required
+                      maxLength={2000}
+                      value={autonomousGoal}
+                      onChange={(e) => {
+                        setAutonomousGoal(e.target.value);
+                        autonomousKey.current = null;
+                      }}
+                    />
+                  </label>
+                  <details>
+                    <summary>时间与预算设置</summary>
+                    <div className="autonomous-constraints">
+                      <label>
+                        可用分钟
+                        <input
+                          aria-label="可用分钟"
+                          type="number"
+                          min="1"
+                          max="1440"
+                          value={autonomousMinutes}
+                          onChange={(e) => (
+                            setAutonomousMinutes(e.target.value),
+                            (autonomousKey.current = null)
+                          )}
+                        />
+                      </label>
+                      <label>
+                        预算上限
+                        <input
+                          aria-label="预算上限"
+                          type="number"
+                          min="0"
+                          max="100000"
+                          step="0.01"
+                          value={autonomousBudget}
+                          onChange={(e) => (
+                            setAutonomousBudget(e.target.value),
+                            (autonomousKey.current = null)
+                          )}
+                        />
+                      </label>
+                    </div>
+                    <p>
+                      约束以这两个明确字段为准；修改目标里的时间或预算时，请同步修改字段。
+                    </p>
+                  </details>
+                  <button
+                    className="primary"
+                    disabled={
+                      busy ||
+                      !!(
+                        liveBudget &&
+                        (liveBudget.runs >= liveBudget.max_runs ||
+                          liveBudget.requests >= liveBudget.max_requests)
+                      )
+                    }
+                    type="submit"
+                    aria-busy={busy}
+                  >
+                    <Compass size={17} aria-hidden="true" />
+                    {busy ? "正在寻找灵感…" : "帮我找点灵感"}
+                  </button>
+                  {busy && (
+                    <p role="status">
+                      正在等待本次执行结果，最多{requestLimit}
+                      次模型请求；尚未提供实时步骤推送。
+                    </p>
+                  )}
+                </form>
+              )}
+              {autonomousRun && (
+                <section
+                  className="panel"
+                  aria-label="本次自主探索结果"
+                  aria-live="polite"
+                >
+                  <h3>
+                    {autonomousRun.mode === "live"
+                      ? "实时 Live 结果"
+                      : "Mock 模拟结果"}
+                  </h3>
+                  <p>
+                    {!autonomousRun.state.learning_card &&
+                      (autonomousRun.state.autonomous?.final?.direction ||
+                        autonomousRun.state.autonomous?.question ||
+                        (autonomousRun.status === "failed"
+                          ? "本次探索已停止，请查看执行记录。"
+                          : "暂时没有足够资料回答这个问题。"))}
+                  </p>
+                  <p>
+                    {autonomousStopNames[
+                      autonomousRun.state.autonomous?.stop_reason || ""
+                    ] ||
+                      autonomousStopNames[autonomousRun.error_type || ""] ||
+                      "本次探索已结束"}
+                  </p>
+                  <details>
+                    <summary>本次运行信息</summary>{" "}
+                    <p>
+                      模型：{autonomousRun.model_name} · 请求{" "}
+                      {autonomousRun.state.autonomous?.model_requests ?? 0}/
+                      {autonomousRun.state.autonomous?.request_limit ?? 3} ·
+                      Token{" "}
+                      {autonomousRun.state.autonomous?.usage?.total_tokens ??
+                        "未返回"}{" "}
+                      · 耗时 {autonomousRun.elapsed_ms ?? "未知"} ms
+                    </p>
+                  </details>
+                  <button
+                    className="secondary"
+                    onClick={() => openRun(autonomousRun)}
+                  >
+                    查看本次执行过程
+                  </button>
+                  <div className="explore-stars">
+                    {autonomousRun.state.autonomous?.final?.star_ids
+                      .map((id) => stars.find((s) => s.id === id))
+                      .filter((s): s is Star => !!s && s.status !== "archived")
+                      .map((s) => (
+                        <article key={s.id}>
+                          <h3>{s.title}</h3>
+                          <p>{s.description}</p>
+                          <button onClick={() => viewStar(s.id)}>
+                            查看这颗星星
+                          </button>
+                          <button
+                            className="primary"
+                            onClick={() =>
+                              beginExploration(
+                                s.id,
+                                autonomousRun.state.autonomous?.final
+                                  ?.direction || "",
+                              )
+                            }
+                          >
+                            从这颗星星开始探索
+                          </button>
+                          <button onClick={() => setAutonomousRun(null)}>
+                            暂时放下
+                          </button>
+                        </article>
+                      ))}
+                  </div>
+                  {!stars.some((s) => s.status !== "archived") && (
+                    <button
+                      className="secondary"
+                      onClick={() => beginExploration("", "", "free")}
+                    >
+                      探索新的好奇
+                    </button>
+                  )}
+                  <LearningResult
+                    run={autonomousRun}
+                    onContinue={startContinuation}
+                  />
+                </section>
+              )}
+            </section>
+          )}
           {page === "home" && (
             <>
               <section className="hero">
@@ -858,9 +1112,7 @@ export default function App() {
                       className="home-entry hero-core-action"
                       aria-labelledby="home-inspire-title"
                       aria-describedby="home-inspire-description"
-                      aria-expanded={homeHelpOpen}
-                      aria-controls="inspiration-agent home-help"
-                      onClick={() => setHomeHelpOpen((open) => !open)}
+                      onClick={() => beginExploration("", "", "inspiration")}
                     >
                       <Sparkles
                         className="home-entry-icon"
@@ -883,322 +1135,6 @@ export default function App() {
                 </div>
                 <OrbitArt />
               </section>
-              {homeHelpOpen && (
-                <section
-                  className="panel autonomous-home"
-                  id="inspiration-agent"
-                  aria-label="自主探索"
-                >
-                  {connected && (
-                    <form
-                      className="autonomous-form"
-                      aria-busy={busy}
-                      onSubmit={(event) => {
-                        event.preventDefault();
-                        void act(async () => {
-                          const run = await api<Run>(
-                            "/agent/autonomous",
-                            "POST",
-                            {
-                              text: autonomousGoal,
-                              exploration_mode: "inspiration",
-                              available_minutes:
-                                autonomousMinutes === ""
-                                  ? null
-                                  : Number(autonomousMinutes),
-                              budget:
-                                autonomousBudget === ""
-                                  ? null
-                                  : Number(autonomousBudget),
-                            },
-                            (autonomousKey.current ??= crypto.randomUUID()),
-                          );
-                          setAutonomousRun(run);
-                          autonomousKey.current = null;
-                        });
-                      }}
-                    >
-                      <h2>从一个好奇，开始自主探索</h2>
-                      <strong>
-                        {autonomousMode === "live"
-                          ? "实时 Live · Qwen"
-                          : "Mock 模拟 · 非真实模型"}
-                      </strong>
-                      <p className="field-hint">
-                        {webAvailable
-                          ? "可自主搜索公开资料；来源仍需核实。"
-                          : "联网搜索不可用：需要Tavily Key及启动时启用；不会伪造搜索结果。"}
-                      </p>
-                      <details>
-                        <summary>额度与技术说明</summary>
-                        {liveBudget?.development_batch && (
-                          <p className="field-hint">
-                            开发批次：已用
-                            {liveBudget.development_batch.requests}/
-                            {liveBudget.development_batch.limit}次Qwen，剩余
-                            {liveBudget.development_batch.remaining}
-                            次；重启不恢复。
-                          </p>
-                        )}
-                        {liveBudget && (
-                          <p>
-                            本次启动：已用 {liveBudget.runs}/
-                            {liveBudget.max_runs} 个 Run，{liveBudget.requests}/
-                            {liveBudget.max_requests}{" "}
-                            次模型请求。可能产生费用；重启服务会重置额度。
-                            {(liveBudget.runs >= liveBudget.max_runs ||
-                              liveBudget.requests >= liveBudget.max_requests) &&
-                              "本次启动额度已用完，已停止真实模型调用。"}
-                          </p>
-                        )}
-                      </details>
-                      <div className="button-row">
-                        {[
-                          "想从音乐兴趣找一个放松的方向",
-                          "想了解海洋发光，档案里有什么线索？",
-                          "没想好主题，帮我发现一个创作方向",
-                        ].map((example) => (
-                          <button
-                            type="button"
-                            className="secondary"
-                            disabled={busy}
-                            key={example}
-                            onClick={() => {
-                              setAutonomousGoal(example);
-                              autonomousKey.current = null;
-                            }}
-                          >
-                            {example}
-                          </button>
-                        ))}
-                      </div>
-
-                      <label>
-                        本次开放目标
-                        <textarea
-                          aria-label="本次开放目标"
-                          required
-                          maxLength={2000}
-                          value={autonomousGoal}
-                          onChange={(e) => {
-                            setAutonomousGoal(e.target.value);
-                            autonomousKey.current = null;
-                          }}
-                        />
-                      </label>
-                      <details>
-                        <summary>时间与预算设置</summary>
-                        <div className="autonomous-constraints">
-                          <label>
-                            可用分钟
-                            <input
-                              aria-label="可用分钟"
-                              type="number"
-                              min="1"
-                              max="1440"
-                              value={autonomousMinutes}
-                              onChange={(e) => (
-                                setAutonomousMinutes(e.target.value),
-                                (autonomousKey.current = null)
-                              )}
-                            />
-                          </label>
-                          <label>
-                            预算上限
-                            <input
-                              aria-label="预算上限"
-                              type="number"
-                              min="0"
-                              max="100000"
-                              step="0.01"
-                              value={autonomousBudget}
-                              onChange={(e) => (
-                                setAutonomousBudget(e.target.value),
-                                (autonomousKey.current = null)
-                              )}
-                            />
-                          </label>
-                        </div>
-                        <p>
-                          约束以这两个明确字段为准；修改目标里的时间或预算时，请同步修改字段。
-                        </p>
-                      </details>
-                      <button
-                        className="primary"
-                        disabled={
-                          busy ||
-                          !!(
-                            liveBudget &&
-                            (liveBudget.runs >= liveBudget.max_runs ||
-                              liveBudget.requests >= liveBudget.max_requests)
-                          )
-                        }
-                        type="submit"
-                        aria-busy={busy}
-                      >
-                        <Compass size={17} aria-hidden="true" />
-                        {busy ? "正在寻找灵感…" : "帮我找点灵感"}
-                      </button>
-                      {busy && (
-                        <p role="status">
-                          正在等待本次执行结果，最多{requestLimit}
-                          次模型请求；尚未提供实时步骤推送。
-                        </p>
-                      )}
-                    </form>
-                  )}
-                  {autonomousRun && (
-                    <section
-                      className="panel"
-                      aria-label="本次自主探索结果"
-                      aria-live="polite"
-                    >
-                      <h3>
-                        {autonomousRun.mode === "live"
-                          ? "实时 Live 结果"
-                          : "Mock 模拟结果"}
-                      </h3>
-                      <p>
-                        {!autonomousRun.state.learning_card &&
-                          (autonomousRun.state.autonomous?.final?.direction ||
-                            autonomousRun.state.autonomous?.question ||
-                            (autonomousRun.status === "failed"
-                              ? "本次探索已停止，请查看执行记录。"
-                              : "暂时没有足够资料回答这个问题。"))}
-                      </p>
-                      <p>
-                        {autonomousStopNames[
-                          autonomousRun.state.autonomous?.stop_reason || ""
-                        ] ||
-                          autonomousStopNames[autonomousRun.error_type || ""] ||
-                          "本次探索已结束"}
-                      </p>
-                      <details>
-                        <summary>本次运行信息</summary>{" "}
-                        <p>
-                          模型：{autonomousRun.model_name} · 请求{" "}
-                          {autonomousRun.state.autonomous?.model_requests ?? 0}/
-                          {autonomousRun.state.autonomous?.request_limit ?? 3} ·
-                          Token{" "}
-                          {autonomousRun.state.autonomous?.usage
-                            ?.total_tokens ?? "未返回"}{" "}
-                          · 耗时 {autonomousRun.elapsed_ms ?? "未知"} ms
-                        </p>
-                      </details>
-                      <button
-                        className="secondary"
-                        onClick={() => openRun(autonomousRun)}
-                      >
-                        查看本次执行过程
-                      </button>
-                      <div className="explore-stars">
-                        {autonomousRun.state.autonomous?.final?.star_ids
-                          .map((id) => stars.find((s) => s.id === id))
-                          .filter(
-                            (s): s is Star => !!s && s.status !== "archived",
-                          )
-                          .map((s) => (
-                            <article key={s.id}>
-                              <h3>{s.title}</h3>
-                              <p>{s.description}</p>
-                              <button onClick={() => viewStar(s.id)}>
-                                查看这颗星星
-                              </button>
-                              <button
-                                className="primary"
-                                onClick={() =>
-                                  beginExploration(
-                                    s.id,
-                                    autonomousRun.state.autonomous?.final
-                                      ?.direction || "",
-                                  )
-                                }
-                              >
-                                从这颗星星开始探索
-                              </button>
-                              <button onClick={() => setAutonomousRun(null)}>
-                                暂时放下
-                              </button>
-                            </article>
-                          ))}
-                      </div>
-                      {!stars.some((s) => s.status !== "archived") && (
-                        <button
-                          className="secondary"
-                          onClick={() => beginExploration("", "", "free")}
-                        >
-                          探索新的好奇
-                        </button>
-                      )}
-                      <LearningResult
-                        run={autonomousRun}
-                        onContinue={startContinuation}
-                      />
-                    </section>
-                  )}
-                </section>
-              )}
-              {homeHelpOpen && (
-                <section
-                  className="panel home-help"
-                  id="home-help"
-                  aria-label="一点小建议"
-                >
-                  <h2>一点小建议</h2>
-
-                  <p className="field-hint">
-                    这里只按保存时间回看已有星星，没有分析你此刻的状态。
-                  </p>
-                  <p>
-                    {!connected
-                      ? "暂时还读不到档案，连接后再来看看。也可以先留下一个念头。"
-                      : !hasStars
-                        ? "还没有正式保存的星星。先记下一点好奇就好，不必想好要做什么。"
-                        : suggestedStar
-                          ? `要不要重新看看「${suggestedStar.title}」？它是你最近保存的未归档星星，读一读，再决定是否展开。`
-                          : "以前的星星都在休息，归档星星不参与推荐。可以继续收集，或去档案看看；想重新拾起时，再由你编辑状态。"}
-                  </p>
-                  <div className="button-row">
-                    {connected && suggestedStar ? (
-                      <button
-                        className="secondary"
-                        onClick={() => setSelectedStar(suggestedStar)}
-                      >
-                        看看这颗星星
-                      </button>
-                    ) : (
-                      <button
-                        className="secondary"
-                        onClick={() => setPage("collect")}
-                      >
-                        记下一点好奇
-                      </button>
-                    )}
-                    {connected && hasStars && (
-                      <button
-                        className="secondary"
-                        onClick={() => setPage("archive")}
-                      >
-                        去档案看看
-                      </button>
-                    )}
-                  </div>
-                  <p className="field-hint">只是一个小提议，放着也没关系。</p>
-                  <button
-                    className="text-button"
-                    onClick={() => {
-                      setHomeHelpOpen(false);
-                      document
-                        .querySelector<HTMLButtonElement>(
-                          '[aria-controls~="home-help"]',
-                        )
-                        ?.focus();
-                    }}
-                  >
-                    先放一放
-                  </button>
-                </section>
-              )}
               <section className="stat-row">
                 <div>
                   <StarIcon />
@@ -1722,33 +1658,71 @@ export default function App() {
                     });
                   }}
                 >
+                  <div
+                    className="button-row exploration-modes"
+                    aria-label="探索方式"
+                  >
+                    <button
+                      type="button"
+                      className="secondary"
+                      disabled={busy}
+                      aria-pressed={explorationMode === "star"}
+                      onClick={() => beginExploration("", "", "star")}
+                    >
+                      我的星星
+                    </button>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      aria-pressed={explorationMode === "inspiration"}
+                      onClick={() => beginExploration("", "", "inspiration")}
+                    >
+                      帮我找点灵感
+                    </button>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      className="secondary"
+                      aria-pressed={explorationMode === "free"}
+                      onClick={() => beginExploration("", "", "free")}
+                    >
+                      新的好奇
+                    </button>
+                  </div>
+                  {explorationMode === "inspiration" && (
+                    <p className="field-hint">
+                      从真实收藏中找一个值得靠近的方向。可留空，也可给一个主题；点击开始才使用模型额度。
+                    </p>
+                  )}
                   {explorationMode === "star" && (
                     <>
-                      <label>
-                        找一颗星星
-                        <input
-                          aria-label="搜索探索星星"
-                          value={exploreQuery}
-                          onChange={(e) => {
-                            setExploreQuery(e.target.value);
-                            setExploreMatches(null);
-                          }}
-                        />
-                      </label>
-                      <button
-                        type="button"
-                        disabled={busy}
-                        onClick={() =>
-                          act(async () => {
-                            const matches = await api<{ star_id: string }[]>(
-                              "/search?q=" + encodeURIComponent(exploreQuery),
-                            );
-                            setExploreMatches(matches.map((m) => m.star_id));
-                          })
-                        }
-                      >
-                        搜索档案
-                      </button>
+                      <div className="explore-search">
+                        <label>
+                          找一颗星星
+                          <input
+                            aria-label="搜索探索星星"
+                            value={exploreQuery}
+                            onChange={(e) => {
+                              setExploreQuery(e.target.value);
+                              setExploreMatches(null);
+                            }}
+                          />
+                        </label>
+                        <button
+                          type="button"
+                          disabled={busy}
+                          onClick={() =>
+                            act(async () => {
+                              const matches = await api<{ star_id: string }[]>(
+                                "/search?q=" + encodeURIComponent(exploreQuery),
+                              );
+                              setExploreMatches(matches.map((m) => m.star_id));
+                            })
+                          }
+                        >
+                          搜索档案
+                        </button>
+                      </div>
                       <div className="explore-stars" aria-label="探索星星卡片">
                         {stars
                           .filter(
@@ -1768,7 +1742,7 @@ export default function App() {
                               Number(b.id === selectedStarId) -
                               Number(a.id === selectedStarId),
                           )
-                          .slice(0, 8)
+                          .slice(0, visibleStars)
                           .map((s) => (
                             <button
                               type="button"
@@ -1788,6 +1762,16 @@ export default function App() {
                             </button>
                           ))}
                       </div>
+                      {stars.filter((s) => s.status !== "archived").length >
+                        visibleStars && (
+                        <button
+                          type="button"
+                          className="secondary"
+                          onClick={() => setVisibleStars(visibleStars + 3)}
+                        >
+                          查看更多星星
+                        </button>
+                      )}
                       <details>
                         <summary>按名称选择星星</summary>
                         <label>
@@ -1810,31 +1794,6 @@ export default function App() {
                       </details>
                     </>
                   )}
-                  <div className="button-row">
-                    <button
-                      type="button"
-                      className="secondary"
-                      disabled={busy}
-                      onClick={() => beginExploration("", "", "star")}
-                    >
-                      从已有星星出发
-                    </button>
-                    <button
-                      type="button"
-                      disabled={busy}
-                      onClick={() => beginExploration("", "", "inspiration")}
-                    >
-                      让星屿帮我选
-                    </button>
-                    <button
-                      type="button"
-                      disabled={busy}
-                      className="secondary"
-                      onClick={() => beginExploration("", "", "free")}
-                    >
-                      探索新的好奇
-                    </button>
-                  </div>
                   <label>
                     {selectedStarId
                       ? "关于这颗星星，有没有特别想知道的？（可留空）"
@@ -2053,9 +2012,43 @@ export default function App() {
                   />
                   {!exploreRun.state.learning_card &&
                     exploreRun.state.autonomous?.final?.direction && (
-                      <p className="soft-note">
-                        {exploreRun.state.autonomous.final.direction}
-                      </p>
+                      <section className="soft-note" aria-label="兴趣探索方向">
+                        <h3>值得靠近的方向</h3>
+                        <p>{exploreRun.state.autonomous.final.direction}</p>
+                        <div className="explore-stars">
+                          {exploreRun.state.autonomous.final.star_ids
+                            .map((id) => stars.find((s) => s.id === id))
+                            .filter(
+                              (s): s is Star => !!s && s.status !== "archived",
+                            )
+                            .map((s) => (
+                              <article key={s.id}>
+                                <h4>{s.title}</h4>
+                                <p>{s.description}</p>
+                                <button onClick={() => viewStar(s.id)}>
+                                  查看这颗星星
+                                </button>
+                                <button
+                                  onClick={() =>
+                                    beginExploration(
+                                      s.id,
+                                      exploreRun.state.autonomous?.final
+                                        ?.direction || "",
+                                    )
+                                  }
+                                >
+                                  继续探索
+                                </button>
+                              </article>
+                            ))}
+                        </div>
+                        <button onClick={() => setExploreRun(null)}>
+                          暂时放下
+                        </button>
+                        <p className="field-hint">
+                          继续探索会预填问题；主动点击开始才消耗模型额度。
+                        </p>
+                      </section>
                     )}
                   {exploreRun.state.autonomous?.insufficient_reason && (
                     <p className="soft-note">
@@ -2350,13 +2343,22 @@ export default function App() {
                         selectedRun?.run_id === run.run_id ? "selected" : ""
                       }
                       key={run.run_id}
+                      data-run-id={run.run_id}
                       disabled={busy}
                       onClick={() => openRun(run)}
                     >
                       <span className="chip">
                         {run.mode === "mock" ? "Mock" : "模型"}
                       </span>
-                      <strong>{run.summary || run.request_type}</strong>
+                      <strong>
+                        {(
+                          run.state.request?.text ||
+                          run.state.autonomous?.goal.text ||
+                          run.summary ||
+                          run.request_type
+                        ).slice(0, 60)}
+                      </strong>
+                      <small>{run.summary}</small>
                       <small>
                         {statusNames[run.status]} ·{" "}
                         {new Date(run.started_at).toLocaleString("zh-CN")}
