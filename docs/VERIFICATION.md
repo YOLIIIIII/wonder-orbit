@@ -2692,3 +2692,27 @@ Agent系统解决什么：真实选星上下文、工具观察、最终兴趣引
 
 
 Git交付：本地正常分组三提交794c297（后端/契约）、22a1aef（UI/只读浏览器）、9ee54b7（证据/文档）。两次正常push origin/main分别直连及命令级schannel/固定解析均连接重置；四个TLS主机名校验保留的GitHub地址探测超时，原本机7897代理无监听。未force、未改持久网络配置。GitHub连接器fetch_commit_workflow_runs(push,9ee54b7)返回空；本轮推送未成功、没有本次CI，旧CI不替代。本段仅记录网络失败，未重跑应用测试；后续网络恢复可正常git push origin main再核实CI。
+
+
+<a id="stability-20261203"></a>
+## 2026-12-03 MVP最终稳定性（AGENT-010 / AGENT-004 / RETR-001 / EVAL-001）
+
+基线5ebab97437726dbc1f6953981d3809847ff08c02；REST核实其CI47106561628成功，旧CI不是本批测试。源码/真实细节、复盘和全部失败见[交付](CORE_EXPLORATION_DELIVERY.md)及[公开JSON](evidence/stability-20261203.json)，旧实验未重跑。
+
+### 真实验证
+只用session-stability-20261203.db与.cache/stability-20261203/{budget,tavily}.sqlite3。A1/ B/ A2/ A3各1/3/2/2请求；累计20947 input+1432 output=22379Token，1 Search/1Credit/0 Extract，无未知usage、零重试。第8次前19924低于停止线，返回后不再发起。B审计事件knowledge_answer_to_business_dto证实最终扁平契约；引用由服务器实际已读段落组装。A1未记录非法形状，不能猜测SDK根因；本轮补envelope_keys白名单、action白名单、参数类型与SDK诊断，不持久化原始响应/隐藏推理。A3失败后末槽切片修正仅离线，不再用额度采样。B科学依据不全、A2内容越界，均不能记质量通过。
+
+### 后端检查
+`PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest backend/tests -q --tb=short --basetemp=.cache/stability-20261203/pytest-release`：644 passed/1 skipped/1既有quote_end warning，82.54s，日志同目录pytest-release.txt。PG缺TEST_POSTGRES_URL跳过。新增末槽真实档案证据→兴趣终态的生成/解析一致性与历史take多字段严格拒收回归，保留既有别名、引用和审批保护。初轮全量641通过/1失败为旧测试用GBK读UTF8文件，已显式encoding修正；后新增夹具缺少provider计数/Star条件不符造成测试失败，已修正合成夹具，未放宽业务规则。Ruff check与format --check backend/evals/scripts均通过73文件。
+
+### 前端检查
+项目Node22.23.3，frontend目录执行npm run lint/typecheck/test/build/format:check：105 tests/5 files通过，最终业务测试20.94s。新增灵感/创意/活动主要结果回归，保留有效操作；初轮发现业务activity字段未在TS类型声明，已同步类型。后新增夹具补齐goal/constraints/evidence；格式最后单独修正并check通过，不冒称重跑业务测试。
+
+### 数据库与浏览器
+PYTHONUTF8=1、PYTHONPATH=backend、DATABASE_URL=sqlite:///./.cache/stability-20261203/schema.db执行alembic upgrade head及check，No new upgrade operations detected。无表/依赖修改。PG/完整Compose本机环境仍不足，本轮未执行。
+
+项目Node与.cache/browsers执行.cache/stability-20261203/review.mjs：1440/390首页/三方式8截图，0POST/0pageerror/无横向溢出，browser.json。首次工作目录错置将8截图写到项目外，已逐个移回项目并删除本轮创建的空目录，正确cwd重跑通过；未修改外部已有文件。普通Live重启后核对原持久6请求/10011Token/余14不变；Mock及旧证据入口保持。无.env写入、旧账本重置、Cloud或部署。
+
+用户需要/Agent问题/学到什么见本批交付复盘：UI层次属于UX工程；末槽契约同步与来源确定性绑定是Agent稳定性改进，不代表事实核查能力完成。
+
+最终静态检查：本轮改动文档719个本地链接0失效，公开JSON解析通过；实际.env敏感字段内存比对0匹配，git diff --check通过（CRLF提示非失败）。健康核对8000/8041/8042/8043均ok；普通Live仍6请求/10011Token、开发8/22379/remaining0，重启未新增调用。

@@ -221,6 +221,48 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 describe("UX-002 真实结果衔接", () => {
+  it.each(["inspiration", "creative", "activity"])(
+    "主要结果层次保留操作：%s",
+    async (kind) => {
+      const state = server([], [star]);
+      const generated = run("explore");
+      generated.state.proposals = kind === "activity" ? [proposal] : [];
+      generated.state.autonomous = {
+        goal: { text: "海洋" },
+        constraints: { available_minutes: null, budget: null },
+        evidence: [],
+        model_requests: 1,
+        tool_executions: 0,
+        usage: null,
+        mode: "mock",
+        stop_reason: "completed",
+        final: {
+          direction: "收藏中的探索方向",
+          star_ids: [star.id],
+          ...(kind === "creative"
+            ? { creative_response: "一段直接呈现的创作" }
+            : {}),
+          ...(kind === "activity" ? { activity: proposal } : {}),
+        },
+      };
+      state.generation = generated;
+      render(<App />);
+      await ready();
+      await generate("explore");
+      const result = await screen.findByRole("region", {
+        name: "本次探索结果",
+      });
+      expect(
+        within(result).queryByRole("region", { name: "兴趣探索方向" }) !== null,
+      ).toBe(kind === "inspiration");
+      if (kind === "creative")
+        expect(
+          within(result).getByText("一段直接呈现的创作"),
+        ).toBeInTheDocument();
+      if (kind === "activity")
+        expect(within(result).getByText(proposal.title)).toBeInTheDocument();
+    },
+  );
   it.each([false, true])("新草稿仅定位一次，减少动画=%s", async (reduced) => {
     vi.stubGlobal(
       "matchMedia",

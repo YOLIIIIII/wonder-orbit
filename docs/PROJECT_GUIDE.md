@@ -810,3 +810,8 @@ PhaseDecisionClient按RUN_CONTROL绑定必要工具：初始无来源不发送�
 [explore_demo.py](../scripts/explore_demo.py)是常规本地启动入口：live8000/5173、mock8041/5193、development或evidence8040/5194；--web使用vite.config.ts的WONDER_API_TARGET代理。只初始化隔离合成库，启动不请求模型。seed_demo.py仅额外允许精确Mock路径。live_budget.py对live_product_ledger使用session-product独立持久账本（20请求/50000Token），main健康响应放product_session，与开发development_batch分开；Tavily按同合成库名独立持久计量。开发closure-20261203额度已停。
 
 自主图原生arguments anyOf包含各动作契约及根$defs，仍由实际action的Pydantic与阶段白名单验证；知识已读/灵感观察后缩权限，最终请求按允许结果类型缩Schema。original_text/interest_reason与结构化描述分开；送模历史仅少量标题/反馈，原审计保留，不传旧长回答。StarHistory使用真实时间与短标题。只读[e2e/closure-view.mjs](../frontend/e2e/closure-view.mjs)拦截非GET，复核3入口/双尺寸，不发起生成。最新契约Live缺口见[交付](CORE_EXPLORATION_DELIVERY.md)，没有新表或迁移。
+
+
+## 2026-12-03 稳定性入口与末槽
+[explore_demo.py](../scripts/explore_demo.py)新增--mode stability（8043/5196，--web启动前端），固定session-stability-20261203隔离库及同名持久账本，8请求/Run5/20000Token停止线、Tavily2/4，旧candidate8042/5195保持。启动不调用模型。
+autonomous.py实际动作契约为action/arguments绑定oneOf；KnowledgeAnswer扁平生成后服务器组装知识业务DTO并校验已读片段。inspiration无明确方向且已有档案证据/无外部来源的最后槽使用兴趣终态，前序仍可自主知识/创意。App主要结果已有learning_card/proposals/activity/creative_response时隐藏重复方向卡；类型补activity，审批流程不变。详见[本轮交付](CORE_EXPLORATION_DELIVERY.md)。

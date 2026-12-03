@@ -18,6 +18,58 @@ def test_knowledge_contract_is_small_and_forced():
     assert set(schema["properties"]) == {"answer", "citations", "follow_up_question", "uncertainties"}
 
 
+def test_archive_inspiration_last_slot_uses_matching_interest_contract(db, star):
+    from test_autonomous import FakeSDK
+    from app.models import Star
+
+    observed = db.get(Star, star["id"])
+    observed.estimated_minutes = 5
+    observed.estimated_budget = 0
+    observed.energy_level = "low"
+    db.commit()
+
+    sdk = FakeSDK(
+        [
+            call("search_stars", {"query": star["title"]}),
+            call(
+                "submit_exploration_result",
+                {"direction": "从收藏中的好奇心出发，想先了解哪一点？", "star_ids": [star["id"]]},
+                "2",
+            ),
+        ]
+    )
+    run = SimpleNamespace(events=[], state={})
+    result = autonomous.AutonomousExplorer(
+        db,
+        run,
+        sdk,
+        product=True,
+        max_requests=2,
+        provider=SimpleNamespace(searches=0, extracts=0, credits=0, remaining_searches=0),
+    ).execute(autonomous.ExploreGoal(text="寻找切入点", exploration_mode="inspiration"))
+    assert result["stop_reason"] == "completed", json.dumps(run.events, ensure_ascii=False)
+    control = autonomous.request_control(sdk.contexts[-1])
+    assert control["allowed_tools"] == ["finish_exploration", "ask_clarification"]
+    schema = phase_contracts(True, control["allowed_tools"])["final"]["tools"][0]["function"]["parameters"]
+    assert "direction" in schema["properties"] and "activity" not in schema["properties"]
+
+
+def test_flat_knowledge_rejects_historical_extra_take():
+    from app.rag import KnowledgeAnswer
+    from pydantic import ValidationError
+
+    with pytest.raises(ValidationError) as exc:
+        KnowledgeAnswer.model_validate(
+            {
+                "answer": "依据",
+                "take": "不能吞掉的额外字段",
+                "citations": [{"source_id": "src-real", "passage_id": "p0"}],
+                "follow_up_question": "继续？",
+            }
+        )
+    assert any(e["loc"] == ("take",) and e["type"] == "extra_forbidden" for e in exc.value.errors())
+
+
 def test_compact_activity_schema_preserves_required_title_field():
     contract = phase_contracts(True, ["finish_activity"])["exploration"]
     schema = contract["tools"][0]["function"]["parameters"]

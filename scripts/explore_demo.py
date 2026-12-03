@@ -12,16 +12,19 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--mode", choices=["live", "mock", "development", "evidence", "candidate"], default="mock"
+        "--mode",
+        choices=["live", "mock", "development", "evidence", "candidate", "stability"],
+        default="mock",
     )
     parser.add_argument("--web", action="store_true")
     args = parser.parse_args()
     os.chdir(ROOT)
     candidate = args.mode == "candidate"
+    stability = args.mode == "stability"
     live = args.mode != "mock"
-    dev = args.mode in {"development", "evidence", "candidate"}
-    port = 8042 if candidate else 8040 if dev else 8041 if not live else 8000
-    web_port = 5195 if candidate else 5194 if dev else 5193 if not live else 5173
+    dev = args.mode in {"development", "evidence", "candidate", "stability"}
+    port = 8043 if stability else 8042 if candidate else 8040 if dev else 8041 if not live else 8000
+    web_port = 5196 if stability else 5195 if candidate else 5194 if dev else 5193 if not live else 5173
     if args.web:
         env = {**os.environ, "WONDER_API_TARGET": f"http://127.0.0.1:{port}"}
         node = ROOT / ".tools/node/node_modules/node/bin/node.exe"
@@ -42,22 +45,28 @@ def main():
         return
     os.environ.update(
         PYTHONPATH=str(ROOT / "backend"),
-        DATABASE_URL=f"sqlite:///./.cache/live-demo/session-{'rc-20261203' if candidate else 'closure-20261203' if dev else 'product' if live else 'mock'}.db",
+        DATABASE_URL=f"sqlite:///./.cache/live-demo/session-{'stability-20261203' if stability else 'rc-20261203' if candidate else 'closure-20261203' if dev else 'product' if live else 'mock'}.db",
         LIVE_MODE=str(live).lower(),
         AUTONOMOUS_LIVE=str(live).lower(),
         MOCK_MODE=str(not live).lower(),
         LIVE_DEVELOPMENT_BATCH=str(dev).lower(),
         LIVE_PRODUCT_LEDGER=str(live and not dev).lower(),
-        LIVE_BATCH_ID="rc-20261203" if candidate else "closure-20261203" if dev else "",
-        LIVE_BATCH_REQUEST_LIMIT="12" if candidate else "20",
-        LIVE_BATCH_TOKEN_LIMIT="30000" if candidate else "50000",
+        LIVE_BATCH_ID="stability-20261203"
+        if stability
+        else "rc-20261203"
+        if candidate
+        else "closure-20261203"
+        if dev
+        else "",
+        LIVE_BATCH_REQUEST_LIMIT="8" if stability else "12" if candidate else "20",
+        LIVE_BATCH_TOKEN_LIMIT="20000" if stability else "30000" if candidate else "50000",
         LIVE_SESSION_REQUESTS="20",
         LIVE_SESSION_RUNS="20",
         AGENT_MAX_REQUESTS="5",
         MODEL_MAX_RETRIES="0",
         WEB_SEARCH_ENABLED=str(live).lower(),
-        SEARCH_BATCH_REQUESTS="3" if candidate else "5",
-        SEARCH_BATCH_CREDITS="6" if candidate else "10",
+        SEARCH_BATCH_REQUESTS="2" if stability else "3" if candidate else "5",
+        SEARCH_BATCH_CREDITS="4" if stability else "6" if candidate else "10",
         LANGSMITH_TRACING="false",
         LANGCHAIN_TRACING_V2="false",
     )

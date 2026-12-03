@@ -139,7 +139,7 @@ def test_sdk_failure_stops_second_case_and_closes_window(db, tmp_path, monkeypat
     assert result["cases"]["B"]["status"] == "not_run"
     assert result["source_database_unchanged"]
     assert (tmp_path / "budget/closed.json").exists()
-    assert "private-canary" not in (tmp_path / "results.json").read_text()
+    assert "private-canary" not in (tmp_path / "results.json").read_text(encoding="utf-8")
     with pytest.raises(AssertionError, match="window_already_used"):
         runner.sample(config, sdk_factory=lambda c: pytest.fail("reopened"))
 

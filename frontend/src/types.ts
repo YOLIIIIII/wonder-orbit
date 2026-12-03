@@ -135,6 +135,7 @@ export interface Run {
         direction: string;
         star_ids: string[];
         creative_response?: string;
+        activity?: Proposal | null;
       } | null;
       question?: string;
       insufficient_reason?: string;

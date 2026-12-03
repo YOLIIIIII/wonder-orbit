@@ -2011,6 +2011,9 @@ export default function App() {
                     onReplenish={startReplenishing}
                   />
                   {!exploreRun.state.learning_card &&
+                    !exploreRun.state.proposals?.length &&
+                    !exploreRun.state.autonomous?.final?.activity &&
+                    !exploreRun.state.autonomous?.final?.creative_response &&
                     exploreRun.state.autonomous?.final?.direction && (
                       <section className="soft-note" aria-label="兴趣探索方向">
                         <h3>值得靠近的方向</h3>

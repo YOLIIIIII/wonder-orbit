@@ -1865,11 +1865,25 @@ button:not([class]) {
   font: inherit;
   flex: 1;
   border: 1px solid #ddd2ec;
+  color: #403451;
+  background: #f6f0fb;
+}
+.exploration-modes button:hover:not(:disabled) {
+  background: #e9def5;
+  color: #403451;
 }
 .exploration-modes button[aria-pressed="true"] {
   background: #7953ad;
   color: white;
   border-color: #7953ad;
+}
+.exploration-modes button[aria-pressed="true"]:hover:not(:disabled) {
+  background: #684397;
+  color: white;
+}
+.exploration-modes button:focus-visible {
+  outline: 3px solid #684397;
+  outline-offset: 3px;
 }
 
 @media (max-width: 600px) {
