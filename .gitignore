@@ -30,3 +30,8 @@ test-results/
 *.tsbuildinfo
 pytest-cache-files-*/
 .vite/
+
+# Private archives, budgets, backups and personal screenshots/reports
+data/personal/
+data/personal-backups/
+data/private-evidence/

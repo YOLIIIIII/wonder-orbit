@@ -54,6 +54,12 @@ class SearchBudget:
 
     @classmethod
     def for_config(cls, config):
+        if getattr(config, "personal_mode", False):
+            from .personal import HOME, load_limits, validate_personal
+
+            validate_personal(config)
+            limits = load_limits()
+            return cls(HOME / "tavily.sqlite3", limits.tavily_requests, limits.tavily_credits)
         batch = getattr(config, "live_batch_id", None)
         if not getattr(config, "live_development_batch", False) and getattr(config, "live_mode", False):
             from sqlalchemy.engine import make_url

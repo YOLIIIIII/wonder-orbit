@@ -821,3 +821,8 @@ autonomous.py实际动作契约为action/arguments绑定oneOf；KnowledgeAnswer�
 `rag.py`保留扁平KnowledgeAnswer，仅answer字段描述加强逐段来源对应；没有额外核查模型或Schema放宽。App.tsx/styles.css以exploration-result复用主要知识/灵感/创意/活动与历史正文；关联Star仅辅助标题，不再重复整段描述。
 `explore_demo.py --mode content`固定8044/5197及session-content-20261203，独立Qwen6/Run5/15000Token停线、Tavily2/4持久账本；--web启动前端。普通Live的product账本和Mock/旧evidence不变。
 `frontend/e2e/content-value.mjs`显式CONTENT_LIVE_ALLOW=true才允许新批生成，按scenario拒绝重放；`content-reading.mjs`仅GET回放历史公开结果并记录computed字号/颜色、按钮和步骤断言，不是新增Live质量证据。数据结构未改，无新增迁移。
+
+
+## 个人环境入口（2026-12-03）
+
+`scripts/personal.py`统一启动双服务、显式本地累计预算、只读用量、安全备份恢复；`scripts/explore_demo.py --mode personal`设置固定SQLite→Alembic→Uvicorn，跳过seed。`backend/app/personal.py`负责data/personal路径、严格预算参数、OS互斥锁、一致性备份/恢复和只读查询。live_demo校验固定库，live_budget/web_search复用已有账本表但使用独立文件，SDK前持久检查，不改Prompt或业务图。`backend/tests/test_personal.py`以临时库/Fake/Mock验证隔离持久化；`frontend/e2e/personal-empty.mjs`只读临时8051/5181、双尺寸八页，截图固定保存项目内data/private-evidence。日常使用见[PERSONAL_USE](PERSONAL_USE.md)。

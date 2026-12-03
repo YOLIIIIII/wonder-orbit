@@ -351,3 +351,8 @@ knowledge 且有效预算为0时，提示允许仅阅读/分析/比较/记录现
 根目录`.venv/Scripts/python.exe scripts/explore_demo.py --mode live`启动API8000，另一终端同命令加`--web`启动[5173](http://127.0.0.1:5173)。将live换mock得到[5193](http://127.0.0.1:5193)零模型费用；换evidence得到[5194](http://127.0.0.1:5194)本批真实成功/失败足迹。需先停止同端口旧服务。现有本地凭据无需修改.env；仅公开合成库。普通Live独立持久20请求/50000Token停止线、每Run5/零重试，Tavily5请求10Credits；用户主动生成才收费，重启不补额度，不能用于继续开发采样。完整结果、启动与未通过事项见[最新交付](docs/CORE_EXPLORATION_DELIVERY.md)。
 
 2026-12-03 最新探索阅读与内容预览：[交付/入口/消耗/局限](docs/CORE_EXPLORATION_DELIVERY.md)、[验证](docs/VERIFICATION.md#content-value-20261203)。本批历史`--mode content`（8044/5197）已耗尽开发请求，不再采样；普通Live沿用旧独立持久账本。当前未标RC。
+
+
+## 个人长期使用
+
+独立空白个人档案与默认零调用预算：`.venv/Scripts/python.exe scripts/personal.py start`，地址 http://127.0.0.1:5180 。数据库、明确预算、备份恢复及演示入口见[个人使用说明](docs/PERSONAL_USE.md)。

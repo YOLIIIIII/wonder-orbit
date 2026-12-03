@@ -13,19 +13,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--mode",
-        choices=["live", "mock", "development", "evidence", "candidate", "stability", "content"],
+        choices=["live", "mock", "development", "evidence", "candidate", "stability", "content", "personal"],
         default="mock",
     )
     parser.add_argument("--web", action="store_true")
     args = parser.parse_args()
     os.chdir(ROOT)
+    personal = args.mode == "personal"
     candidate = args.mode == "candidate"
     stability = args.mode == "stability"
     content = args.mode == "content"
     live = args.mode != "mock"
     dev = args.mode in {"development", "evidence", "candidate", "stability", "content"}
     port = (
-        8044
+        8050
+        if personal
+        else 8044
         if content
         else 8043
         if stability
@@ -38,7 +41,9 @@ def main():
         else 8000
     )
     web_port = (
-        5197
+        5180
+        if personal
+        else 5197
         if content
         else 5196
         if stability
@@ -104,15 +109,40 @@ def main():
         LANGCHAIN_TRACING_V2="false",
     )
     sys.path.insert(0, str(ROOT / "backend"))
+    if personal:
+        from app.personal import DATABASE
+
+        from app.personal import exclusive
+
+        personal_lock = exclusive()
+        personal_lock.__enter__()  # held until process exit, including migration
+        os.environ.update(
+            PERSONAL_MODE="true",
+            DATABASE_URL="sqlite:///" + DATABASE.as_posix(),
+            LIVE_PRODUCT_LEDGER="false",
+            LIVE_DEVELOPMENT_BATCH="false",
+            LIVE_SESSION_REQUESTS="10000",
+            LIVE_SESSION_RUNS="1000",
+            HF_HUB_OFFLINE="1",
+            TRANSFORMERS_OFFLINE="1",
+        )
+    else:
+        os.environ["PERSONAL_MODE"] = "false"
     from app.config import settings
     from app.live_demo import validate_live_config
 
     if live:
-        validate_live_config(settings())
+        try:
+            validate_live_config(settings())
+        except ValueError:
+            raise SystemExit(
+                "Live配置缺失或不安全：请检查.env中MODEL_PROVIDER=bailian、MODEL_NAME、MODEL_API_BASE_URL（HTTPS）及MODEL_API_KEY；不会切换Mock。"
+            ) from None
     (ROOT / ".cache/live-demo").mkdir(parents=True, exist_ok=True)
     if args.mode != "evidence":
         subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], check=True)
-        subprocess.run([sys.executable, "scripts/seed_demo.py"], check=True)
+        if not personal:
+            subprocess.run([sys.executable, "scripts/seed_demo.py"], check=True)
     import uvicorn
 
     print(f"{args.mode}: http://127.0.0.1:{web_port}; API {port}; generation only on submission")

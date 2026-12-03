@@ -13,6 +13,11 @@ def validate_live_config(config):
     url = make_url(config.database_url)
     target = Path(url.database or "").resolve()
     directory = (ROOT / ".cache" / "live-demo").resolve()
+    personal = getattr(config, "personal_mode", False)
+    if personal:
+        from .personal import DATABASE, validate_personal
+
+        validate_personal(config)
     endpoint = urlparse(config.model_api_base_url)
     required = {"model_provider", "model_name", "model_api_base_url", "model_api_key"}
     if (
@@ -26,9 +31,13 @@ def validate_live_config(config):
         or endpoint.username is not None
         or bool(endpoint.query or endpoint.fragment)
         or url.get_backend_name() != "sqlite"
-        or target.parent != directory
-        or not target.name.startswith("session-")
-        or target.suffix != ".db"
+        or (
+            target != DATABASE
+            if personal
+            else (
+                target.parent != directory or not target.name.startswith("session-") or target.suffix != ".db"
+            )
+        )
     ):
         raise ValueError("unsafe_or_missing_live_configuration")
 

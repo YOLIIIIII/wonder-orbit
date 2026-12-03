@@ -2745,3 +2745,39 @@ B2新切口涉及柔边/硬边技法，但把exploring状态推断为“没找�
 本批工程收尾：779个本地文档链接0失效，新增公开JSON均解析通过，本机实际凭据内存比对0匹配，git diff --check通过（CRLF提示非失败）。普通Live重启最终源码后只读health：product_session仍7请求/12385Token、余13，Tavily0；开发仍6请求/12773Token/余0，没有新增SDK请求。前端最终全范围Prettier通过。未连接Cloud、未部署，未提交数据库/缓存/模型素材。
 
 Git/CI收尾：实现与公开证据提交`9858dfc42073e2980f889342c91ce8e9e7b44380`已正常push origin/main。[Actions 47122246456](https://github.com/YOLIIIIII/wonder-orbit/actions/runs/47122246456)对应本SHA与push事件，run/backend/frontend均completed/success，独立PG测试步骤success；这不替代完整PG回滚/Compose待办。Live5173、Mock5193、旧历史5196、本批历史5197均实际GET200。以下仅文档补录CI，不重跑应用测试、不新增模型请求；完成后转用户真实使用。
+
+
+<a id="personal-20261203"></a>
+## 2026-12-03 个人使用环境（INFRA-008 / IDEA-018）
+
+基线165a9c565eb0d4ece77116cb85626741d7fb4541，用户认可预览并进入个人试用；仍M3穿插M2，不标RC。全部开发与浏览器验证使用临时SQLite、Fake SDK或Mock；真实Qwen **0**，真实Tavily **0**。正式个人目录仅正常首次启动/重启和只读状态核验，无破坏性测试。没有改.env、旧库、旧账本、历史证据或Prompt；没有新增依赖/业务表/云部署。
+
+### 后端检查
+
+实际执行 `.venv/Scripts/python.exe -m pytest backend/tests -q --tb=short --basetemp=.cache/personal-tests/final-pass`：**656 passed / 1 skipped / 3 warnings，64.70s**。本机PG缺TEST_POSTGRES_URL跳过；warning为既有非法quote_end夹具与新增迁移测试触发的Alembic现有path_separator弃用提示。移除重复不可达personal分支后的最终源码再次实际执行同命令、basetemp=.cache/personal-tests/release：**656 passed / 1 skipped / 3 warnings，44.77s**，日志pytest-release.txt。
+
+新增6项定向测试全部通过：临时库Alembic upgrade head空白/重跑、API收藏→编辑→Mock探索→审批→反馈→候选偏好确认、关闭Session/engine并重开后完整响应一致；固定路径拒演示库、seed拒个人模式；独立Qwen/Tavily文件不借开发账本；默认0且Fake transport计数0、实际Fake SDK usage累计达阈值阻止下一请求、进程meter重建不退额度、Run5、unknown usage停止、非法授权失败；WAL一致备份、错误确认目标拒绝、恢复前保护现库、账本不退款、OS操作锁互斥、usage不创建文件、Git忽略数据库/WAL/SHM/账本/预算/备份/个人截图/.env。
+
+初轮定向因缺basetemp父目录4个setup错误，创建项目内父目录后通过；新增Git忽略检查首轮受Windows文本stdin CRLF影响失败，改NUL分隔后6项通过，最终全量也通过。首轮650基线加4项为654 passed；这些不是最终6项版本的替代证据。Ruff check backend/evals/scripts及format --check 76文件通过。无业务schema变动，不创建空迁移；实际临时与启动迁移均执行。完整PG/Compose未本地执行，保留INFRA-001/002。
+
+### 前端检查
+
+项目Node直接执行eslint .、tsc --noEmit、vitest run（**105 passed / 5 files**）、tsc -b、vite build（1582模块）通过；全范围Prettier检查通过。没有依赖变化。正式UI保留八页和布局，仅个人标识、未授权预算及空灵感提示；不是模型能力升级。
+
+### 双尺寸空档案检查
+
+`.cache/personal-tests/serve_empty.py`只启动临时browser-db，配置Fake Key/禁用远程Embedding下载，专用8051/5181；项目Node与.cache/browsers执行 `frontend/e2e/personal-empty.mjs`。1440/390各八页，共16截图；实际API统计stars/quests/completed均0，运行/候选空；浏览器只许GET，**0写请求、0pageerror、无横向溢出、Qwen/Tavily计数0**。灵感空状态引导收藏或新的好奇，自由探索仍显示，明确提示预算未启用。已查看桌面首页和移动探索实际图片。截图全在被忽略的data/private-evidence/personal-first-use，机器记录.cache/personal-tests/browser.json，不把未来个人内容写入公开证据。
+
+初次脚本从错误cwd启动，创建了项目外空目录与一张空档案截图；已将本轮图片移回项目并逐个删除本轮空目录，无外部已有文件修改。脚本改为基于import.meta.url固定项目内路径。另一初轮因“收集星星 +”精确按钮名不匹配超时，改主导航定位后完整通过，不冒称首轮成功。
+
+### 启动、隐私与文档检查
+
+实际 `scripts/personal.py start` 首启与停止后重启均成功，8050/5180仅127.0.0.1监听，使用固定data/personal/archive.sqlite3；无seed和新请求，两类账本0、预算0。普通Live/Mock和历史入口代码保留，不启动旧库写入流程。备份/恢复使用SQLite backup API，恢复仅档案、保留当前账本/授权；本轮恢复验证仅临时库。个人运行stdout/log应存data/personal或private-evidence，不入Git。
+
+修改文档本地链接481项0失效，实际.env敏感值内存比对0匹配，git diff --check通过（CRLF提示非失败）；新源码与文档在本项目内，敏感目录未加入Git。提交与新CI结果后补，不以远程基线成功替代。
+
+### 本轮复盘与保留项
+
+为什么用户需要：合成演示库不能承担长期个人档案，缓存也不适合保存个人预算。Agent解决什么：把真实执行预算与开发实验隔离，持久预扣/未知停止、显式授权及审批边界继续有效；这是Agent运行安全工程，不是模型生成质量提升。学到什么：档案恢复与消费账本不能一起回滚；单SQLite一致快照还需服务停止/互斥保证多文件业务静止。空状态与标识属于UI/UX工程。
+
+无新增已证实P0。AGENT-010/RETR-001、UX-003、INFRA-001/002、EVAL-001等P1和长期质量/素材/规模依赖保留，不因进入试用宣称M2/M3整体完成。下一项是用户日常使用反馈与自行明确预算，不继续集中调优或真实采样。

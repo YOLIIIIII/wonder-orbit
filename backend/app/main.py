@@ -250,9 +250,13 @@ def product_budget_snapshot():
         value = session_budget(config.live_session_runs, config.live_session_requests).snapshot()
         ledger = development_budget(config)
         if ledger:
-            value["product_session" if config.live_product_ledger else "development_batch"] = (
-                ledger.snapshot()
-            )
+            value[
+                "personal"
+                if config.personal_mode
+                else "product_session"
+                if config.live_product_ledger
+                else "development_batch"
+            ] = ledger.snapshot()
         return value
     return live_budget.snapshot() if config.autonomous_live else None
 
@@ -265,7 +269,14 @@ def health(session: DB):
         if settings().web_search_enabled and settings().tavily_api_key
         else None
     )
+    personal_enabled = None
+    if settings().personal_mode:
+        from .personal import read_usage
+
+        personal_enabled = read_usage()["qwen"]["remaining_requests"] > 0
     return {
+        "personal_mode": settings().personal_mode,
+        "personal_budget_enabled": personal_enabled,
         "status": "ok",
         "mock_mode": settings().effective_mock,
         "version": "0.1.0",

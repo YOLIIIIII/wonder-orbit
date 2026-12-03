@@ -234,6 +234,8 @@ export default function App() {
   const [visibleStars, setVisibleStars] = useState(3);
   const [autonomousRun, setAutonomousRun] = useState<Run | null>(null);
   const [historicalEvidence, setHistoricalEvidence] = useState(false);
+  const [personalBudgetEnabled, setPersonalBudgetEnabled] = useState(false);
+  const [personalMode, setPersonalMode] = useState(false);
   const [unifiedLive, setUnifiedLive] = useState(false);
   const [requestLimit, setRequestLimit] = useState(3);
   const [webAvailable, setWebAvailable] = useState(false);
@@ -364,6 +366,8 @@ export default function App() {
       api<Stats>("/stats"),
       api<PreferenceData>("/preferences"),
       api<{
+        personal_mode?: boolean;
+        personal_budget_enabled?: boolean;
         mock_mode: boolean;
         unified_live?: boolean;
         request_limit?: number;
@@ -416,6 +420,8 @@ export default function App() {
     setRelations(links);
     setStats(counts);
     setPreferences(pref);
+    setPersonalMode(health.personal_mode || false);
+    setPersonalBudgetEnabled(health.personal_budget_enabled || false);
     setMock(health.mock_mode);
     setAutonomousMode(health.autonomous_mode || "mock");
     setUnifiedLive(health.unified_live || false);
@@ -716,15 +722,17 @@ export default function App() {
             <span className="mode-label">
               {mock === null
                 ? "未连接"
-                : historicalEvidence
-                  ? "历史 Live 证据"
-                  : autonomousMode === "live"
-                    ? unifiedLive
-                      ? "全功能 Live"
-                      : "实时 Live · 其他生成 Mock"
-                    : mock
-                      ? "Mock"
-                      : "Live"}
+                : personalMode
+                  ? "个人档案 · Live"
+                  : historicalEvidence
+                    ? "历史 Live 证据"
+                    : autonomousMode === "live"
+                      ? unifiedLive
+                        ? "全功能 Live"
+                        : "实时 Live · 其他生成 Mock"
+                      : mock
+                        ? "Mock"
+                        : "Live"}
             </span>
             <button
               className="quiet guide-button"
@@ -1689,9 +1697,16 @@ export default function App() {
                       新的好奇
                     </button>
                   </div>
+                  {personalMode && !personalBudgetEnabled && (
+                    <p className="field-hint">
+                      个人模型预算尚未启用。可以先手动收藏；明确设置预算后即可自由探索。
+                    </p>
+                  )}
                   {explorationMode === "inspiration" && (
                     <p className="field-hint">
-                      从真实收藏中找一个值得靠近的方向。可留空，也可给一个主题；点击开始才使用模型额度。
+                      {stars.some((s) => s.status !== "archived")
+                        ? "从真实收藏中找一个值得靠近的方向。可留空，也可给一个主题；点击开始才使用模型额度。"
+                        : "档案还是空的。先收藏第一个好奇，或选择“新的好奇”自由探索。"}
                     </p>
                   )}
                   {explorationMode === "star" && (
@@ -2445,10 +2460,12 @@ export default function App() {
                             自主探索 ·{" "}
                             {selectedRun.mode === "mock"
                               ? "Mock 模拟决策"
-                              : historicalEvidence ||
-                                  selectedRun.state.evidence_source
-                                ? "历史 Live 证据 · 非本次实时调用"
-                                : "实时 Live"}
+                              : personalMode
+                                ? "个人档案 · Live"
+                                : historicalEvidence ||
+                                    selectedRun.state.evidence_source
+                                  ? "历史 Live 证据 · 非本次实时调用"
+                                  : "实时 Live"}
                           </h3>
                           <p>{selectedRun.state.autonomous.goal.text}</p>
                           <p>

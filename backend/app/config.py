@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     agent_context_max_chars: int = Field(default=26000, ge=4000, le=100000)
     live_batch_request_limit: int = Field(default=60, ge=1, le=60)
     live_batch_token_limit: int = Field(default=50000, ge=1)
+    personal_mode: bool = False
     live_mode: bool = False
     live_development_batch: bool = False
     live_product_ledger: bool = False

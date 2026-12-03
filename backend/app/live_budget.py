@@ -10,7 +10,8 @@ BATCH_PATH = Path(__file__).resolve().parents[2] / ".cache/live-development-2026
 
 
 class DevelopmentBudget:
-    def __init__(self, path=None, request_limit=60, token_limit=50000):
+    def __init__(self, path=None, request_limit=60, token_limit=50000, stop_unknown=False):
+        self.stop_unknown = stop_unknown
         self.request_limit, self.token_limit = request_limit, token_limit
         self.path = Path(path or BATCH_PATH)
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -28,7 +29,13 @@ class DevelopmentBudget:
             count = db.execute("SELECT COUNT(*) FROM attempts").fetchone()[0]
             per_run = db.execute("SELECT COUNT(*) FROM attempts WHERE run_id=?", (run_id,)).fetchone()[0]
             tokens = db.execute("SELECT COALESCE(SUM(total_tokens),0) FROM attempts").fetchone()[0]
-            if count >= self.request_limit or per_run >= 5 or tokens >= self.token_limit:
+            unknown = db.execute("SELECT COUNT(*) FROM attempts WHERE total_tokens IS NULL").fetchone()[0]
+            if (
+                (self.stop_unknown and unknown)
+                or count >= self.request_limit
+                or per_run >= 5
+                or tokens >= self.token_limit
+            ):
                 raise BudgetExhausted("development_batch_or_run_limit")
             return db.execute(
                 "INSERT INTO attempts(run_id,status) VALUES (?, 'unknown')", (run_id,)
@@ -54,7 +61,9 @@ class DevelopmentBudget:
             limit=self.request_limit,
             token_limit=self.token_limit,
             requests=row[0],
-            remaining=max(0, self.request_limit - row[0]) if (row[3] or 0) < self.token_limit else 0,
+            remaining=max(0, self.request_limit - row[0])
+            if (row[3] or 0) < self.token_limit and not (self.stop_unknown and row[4])
+            else 0,
             input_tokens=row[1] or 0,
             output_tokens=row[2] or 0,
             total_tokens=row[3] or 0,
@@ -69,6 +78,12 @@ def session_budget(runs, requests):
 
 
 def development_budget(config):
+    if getattr(config, "personal_mode", False):
+        from .personal import HOME, load_limits, validate_personal
+
+        validate_personal(config)
+        limits = load_limits()
+        return DevelopmentBudget(HOME / "qwen.sqlite3", limits.requests, limits.tokens, stop_unknown=True)
     if getattr(config, "live_product_ledger", False):
         from sqlalchemy.engine import make_url
 
