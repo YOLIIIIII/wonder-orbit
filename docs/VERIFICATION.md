@@ -2689,3 +2689,6 @@ Agent系统解决什么：真实选星上下文、工具观察、最终兴趣引
 
 
 最终收尾实际结果：补充扁平生成→业务转换Fake覆盖后，全量pytest-final-release.txt **642 passed/1 skipped/1既有warning，83.01s**。前端最终frontend-release.txt **102 passed/5 files，18.47s**，lint/typecheck/build/format:check通过；最后仅手机模式按钮换行和两列方向样式微调，重新构建/格式并重跑两只读浏览器通过，未重复业务测试。Ruff check及format --check backend/evals/scripts均通过（73文件）。910本地链接0失效，公开JSON解析、实际.env凭据内存比对0匹配，git diff --check通过；CRLF提示非错误。无.env/依赖/旧证据修改，无数据库/模型/缓存提交。普通Live已重启至最终业务代码，Mock服务已恢复；本批开发不继续采样，不将余量重置或记耗尽。
+
+
+Git交付：本地正常分组三提交794c297（后端/契约）、22a1aef（UI/只读浏览器）、9ee54b7（证据/文档）。两次正常push origin/main分别直连及命令级schannel/固定解析均连接重置；四个TLS主机名校验保留的GitHub地址探测超时，原本机7897代理无监听。未force、未改持久网络配置。GitHub连接器fetch_commit_workflow_runs(push,9ee54b7)返回空；本轮推送未成功、没有本次CI，旧CI不替代。本段仅记录网络失败，未重跑应用测试；后续网络恢复可正常git push origin main再核实CI。
